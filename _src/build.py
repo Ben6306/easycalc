@@ -614,6 +614,39 @@ for slug in ['about', 'contact', 'privacy']:
         write(path, page_shell(l, f'{p["title"]} | EasyCalc', p['desc'], path, alts, targets, main, slug if slug == 'about' else None))
         SITEMAP.append((path, alts))
 
+# ---------- 4-1. 없는 주소 안내 / 404.html (GitHub Pages가 없는 주소에 자동으로 보여 줌. sitemap에는 넣지 않음) ----------
+NF = {
+ 'ko': ['페이지를 찾을 수 없어요', '주소가 바뀌었거나 잘못 입력됐을 수 있어요. 아래에서 필요한 계산기를 골라 주세요.'],
+ 'en': ['Page not found', 'The address may have changed or been typed incorrectly. Choose a calculator below.'],
+ 'vi': ['Không tìm thấy trang', 'Địa chỉ có thể đã thay đổi hoặc bị nhập sai. Hãy chọn máy tính bạn cần bên dưới.'],
+ 'zh': ['找不到页面', '网址可能已更改或输入有误。请在下方选择需要的计算器。'],
+ 'ne': ['पृष्ठ फेला परेन', 'ठेगाना परिवर्तन भएको वा गलत टाइप भएको हुन सक्छ। तलबाट चाहिएको क्याल्कुलेटर छान्नुहोस्।'],
+ 'id': ['Halaman tidak ditemukan', 'Alamat mungkin sudah berubah atau salah ketik. Pilih kalkulator yang Anda perlukan di bawah ini.'],
+ 'km': ['រកមិនឃើញទំព័រ', 'អាសយដ្ឋានអាចបានផ្លាស់ប្តូរ ឬវាយបញ្ចូលខុស។ សូមជ្រើសរើសម៉ាស៊ីនគិតលេខដែលអ្នកត្រូវការខាងក្រោម។'],
+ 'uz': ['Sahifa topilmadi', 'Manzil oʻzgargan yoki notoʻgʻri kiritilgan boʻlishi mumkin. Quyidan kerakli kalkulyatorni tanlang.'],
+ 'th': ['ไม่พบหน้านี้', 'ที่อยู่อาจเปลี่ยนไปหรือพิมพ์ไม่ถูกต้อง เลือกเครื่องคิดเลขที่ต้องการด้านล่าง'],
+ 'my': ['စာမျက်နှာကို ရှာမတွေ့ပါ', 'လိပ်စာ ပြောင်းသွားခြင်း သို့မဟုတ် မှားရိုက်ထားခြင်း ဖြစ်နိုင်ပါသည်။ လိုအပ်သော တွက်စက်ကို အောက်တွင် ရွေးပါ။'],
+}
+
+
+def nf_section(l):
+    links = ''.join(f'<a href="{base(l)}{x}/"><b>{esc(I18N[l][TOOL_H[x]])}</b></a>' for x in TOOLS)
+    return (f'<section class="page" data-nf="{l}" lang="{HREFLANG.get(l, l)}"{"" if l == "ko" else " hidden"}><h1>{esc(NF[l][0])}</h1><p>{esc(NF[l][1])}</p>'
+            f'<div><a class="btn" href="{base(l)}">{esc(ch(l, HOME))}</a></div><nav class="glist" aria-label="EasyCalc">{links}</nav></section>')
+
+
+# 주소의 언어 폴더(/vi/… 등)를 보고 그 언어 안내만 보여 줌
+nf_js = """<script>(function(){var l=location.pathname.split('/')[1],s=document.querySelector('[data-nf="'+l+'"]');if(!s||l==='ko')return;
+document.querySelector('[data-nf="ko"]').hidden=true;s.hidden=false;document.documentElement.lang=s.lang;document.title=s.querySelector('h1').textContent+' | EasyCalc';
+document.querySelector('.brand').href='/'+l+'/';var o=document.querySelector('.langsel option[lang="'+l+'"]');if(o)o.selected=true})()</script>"""
+nf = page_shell('ko', f'{NF["ko"][0]} | EasyCalc', NF['ko'][1], '/404.html', {}, {x: base(x) for x in LANGS},
+                ''.join(nf_section(l) for l in LANGS) + nf_js)
+for a, b in ((f'<link rel="canonical" href="{SITE}/404.html">', '<meta name="robots" content="noindex">'), (nav('ko'), ''),
+             ('</style>\n</head>', '[data-nf]{display:flex;flex-direction:column;gap:16px}[data-nf] h1,[data-nf] p{margin:0}[data-nf] .btn{display:inline-block;text-decoration:none}</style>\n</head>')):
+    assert nf.count(a) == 1, a
+    nf = nf.replace(a, b)
+write('/404.html', nf)
+
 # ---------- 5. 사이트맵 / sitemap ----------
 x = ['<?xml version="1.0" encoding="UTF-8"?>',
      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

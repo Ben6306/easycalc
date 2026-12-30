@@ -739,7 +739,7 @@ ko:{langName:'한국어',
  howH:'이렇게 계산했어요',howPension:'국민연금 (상한 월 659만 원 기준)',howCare:'장기요양보험 (건강보험료 대비)',howLocal:'지방소득세 (소득세 대비)',
  howNote:'소득세는 연간 세금(근로소득공제, 인적공제, 보험료 공제, 근로소득·자녀·표준세액공제)을 계산해 12로 나눈 추정치입니다. 회사는 매달 국세청 간이세액표로 떼고 이듬해 연말정산에서 맞추기 때문에, 실제 월급 명세서와 차이가 날 수 있고, 연봉이 높을수록 그 차이가 커지는 경향이 있습니다. 차이는 연말정산에서 환급 또는 추가 납부로 정리됩니다.',
  footer:'easycalc.co.kr · 계산 결과는 참고용입니다 · 입력한 내용은 어디에도 저장되거나 전송되지 않습니다',
- titles:{dutch:'더치페이 계산기 · 1/N 정산 | EasyCalc',loan:'대출이자 계산기 · 원리금균등 원금균등 비교 | EasyCalc',salary:'연봉 실수령액 계산기 2027 | EasyCalc'},
+ titles:{dutch:'더치페이 계산기 · 1/N 정산 | EasyCalc',loan:'대출이자 계산기 · 원리금균등 원금균등 비교 | EasyCalc',salary:'연봉·월급·시급 실수령액 계산기 2027 (최저임금·주휴수당) | EasyCalc'},
  metaTitle:'더치페이·대출이자·연봉 실수령액 계산기 | EasyCalc',metaDesc:'더치페이, 대출이자, 연봉 실수령액을 설치·가입 없이 바로 계산하는 생활 계산기'
 },
 en:{langName:'English',
@@ -1308,7 +1308,8 @@ const num=s=>{const n=Number(String(s).replace(/[^\d.]/g,''));return isFinite(n)
 const won=n=>Math.round(n).toLocaleString('en-US');
 const M=n=>lang==='ko'?won(n)+'원':'₩'+won(n);
 const bigM=n=>lang==='ko'?`${won(n)}<small>원</small>`:`<small style="margin:0 2px 0 0">₩</small>${won(n)}`;
-function reading(n){n=Math.floor(n);if(!n)return'';
+function reading(n){n=Math.round(n);  // won()과 같은 반올림 (큰 숫자와 한글 표기가 1원 달라지지 않게)
+  if(!n)return'';
   if(lang==='ko'||lang==='zh'){const e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),r=n%1e4,p=[];
     const [E,W,C]=lang==='ko'?['억','만',' 원']:['亿','万',' 韩元'];
     if(e)p.push(e.toLocaleString('en-US')+E);if(m)p.push(m.toLocaleString('en-US')+W);if(r)p.push(r.toLocaleString('en-US'));return p.join(' ')+C}
@@ -1590,7 +1591,11 @@ function payHints(){const hr=Math.floor(num($('s-hr').value)),h=monthHours(num($
   const xp=extraPay();$('s-ot-res').textContent=xp.sum?tf('otRes',M(xp.sum),M(basePay().rate)):'';
   $('s-mon-kr').textContent=reading(num($('s-mon').value));$('s-pay-kr').textContent=reading(num($('s-pay').value))}
 const sevE=()=>pmode==='y'?sev:0;  // 퇴직금 포함 여부는 연봉일 때만
-$('pmSeg').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b)return;setPm(b.dataset.pm);calcSalary()};
+/* 비과세 기본값: 시급은 0원, 월급·연봉은 페이지 처음 값(한국어 20만 원, 그 외 0원). 직접 고치거나 공유 링크로 받은 값은 바꾸지 않음 */
+const FREE0=$('s-free').value;let freeSet=false;
+const syncFree=()=>{if(!freeSet)$('s-free').value=pmode==='h'?'0':FREE0};
+$('s-free').addEventListener('input',()=>{freeSet=true});
+$('pmSeg').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b)return;setPm(b.dataset.pm);syncFree();calcSalary()};
 function sIn(){return{annual:payAnnual(),free:num($('s-free').value),fam:Math.max(1,Math.floor(num($('s-fam').value))),kids:Math.floor(num($('s-kid').value))}}
 function calcSalary(){
   const s=sIn();payHints();
@@ -1786,6 +1791,7 @@ function applyShared(tool){
   const setD=(id,k)=>{const s=q.get(k)||'';if(/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(D(s)))$(id).value=s};
   if(tool==='salary'){
     if(['h','m'].includes(q.get('pm')))setPm(q.get('pm'));else if(q.has('pay'))setPm('y');  // 예전 링크(pay만 있음)는 연봉
+    freeSet=N('free',1e9)!==null;syncFree();
     setN('s-hr','hr',1e7);setN('s-wk','wk',168);setN('s-mon','mon',1e10);
     let anyOt=false;[['s-ot','ot'],['s-nt','nt'],['s-hd','hd'],['s-hx','hx']].forEach(([id,k])=>{const v=N(k,744);$(id).value=v?String(v):'';if(v)anyOt=true});setSz(q.get('sz')!=='4');if(anyOt||q.get('open')==='ot')$('otBox').open=true;  // open=ot: 홈의 '시급·잔업수당' 버튼
     setN('s-pay','pay',1e11);setN('s-free','free',1e9);setN('s-fam','fam',99);setN('s-kid','kid',99);
