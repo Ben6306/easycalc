@@ -245,14 +245,59 @@ main.page{display:flex;flex-direction:column;gap:18px}
 :root[data-lx] .page .hero h1{font:600 24px/1.45 var(--f-body)}
 .hero-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .hero-t .btn{text-decoration:none;transition:background-color .15s ease-out}
+.hero-r{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 11px}
+.hero-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.preset{font:500 12px/1.3 var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer;transition:border-color .15s ease-out,background-color .15s ease-out}
+.preset:hover{border-color:var(--muted)}
+.preset[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .hero .receipt{padding:20px}
-.langband{display:flex;flex-direction:column;gap:12px}
-.langband p{margin:0;font-weight:600;font-size:16px}.langband p span{color:var(--muted);font-weight:400}
-.langband div{display:flex;flex-wrap:wrap;gap:8px}
-.langband a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.5;transition:border-color .15s ease-out}
+/* 상단 1줄 헤더 (홈·계산기·가이드 공통) */
+.topbar{display:block;padding:14px 0 10px}
+.topbar-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px 14px}
+.topbar .brand{font-size:28px;flex:0 0 auto}
+.snav{display:flex;align-items:center;justify-content:center;gap:2px;flex:1 1 auto;min-width:0}
+.snav>a,.ndrop-b{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border-radius:8px;color:var(--ink);text-decoration:none;font:500 14.5px/1.25 var(--f-body);white-space:nowrap;background:none;border:0;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.snav>a:hover,.ndrop-b:hover{background:var(--accent-soft)}
+.snav>a[aria-current="page"],.snav .ndrop-list a[aria-current="page"],.ndrop.on .ndrop-b{color:var(--accent);font-weight:700}
+.ndrop{position:relative}
+.ndrop .car{font-size:11px;color:var(--muted);line-height:1}
+.ndrop-list{display:none;position:absolute;top:100%;right:0;z-index:40;min-width:172px;padding:6px;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,32,27,.12)}
+.ndrop-list a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.3;white-space:nowrap}
+.ndrop-list a:hover,.ndrop-list a:focus-visible{background:var(--accent-soft)}
+.ndrop:hover .ndrop-list,.ndrop:focus-within .ndrop-list,.ndrop.open .ndrop-list{display:flex}
+.topbar .langsel{flex:0 0 auto;margin-left:auto}
+.navbtn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.snav>a:focus-visible,.ndrop-b:focus-visible,.navbtn:focus-visible,.preset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:1023px){
+.topbar{padding:10px 0 6px}
+.topbar-in{flex-wrap:wrap;gap:8px}
+.topbar .brand{font-size:26px;flex:1 1 auto}
+.topbar .langsel{order:4;margin-left:0}
+.navbtn{display:inline-flex;order:5}
+.snav{display:none;order:10;flex:1 0 100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,32,27,.10)}
+.topbar.open .snav{display:flex}
+.snav>a,.ndrop-b{display:flex;width:100%;padding:12px;font-size:15.5px;text-align:left;border-radius:8px}
+.ndrop-b{justify-content:space-between}
+.ndrop{position:static}
+.ndrop .car{display:none}
+.ndrop-list{display:flex;position:static;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 4px 12px;margin:0 0 2px 12px;border-left:2px solid var(--line);border-radius:0}
+.ndrop-list a{padding:10px 12px;font-size:15px;white-space:normal}
+}
+/* 언어 버튼: 1줄 컴팩트 칩 */
+.langband{display:flex;flex-direction:column;gap:6px}
+.langband p{margin:0;font-weight:600;font-size:13.5px;line-height:1.4}.langband p span{color:var(--muted);font-weight:400}
+.langband div{display:flex;flex-wrap:wrap;gap:4px}
+.langband a{display:inline-flex;align-items:center;min-height:30px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:12.5px;line-height:1.5;white-space:nowrap;transition:border-color .15s ease-out}
 .langband a:hover{border-color:var(--muted)}
 .langband a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .langband a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 브라우저 언어와 페이지 언어가 다를 때 조용히 제안하는 배너 */
+.langtip{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13.5px}
+.langtip a{color:var(--ink);text-decoration:none;font-weight:600}.langtip a:hover{text-decoration:underline}
+.langtip button{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+.langtip button:hover{color:var(--ink)}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .tool{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 44px 16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);text-decoration:none;transition:border-color .15s ease-out}
 .tool h3{margin:0;font:600 16px/1.4 var(--f-body)}
@@ -265,40 +310,64 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .home .sec-h{font-weight:600;margin:0}
 .home .glist a{padding:12px 20px}
 .home .glist b{font-weight:600}
-@media (max-width:640px){.home{gap:32px}.hero{grid-template-columns:1fr;gap:24px;padding-top:0}.page .hero h1{font-size:28px}}
+@media (max-width:640px){.home{gap:32px}.hero{grid-template-columns:1fr;gap:24px;padding-top:0}.page .hero h1{font-size:28px}.langband div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.langband div::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap wide">
-  <header>
-    <div class="brandbox"><a class="brand" href="/km/">Easy<b>Calc</b></a><div class="tag">សម្រាប់អ្នកធ្វើការនៅកូរ៉េ · ឥតគិតថ្លៃ មិនចាំបាច់ចុះឈ្មោះ</div></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/km/">Easy<b>Calc</b></a>
+    <button type="button" class="navbtn" aria-expanded="false" aria-controls="snav" aria-label="ម៉ឺនុយ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="snav" id="snav" aria-label="ម៉ឺនុយ">
+      <a href="/km/salary/">ប្រាក់ខែទទួលបានពិត</a>
+      <a href="/km/severance/">ប្រាក់បំណាច់</a>
+      <a href="/km/leave/">ច្បាប់ប្រចាំឆ្នាំ</a>
+      <div class="ndrop">
+        <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">ម៉ាស៊ីនគិតហិរញ្ញវត្ថុ <span class="car" aria-hidden="true">▾</span></button>
+        <div class="ndrop-list" id="finlist"><a href="/km/raise/">ដំឡើងប្រាក់ខែ</a><a href="/km/loan/">ការប្រាក់កម្ចី</a><a href="/km/saving/">ប្រាក់សន្សំ</a><a href="/km/invest/">វិនិយោគការប្រាក់ដក់</a><a href="/km/inflation/">អតិផរណា</a><a href="/km/dutch/">ចែកវិក្កយបត្រ</a></div>
+      </div>
+      <a href="/en/guide/">មគ្គុទ្ទេសក៍</a>
+    </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-      <select aria-label="Language / 언어" onchange="location.href=this.value"><option value="/" lang="ko">한국어</option><option value="/en/" lang="en">English</option><option value="/vi/" lang="vi">Tiếng Việt</option><option value="/zh/" lang="zh">简体中文</option><option value="/ne/" lang="ne">नेपाली</option><option value="/id/" lang="id">Bahasa Indonesia</option><option value="/km/" lang="km" selected>ខ្មែរ</option><option value="/uz/" lang="uz">Oʻzbekcha</option><option value="/th/" lang="th">ไทย</option><option value="/my/" lang="my">မြန်မာ</option></select>
+      <select id="langSel" aria-label="Language / 언어" onchange="location.href=this.value"><option value="/" lang="ko">한국어</option><option value="/en/" lang="en">English</option><option value="/vi/" lang="vi">Tiếng Việt</option><option value="/zh/" lang="zh">简体中文</option><option value="/ne/" lang="ne">नेपाली</option><option value="/id/" lang="id">Bahasa Indonesia</option><option value="/km/" lang="km" selected>ខ្មែរ</option><option value="/uz/" lang="uz">Oʻzbekcha</option><option value="/th/" lang="th">ไทย</option><option value="/my/" lang="my">မြန်မာ</option></select>
     </label>
-  </header>
-  <nav class="sitenav"><a href="/km/salary/">ប្រាក់ខែទទួលបានពិត</a><a href="/km/raise/">ដំឡើងប្រាក់ខែ</a><a href="/km/severance/">ប្រាក់បំណាច់</a><a href="/km/leave/">ច្បាប់ប្រចាំឆ្នាំ</a><a href="/km/loan/">ការប្រាក់កម្ចី</a><a href="/km/saving/">ប្រាក់សន្សំ</a><a href="/km/invest/">វិនិយោគការប្រាក់ដក់</a><a href="/km/inflation/">អតិផរណា</a><a href="/km/dutch/">ចែកវិក្កយបត្រ</a><a href="/en/guide/">មគ្គុទ្ទេសក៍</a><a href="/en/about/">អំពីយើង</a></nav>
+  </div>
+</header>
+<div class="wrap wide">
   <main class="page">
 <div class="home">
 
 <section class="hero">
-<div class="hero-t"><h1>ធ្វើការនៅកូរ៉េមែនទេ? ពិនិត្យប្រាក់ខែរបស់អ្នកម្តងមួយចំណុច</h1><p class="lede">គណនាប្រាក់ខែទទួលបានពិត ប្រាក់បំណាច់ (퇴직금) និងច្បាប់ប្រចាំឆ្នាំ (연차) ជាភាសាខ្មែរ។ ប្រើអត្រាធានារ៉ាប់រងខែមករា 2027</p><div class="hero-b"><a class="btn" href="/km/salary/#pm=h&amp;open=ot">គណនាប្រាក់ឈ្នួលម៉ោង និងថែមម៉ោង</a><a class="btn ghost" href="/km/salary/#pm=h&amp;hr=10700&amp;wk=40&amp;free=0&amp;fam=1&amp;kid=0&amp;sev=0&amp;wh=100">សាកល្បងលេខទាំងនេះ</a></div></div>
-<div class="receipt">
+<div class="hero-t"><span class="hero-badge">អត្រាផ្លូវការ 01/2027 · ធានារ៉ាប់រងការងារ 1.0%</span><h1>ធ្វើការនៅកូរ៉េមែនទេ? ពិនិត្យប្រាក់ខែរបស់អ្នកម្តងមួយចំណុច</h1><p class="lede">គណនាប្រាក់ខែទទួលបានពិត ប្រាក់បំណាច់ (퇴직금) និងច្បាប់ប្រចាំឆ្នាំ (연차) ជាភាសាខ្មែរ។ ប្រើអត្រាធានារ៉ាប់រងខែមករា 2027</p><div class="hero-b"><a class="btn" href="/km/salary/#pm=h&amp;open=ot">គណនាប្រាក់ឈ្នួលម៉ោង និងថែមម៉ោង</a><a class="btn ghost" id="h-try" href="/km/salary/#pm=h&amp;hr=10700&amp;wk=40&amp;free=0&amp;fam=1&amp;kid=0&amp;sev=0&amp;wh=100">សាកល្បងលេខទាំងនេះ</a></div></div>
+<div class="hero-r"><div class="presets" id="h-presets" role="group" aria-label="ឧទាហរណ៍"><button type="button" class="preset" data-hp="0" aria-pressed="true">ប្រាក់ឈ្នួលអប្បបរមា ₩10,700</button><button type="button" class="preset" data-hp="1" aria-pressed="false">ប្រាក់ខែឆ្នាំ ₩30M</button><button type="button" class="preset" data-hp="2" aria-pressed="false">ប្រាក់ខែឆ្នាំ ₩50M</button></div><div class="receipt">
 <div class="rhead"><span>តារាងប្រាក់ខែប្រចាំខែ</span><span>អត្រា៖ មករា 2027</span></div>
-<div><div class="lbl">ប្រាក់ខែទទួលបានពិតប្រចាំខែ</div><div class="big"><small style="margin:0 2px 0 0">₩</small>1,980,980</div></div>
+<div><div class="lbl">ប្រាក់ខែទទួលបានពិតប្រចាំខែ</div><div class="big" id="h-big"><small style="margin:0 2px 0 0">₩</small>1,980,980</div></div>
 <hr class="dash">
-<ul class="lines"><li><span>ប្រាក់ខែប្រចាំខែមុនកាត់ពន្ធ</span><span>₩2,236,300</span></li><li><span>សោធននិវត្តន៍ជាតិ</span><span>−₩111,800</span></li><li><span>ធានារ៉ាប់រងសុខភាព</span><span>−₩80,390</span></li><li><span>ធានារ៉ាប់រងថែទាំរយៈពេលវែង</span><span>−₩11,170</span></li><li><span>ធានារ៉ាប់រងការងារ</span><span>−₩22,360</span></li><li><span>ពន្ធលើប្រាក់ចំណូល</span><span>−₩26,910</span></li><li><span>ពន្ធលើប្រាក់ចំណូលមូលដ្ឋាន</span><span>−₩2,690</span></li><li class="strong"><span>ការកាត់សរុប</span><span>₩255,320</span></li></ul>
+<ul class="lines"><li><span>ប្រាក់ខែប្រចាំខែមុនកាត់ពន្ធ</span><span data-hk="monthly" data-sg="">₩2,236,300</span></li><li><span>សោធននិវត្តន៍ជាតិ</span><span data-hk="pension" data-sg="−">−₩111,800</span></li><li><span>ធានារ៉ាប់រងសុខភាព</span><span data-hk="health" data-sg="−">−₩80,390</span></li><li><span>ធានារ៉ាប់រងថែទាំរយៈពេលវែង</span><span data-hk="care" data-sg="−">−₩11,170</span></li><li><span>ធានារ៉ាប់រងការងារ</span><span data-hk="emp" data-sg="−">−₩22,360</span></li><li><span>ពន្ធលើប្រាក់ចំណូល</span><span data-hk="itax" data-sg="−">−₩26,910</span></li><li><span>ពន្ធលើប្រាក់ចំណូលមូលដ្ឋាន</span><span data-hk="ltax" data-sg="−">−₩2,690</span></li><li class="strong"><span>ការកាត់សរុប</span><span data-hk="ded" data-sg="">₩255,320</span></li></ul>
 <hr class="dash">
-<p class="note">ឧទាហរណ៍ · ប្រាក់ឈ្នួលអប្បបរមា 2027 ₩10,700 × 209 ម៉ោងក្នុងមួយខែ (40 ម៉ោងក្នុងមួយសប្តាហ៍) ម្នាក់ឯង</p>
-</div>
+<p class="note" id="h-note">ឧទាហរណ៍ · ប្រាក់ឈ្នួលអប្បបរមា 2027 ₩10,700 × 209 ម៉ោងក្នុងមួយខែ (40 ម៉ោងក្នុងមួយសប្តាហ៍) ម្នាក់ឯង</p>
+</div></div>
 </section>
 <section class="hsec"><h2 class="sec-h">ការងាររបស់អ្នកនៅកូរ៉េ</h2><div class="tools"><a class="tool" href="/km/salary/"><h3>ម៉ាស៊ីនគិតប្រាក់ខែទទួលបានពិតនៅកូរ៉េ 2027</h3><p>សម្រាប់អ្នកធ្វើការនៅកូរ៉េ៖ ប្រាក់ដែលចូលគណនីរៀងរាល់ខែ បន្ទាប់ពីកាត់ធានារ៉ាប់រងសង្គម និងពន្ធ។ អត្រាគិតត្រឹមខែមករា ឆ្នាំ 2027។</p></a><a class="tool" href="/km/severance/"><h3>ម៉ាស៊ីនគិតប្រាក់បំណាច់ឈប់ពីការងារ (កូរ៉េ)</h3><p>បញ្ចូលថ្ងៃចូលធ្វើការ ថ្ងៃធ្វើការចុងក្រោយ និងប្រាក់ខែថ្មីៗ ដើម្បីគណនាប្រាក់បំណាច់តាមច្បាប់កូរ៉េ។</p></a><a class="tool" href="/km/leave/"><h3>ម៉ាស៊ីនគិតច្បាប់ឈប់សម្រាកប្រចាំឆ្នាំ (កូរ៉េ)</h3><p>បញ្ចូលថ្ងៃចូលធ្វើការ ដើម្បីមើលចំនួនថ្ងៃច្បាប់ប្រចាំឆ្នាំតាមអតីតភាពការងារ និងប៉ាន់ស្មានប្រាក់សម្រាប់ថ្ងៃច្បាប់មិនបានប្រើ។</p></a><a class="tool" href="/km/raise/"><h3>ម៉ាស៊ីនគិតការដំឡើងប្រាក់ខែ</h3><p>ពេលប្រាក់ខែឡើង ធានារ៉ាប់រង និងពន្ធក៏ឡើងដែរ។ មើលថាការដំឡើងចូលគណនីអ្នកពិតប្រាកដប៉ុន្មាន។</p></a></div></section>
 <section class="hsec"><h2 class="sec-h">ហិរញ្ញវត្ថុប្រចាំថ្ងៃ</h2><div class="tools"><a class="tool" href="/km/loan/"><h3>ម៉ាស៊ីនគិតការប្រាក់កម្ចី</h3><p>មើលថាប្រាក់បង់ប្រចាំខែ និងការប្រាក់សរុបប្រែប្រួលយ៉ាងណាតាមវិធីសងប្រាក់។</p></a><a class="tool" href="/km/saving/"><h3>ម៉ាស៊ីនគិតការប្រាក់ប្រាក់បញ្ញើ និងប្រាក់សន្សំ</h3><p>មើលថាតើអ្នកទទួលបានប្រាក់ប៉ុន្មានពិតប្រាកដក្រោយកាត់ពន្ធ ពីប្រាក់បញ្ញើមួយដង ឬប្រាក់សន្សំប្រចាំខែ។ ប្រៀបធៀបការប្រាក់សាមញ្ញ ការប្រាក់ដក់ និងអត្រាពន្ធ។</p></a><a class="tool" href="/km/invest/"><h3>ម៉ាស៊ីនគិតវិនិយោគការប្រាក់ដក់</h3><p>មើលថាប្រាក់ដើម និងប្រាក់ដាក់ប្រចាំខែ អាចកើនដល់ប៉ុន្មានក្រោយច្រើនឆ្នាំ តាមអត្រាផលចំណេញប្រចាំឆ្នាំដែលរំពឹងទុក។</p></a><a class="tool" href="/km/inflation/"><h3>ម៉ាស៊ីនគិតអតិផរណា</h3><p>ពេលតម្លៃឡើង ប្រាក់ដដែលទិញបានតិចជាងមុន។ មើលតម្លៃទំនិញដដែលក្នុងប៉ុន្មានឆ្នាំខាងមុខ និងតម្លៃប្រាក់របស់អ្នកនាពេលនេះ។</p></a><a class="tool" href="/km/dutch/"><h3>ម៉ាស៊ីនគិតចែកវិក្កយបត្រ</h3><p>ចែកចំនួនសរុបស្មើៗគ្នា ឬចែកតាមមុខចំណាយ ដោយរាប់តែអ្នកដែលបានចូលរួមក្នុងមុខនោះប៉ុណ្ណោះ។</p></a></div></section>
 <section class="hsec"><h2 class="sec-h">មគ្គុទ្ទេសក៍</h2><div class="glist"><a href="/en/guide/korean-payslip/"><b>How to Read a Korean Payslip: A Guide for Foreign Workers</b><span>What each line on a Korean payslip (급여명세서) means, from base pay and meal allowance to National Pension, health insurance and income tax, with a worked example.</span></a><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a><a href="/en/guide/savings-tax-korea/"><b>How Interest on Korean Savings Is Taxed (and What You Really Receive)</b><span>Simple vs compound interest and the 15.4% interest tax on Korean deposits and savings accounts, with worked examples.</span></a></div></section>
 <nav class="langband" aria-label="Language"><p>ជ្រើសរើសភាសារបស់អ្នក</p><div><a href="/en/" lang="en" hreflang="en">English</a><a href="/vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/ne/" lang="ne" hreflang="ne">नेपाली</a><a href="/id/" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/km/" lang="km" hreflang="km" aria-current="page">ខ្មែរ</a><a href="/uz/" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="/th/" lang="th" hreflang="th">ไทย</a><a href="/my/" lang="my" hreflang="my">မြန်မာ</a><a href="/" lang="ko" hreflang="ko">한국어</a></div></nav>
-</div>
+</div><script>(function(){
+var H={"ko": false, "d": [{"label": "ប្រាក់ឈ្នួលអប្បបរមា ₩10,700", "note": "ឧទាហរណ៍ · ប្រាក់ឈ្នួលអប្បបរមា 2027 ₩10,700 × 209 ម៉ោងក្នុងមួយខែ (40 ម៉ោងក្នុងមួយសប្តាហ៍) ម្នាក់ឯង", "href": "/km/salary/#pm=h&hr=10700&wk=40&free=0&fam=1&kid=0&sev=0&wh=100", "v": {"monthly": 2236300, "pension": 111800, "health": 80390, "care": 11170, "emp": 22360, "itax": 26910, "ltax": 2690, "ded": 255320, "net": 1980980}}, {"label": "ប្រាក់ខែឆ្នាំ ₩30M", "note": "ឧទាហរណ៍ · ប្រាក់ខែឆ្នាំ ₩30,000,000, 1 នាក់", "href": "/km/salary/#pay=30000000&free=0&fam=1&kid=0&sev=0&wh=100", "v": {"monthly": 2500000, "pension": 125000, "health": 89870, "care": 12490, "emp": 25000, "itax": 35600, "ltax": 3560, "ded": 291520, "net": 2208480}}, {"label": "ប្រាក់ខែឆ្នាំ ₩50M", "note": "ឧទាហរណ៍ · ប្រាក់ខែឆ្នាំ ₩50,000,000, 1 នាក់", "href": "/km/salary/#pay=50000000&free=0&fam=1&kid=0&sev=0&wh=100", "v": {"monthly": 4166667, "pension": 208300, "health": 149790, "care": 20820, "emp": 41660, "itax": 217320, "ltax": 21730, "ded": 659620, "net": 3507047}}]},P=document.getElementById('h-presets');if(!P)return;
+var big=document.getElementById('h-big'),note=document.getElementById('h-note'),tr=document.getElementById('h-try');
+var f=function(n){return H.ko?n.toLocaleString('en-US')+'원':'₩'+n.toLocaleString('en-US')};
+var b=function(n){return H.ko?n.toLocaleString('en-US')+'<small>원</small>':'<small style="margin:0 2px 0 0">₩</small>'+n.toLocaleString('en-US')};
+function show(i){var p=H.d[i];if(!p)return;
+ P.querySelectorAll('[data-hp]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.hp===i?'true':'false')});
+ big.innerHTML=b(p.v.net);note.textContent=p.note;
+ document.querySelectorAll('[data-hk]').forEach(function(x){x.textContent=(x.dataset.sg||'')+f(p.v[x.dataset.hk])});
+ if(tr)tr.href=p.href;
+}
+P.addEventListener('click',function(e){var x=e.target.closest('[data-hp]');if(x)show(+x.dataset.hp)});
+})();</script>
   </main>
-  <footer><nav class="footlinks"><a href="/en/about/">អំពីយើង</a><a href="/en/contact/">ទំនាក់ទំនង</a><a href="/en/privacy/">គោលការណ៍ឯកជនភាព</a></nav><div class="pwa"><button type="button" id="pwa-install" class="pwa-btn" hidden>
+  <footer><nav class="footlinks"><a href="/km/about/">អំពីយើង</a><a href="/km/contact/">ទំនាក់ទំនង</a><a href="/km/privacy/">គោលការណ៍ឯកជនភាព</a></nav><div class="pwa"><button type="button" id="pwa-install" class="pwa-btn" hidden>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>បន្ថែមទៅអេក្រង់ដើម</button>
 <p id="pwa-ios" class="pwa-ios" hidden>នៅលើ iPhone ចុច Share រួចជ្រើស “Add to Home Screen” ដើម្បីប្រើដូចកម្មវិធី។</p></div>
 <script>(function(){
@@ -312,5 +381,25 @@ addEventListener('appinstalled',function(){b.hidden=true});
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.getElementById('pwa-ios').hidden=false;
 })()</script><div>easycalc.co.kr · លទ្ធផលសម្រាប់ជាឯកសារយោងតែប៉ុណ្ណោះ · ទិន្នន័យដែលអ្នកបញ្ចូលមិនត្រូវបានរក្សាទុក ឬផ្ញើទៅកន្លែងណាទេ</div><div style="margin-top:4px">© 2026 EasyCalc</div></footer>
 </div>
+<script>(function(){
+var h=document.querySelector('.topbar');if(!h)return;var b=h.querySelector('.navbtn'),d=h.querySelector('.ndrop'),db=d&&d.querySelector('.ndrop-b');
+function setNav(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.onclick=function(){setNav(!h.classList.contains('open'))};
+if(db)db.onclick=function(e){e.preventDefault();var o=d.classList.toggle('open');db.setAttribute('aria-expanded',o?'true':'false')};
+document.addEventListener('click',function(e){if(!h.contains(e.target)){setNav(false);if(d)d.classList.remove('open')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){setNav(false);if(d)d.classList.remove('open')}});
+/* 브라우저 언어가 페이지 언어와 다르면 조용히 전환을 제안 (닫으면 기억) */
+var S={"cur": "km", "to": {"ko": "/", "en": "/en/", "vi": "/vi/", "zh": "/zh/", "ne": "/ne/", "id": "/id/", "uz": "/uz/", "th": "/th/", "my": "/my/"}, "view": {"ko": "한국어로 보기", "en": "View in English", "vi": "Xem bằng Tiếng Việt", "zh": "用简体中文查看", "ne": "नेपालीमा हेर्नुहोस्", "id": "Lihat dalam Bahasa Indonesia", "uz": "Oʻzbekcha koʻrish", "th": "ดูเป็นภาษาไทย", "my": "မြန်မာဘာသာဖြင့် ကြည့်ရန်"}},M={ko:'ko',en:'en',vi:'vi',zh:'zh',ne:'ne',id:'id',in:'id',km:'km',uz:'uz',th:'th',my:'my'};
+var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''],want='';
+for(var i=0;i<ls.length;i++){var p=String(ls[i]||'').toLowerCase().split('-')[0];if(M[p]){if(M[p]!==S.cur)want=M[p];break}}
+if(!want||!S.to[want])return;
+var K='ech-lang-hint';try{if(localStorage.getItem(K)===want)return}catch(e){}
+var tip=document.createElement('div');tip.className='langtip';tip.setAttribute('role','region');
+var a=document.createElement('a');a.href=S.to[want]+(location.hash||'');a.textContent='🌐 '+S.view[want];a.lang=want;
+a.onclick=function(){try{localStorage.setItem(K,want)}catch(e){}};
+var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','×');
+x.onclick=function(){try{localStorage.setItem(K,want)}catch(e){}tip.remove()};
+tip.appendChild(a);tip.appendChild(x);document.body.insertBefore(tip,document.body.firstChild);
+})();</script>
 </body>
 </html>
