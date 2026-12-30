@@ -77,7 +77,7 @@ WORK_TOOLS = ['salary', 'severance', 'leave', 'raise']  # 홈 첫 묶음: 일하
 THEME = '#0E6A55'
 GA_ID = 'G-JQ5BBG87Z9'  # 구글 애널리틱스 측정 ID (easycalc.co.kr에서만 작동)
 
-CONTENT_LANGS = ['ko', 'en']  # 가이드·소개 등이 있는 언어
+CONTENT_LANGS = ['ko', 'en']  # 가이드 글이 있는 언어 (소개·문의·개인정보는 10개 언어 모두)
 
 
 def ch(l, i):
@@ -90,7 +90,7 @@ def base(l):
 
 
 def clang(l):
-    """소개·가이드 등이 없는 언어는 영어판으로 연결"""
+    """가이드 글이 없는 언어는 영어 가이드로 연결"""
     return l if l in CONTENT_LANGS else 'en'
 
 
@@ -367,8 +367,7 @@ def site_js(l, targets):
 
 
 def footer(l, with_data_t=False):
-    c = clang(l)
-    links = f'<nav class="footlinks"><a href="{base(c)}about/">{esc(ch(l, ABOUT))}</a><a href="{base(c)}contact/">{esc(ch(l, CONTACT))}</a><a href="{base(c)}privacy/">{esc(ch(l, PRIVACY))}</a></nav>'
+    links = f'<nav class="footlinks"><a href="{base(l)}about/">{esc(ch(l, ABOUT))}</a><a href="{base(l)}contact/">{esc(ch(l, CONTACT))}</a><a href="{base(l)}privacy/">{esc(ch(l, PRIVACY))}</a></nav>'
     txt = f'<div data-t="footer"></div>' if with_data_t else f'<div>{esc(I18N[l]["footer"])}</div>'
     return f'<footer>{links}{pwa_ui(l)}{txt}<div style="margin-top:4px">© {TODAY[:4]} EasyCalc</div></footer>'
 
@@ -447,7 +446,7 @@ def load_dir(kind, l):
 
 
 GUIDE = {l: load_dir('guides', l) for l in CONTENT_LANGS}
-PAGES = {l: {p['slug']: p for p in load_dir('pages', l)} for l in CONTENT_LANGS}
+PAGES = {l: {p['slug']: p for p in load_dir('pages', l)} for l in LANGS}
 
 
 def cta(l, tool):
@@ -756,7 +755,7 @@ for l in CONTENT_LANGS:
 
 # ---------- 4. 소개·문의·개인정보 / static pages ----------
 for slug in ['about', 'contact', 'privacy']:
-    alts = {x: base(x) + slug + '/' for x in CONTENT_LANGS if slug in PAGES[x]}
+    alts = {x: base(x) + slug + '/' for x in LANGS if slug in PAGES[x]}
     for l in alts:
         p = PAGES[l][slug]
         path = alts[l]

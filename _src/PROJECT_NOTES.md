@@ -37,7 +37,11 @@
 
 ### 콘텐츠 (애드센스 심사용)
 - 가이드 한국어 15편 (`/guide/…`), 영어 3편 (`/en/guide/savings-tax-korea/`, `/en/guide/korean-payslip/`, `/en/guide/severance-and-leave/`)
-- 소개·문의·개인정보처리방침 (ko, en). 개인정보처리방침에 구글 광고 쿠키 고지 포함
+- 소개·문의·개인정보처리방침 **10개 언어** (ko·en·vi·zh·ne·id·km·uz·th·my). 개인정보처리방침에 구글 광고 쿠키 고지 포함
+  - 원본: `_src/pages/<lang>/{about,contact,privacy}.html` (3페이지 × 8언어 = 24개 추가, 2026-12-31, 브랜치 `feat/unified-header-nav`). 가이드 글은 ko·en만 있어서 `CONTENT_LANGS`(가이드)와 `PAGES`(소개 등, `LANGS` 전체)를 분리함
+  - 번역 문구는 원어민 검수 필요(km·my·ne·uz 우선). 고유명사(`EasyCalc`, `easycalc.kr@gmail.com`, `Google Analytics`, `localStorage`, `GitHub Pages`, `Google AdSense` 등)와 링크·법령 인용은 원문 그대로 두고, 8개 언어 본문의 가이드 링크만 `/en/guide/`(영어 가이드)로 연결
+  - 푸터 소개·문의·개인정보 링크는 이제 각 언어판(`/<lang>/about/` 등)으로 연결. 소개·문의·개인정보 3종 페이지의 hreflang·언어 드롭다운·브라우저 언어 전환 배너는 10개 언어 서로를 가리킴(가이드 페이지는 기존대로 ko·en만)
+  - 새 내용을 고칠 때는 ko·en을 원본으로 먼저 고치고 8개 언어도 같이 고치기. 새 페이지를 추가하면 `build.py` 4번 절의 `['about', 'contact', 'privacy']` 목록에 넣기
 
 ### 홈 화면 앱 (PWA, 2026-10-18 추가)
 - 언어별 `manifest.webmanifest` (시작 화면 = 그 언어 홈, 길게 누르면 계산기 5종 바로가기)
