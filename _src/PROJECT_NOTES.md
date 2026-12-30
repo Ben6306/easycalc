@@ -37,7 +37,11 @@
 
 ### 콘텐츠 (애드센스 심사용)
 - 가이드 한국어 15편 (`/guide/…`), 영어 3편 (`/en/guide/savings-tax-korea/`, `/en/guide/korean-payslip/`, `/en/guide/severance-and-leave/`)
-- 소개·문의·개인정보처리방침 (ko, en). 개인정보처리방침에 구글 광고 쿠키 고지 포함
+- 소개·문의·개인정보처리방침 **10개 언어** (ko·en·vi·zh·ne·id·km·uz·th·my). 개인정보처리방침에 구글 광고 쿠키 고지 포함
+  - 원본: `_src/pages/<lang>/{about,contact,privacy}.html` (3페이지 × 8언어 = 24개 추가, 2026-12-31, 브랜치 `feat/unified-header-nav`). 가이드 글은 ko·en만 있어서 `CONTENT_LANGS`(가이드)와 `PAGES`(소개 등, `LANGS` 전체)를 분리함
+  - 번역 문구는 원어민 검수 필요(km·my·ne·uz 우선). 고유명사(`EasyCalc`, `easycalc.kr@gmail.com`, `Google Analytics`, `localStorage`, `GitHub Pages`, `Google AdSense` 등)와 링크·법령 인용은 원문 그대로 두고, 8개 언어 본문의 가이드 링크만 `/en/guide/`(영어 가이드)로 연결
+  - 푸터 소개·문의·개인정보 링크는 이제 각 언어판(`/<lang>/about/` 등)으로 연결. 소개·문의·개인정보 3종 페이지의 hreflang·언어 드롭다운·브라우저 언어 전환 배너는 10개 언어 서로를 가리킴(가이드 페이지는 기존대로 ko·en만)
+  - 새 내용을 고칠 때는 ko·en을 원본으로 먼저 고치고 8개 언어도 같이 고치기. 새 페이지를 추가하면 `build.py` 4번 절의 `['about', 'contact', 'privacy']` 목록에 넣기
 
 ### 홈 화면 앱 (PWA, 2026-10-18 추가)
 - 언어별 `manifest.webmanifest` (시작 화면 = 그 언어 홈, 길게 누르면 계산기 5종 바로가기)
@@ -87,6 +91,17 @@
 - 연봉 계산기 "월급에서 떼는 보험" 선택: 국민연금·장기요양·고용보험을 각각 끌 수 있음(기본은 모두 켬). `netPay(..., off)`의 p/c/e, 공유 링크 `off=pe`. 국적별 적용 제외국은 바뀌므로 화면에 국가명을 적지 않음
 - 연봉 인상(`/raise/`)에는 아직 보험 선택이 없음
 
+### 헤더·메뉴·홈 개편 시안 (브랜치 `feat/unified-header-nav`)
+- 상단 헤더는 build.py `site_header()`가 모든 페이지(홈·계산기·가이드·소개 등)에 같은 모양으로 넣는다: 왼쪽 `EasyCalc` 로고, 가운데 `실수령액`·`퇴직금`·`연차`·`금융 계산기 ▾`(연봉 인상·대출이자·예·적금·복리 투자·물가·더치페이)·`가이드`, 오른쪽 언어 선택 1개. `소개`는 푸터에만
+- 1024px 미만에서는 메뉴 버튼(≡)으로 접힘. 계산기 페이지의 알약 탭 줄(`.tabs`)은 없애고 헤더 메뉴로 통합(calc.html 원본의 탭 버튼은 남아 있고, JS는 탭 요소가 없어도 동작)
+- 홈 언어 버튼(`lang_band`)은 1줄 컴팩트 칩(모바일에서는 가로 스크롤)
+- 브라우저 언어가 페이지 언어와 다르면 맨 위에 `🌐 Xem bằng Tiếng Việt` 같은 전환 배너(`site_js()`, `langView` 키). 닫으면 localStorage `ech-lang-hint`에 기억
+- 히어로 배지 `heroBadge`(2027.01 확정 요율 반영 · 고용보험 1.0%), 급여 명세서 빠른 예시 버튼 3개(`presetMin`·`preset3k`·`preset5k`, 설명 `homeExMin`·`homeEx30`·`homeEx50`). 숫자는 build.py가 `netPay`로 빌드할 때 계산해 HTML에 넣음(`NUM['presets']`, faq-numbers.json). 기본 선택은 ko=연봉 5천, 그 외=최저임금
+- 새 문구(navSalary·navSev·navLeave·navFin·navMenu·heroBadge·preset*·homeEx*·langView, bas_salary의 대통령령 문구)는 원어민 검수 필요(km·my·ne·uz 우선)
+- 계산 기준 출처에 고용보험법 시행령(대통령령 제37052호)·보험료징수법 시행령(제37053호) 링크 추가(ko·en)
+- 시급 모드 비과세 기본값은 0원으로 변경 완료(아래 "외부 점검 반영")
+- 1024px 미만에서 언어 선택 칸 너비를 화면에 맞춰 줄임(`calc(100vw - 240px)`) → 320px 휴대폰까지 헤더 1줄
+
 ### 시급·월급 입력 (2026-12-31)
 - 연봉 계산기에서 시급/월급/연봉 선택(`pmode` h/m/y). 한국어는 연봉 5천만, 그 외 언어는 시급 10,700원·주 40시간·비과세 0으로 시작(build.py `prerender`가 HTML 초기값을 바꿈)
 - 월 유급시간 `monthHours()` = (주 시간 + 주휴) × 365÷7÷12 반올림, 주 15시간 미만 주휴 없음, 40시간까지
@@ -110,8 +125,7 @@
 - 비과세 기본값: 시급은 0원, 월급·연봉은 20만 원(한국어). 직접 고친 값과 공유 링크 값은 유지 (`syncFree`, `freeSet`)
 - `reading()`을 `won()`과 같은 반올림으로 통일 → 큰 숫자와 한글 표기의 1원 차이 해결. test_calc.py가 매 빌드마다 비교
 - `404.html`: build.py가 생성. 주소의 언어 폴더를 보고 10개 언어 중 하나로 안내. noindex, sitemap 제외. 문구는 build.py `NF` (km·my·ne·uz 원어민 검수 필요)
-- `/salary/` 한국어 `<title>`에 월급·시급·최저임금·주휴수당 추가
-- 소개(ko·en): 계산기 9종 모두 표시, 소득세 설명을 간이세액표 기준으로 수정
+- 소개(10개 언어): 계산기 9종 모두 표시, 소득세 설명을 간이세액표 기준으로 수정 (vi~my 새 문장은 원어민 검수 필요)
 
 ## 3. 적용 중인 요율·기준 (2027.1~)
 | 항목 | 값 |

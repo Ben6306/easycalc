@@ -1247,25 +1247,361 @@
   <url><loc>https://easycalc.co.kr/about/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
   </url>
   <url><loc>https://easycalc.co.kr/en/about/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/vi/about/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/zh/about/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/ne/about/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/id/about/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/km/about/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/uz/about/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/th/about/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/my/about/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/about/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/about/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/about/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/about/"/>
   </url>
   <url><loc>https://easycalc.co.kr/contact/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
   </url>
   <url><loc>https://easycalc.co.kr/en/contact/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/vi/contact/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/zh/contact/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/ne/contact/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/id/contact/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/km/contact/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/uz/contact/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/th/contact/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/my/contact/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/contact/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/contact/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/contact/"/>
   </url>
   <url><loc>https://easycalc.co.kr/privacy/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
   </url>
   <url><loc>https://easycalc.co.kr/en/privacy/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/vi/privacy/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/zh/privacy/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/ne/privacy/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/id/privacy/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/km/privacy/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/uz/privacy/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/th/privacy/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/my/privacy/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/privacy/"/>
   </url>
 </urlset>
