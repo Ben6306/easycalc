@@ -275,6 +275,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .topbar-in{flex-wrap:wrap;gap:8px}
 .topbar .brand{font-size:26px;flex:1 1 auto}
 .topbar .langsel{order:4;margin-left:0}
+.topbar .langsel select{max-width:min(11em,calc(100vw - 240px))} /* 좁은 휴대폰에서도 로고·언어·메뉴 버튼이 한 줄에 */
 .navbtn{display:inline-flex;order:5}
 .snav{display:none;order:10;flex:1 0 100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,32,27,.10)}
 .topbar.open .snav{display:flex}
@@ -342,9 +343,13 @@ main.page{display:flex;flex-direction:column;gap:18px}
 <h2>Bạn có thể làm gì</h2>
 <ul>
 <li><a href="/vi/salary/">Máy tính lương thực nhận tại Hàn Quốc</a>: lương thực nhận hằng tháng sau khi trừ bảo hiểm xã hội và thuế</li>
+<li><a href="/vi/raise/">Máy tính tăng lương thực nhận</a>: phần tăng lương thực sự vào tài khoản mỗi tháng</li>
 <li><a href="/vi/severance/">Máy tính trợ cấp thôi việc</a>: trợ cấp thôi việc theo luật, dựa trên ngày vào làm, ngày làm việc cuối và tiền lương gần đây</li>
 <li><a href="/vi/leave/">Máy tính nghỉ phép năm</a>: số ngày phép theo thâm niên và tiền cho ngày phép chưa dùng</li>
 <li><a href="/vi/loan/">Máy tính lãi vay</a>: tiền trả hằng tháng và tổng lãi cho ba cách trả góp (trả đều gốc lãi, trả đều gốc, trả gốc cuối kỳ)</li>
+<li><a href="/vi/saving/">Máy tính lãi tiền gửi và tiết kiệm</a>: tiền lãi sau thuế theo lãi đơn hoặc lãi kép hằng tháng</li>
+<li><a href="/vi/invest/">Máy tính đầu tư lãi kép</a>: số tiền ban đầu và khoản góp hằng tháng có thể tăng lên bao nhiêu</li>
+<li><a href="/vi/inflation/">Máy tính lạm phát</a>: giá cả sau vài năm và giá trị của số tiền hiện có</li>
 <li><a href="/vi/dutch/">Máy tính chia tiền</a>: chia đều, chia theo từng khoản như chầu 1, chầu 2, kèm câu nhắn sẵn để gửi vào nhóm chat</li>
 </ul>
 <p>Để người đang làm việc tại Hàn Quốc cũng dùng được bằng tiếng mẹ đẻ, các máy tính có tiếng Hàn, tiếng Anh, tiếng Việt, tiếng Trung, tiếng Nepal, tiếng Indonesia, tiếng Khmer, tiếng Uzbek, tiếng Thái và tiếng Myanmar.</p>
@@ -357,7 +362,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
 </ul>
 
 <h2>Xin lưu ý</h2>
-<p>Kết quả của EasyCalc chỉ mang tính tham khảo. Thuế thu nhập trong máy tính lương là ước tính và có thể khác với phiếu lương thực tế hoặc điều kiện vay của ngân hàng. Trước khi đưa ra quyết định quan trọng, hãy hỏi nhân viên phụ trách lương ở công ty, ngân hàng hoặc chuyên gia thuế.</p>
+<p>Kết quả của EasyCalc chỉ mang tính tham khảo. Thuế thu nhập trong máy tính lương là khoản khấu trừ hằng tháng theo bảng khấu trừ thuế giản lược của Cục Thuế Quốc gia. Thuế thực tế cả năm được điều chỉnh khi quyết toán thuế cuối năm nên có thể khác. Kết quả cũng có thể khác với phiếu lương thực tế hoặc điều kiện vay của ngân hàng. Trước khi đưa ra quyết định quan trọng, hãy hỏi nhân viên phụ trách lương ở công ty, ngân hàng hoặc chuyên gia thuế.</p>
 
 <h2>Người vận hành</h2>
 <p>EasyCalc là trang do một cá nhân vận hành. Nếu bạn thấy lỗi tính toán hoặc muốn thêm máy tính mới, hãy cho biết qua <a href="/vi/contact/">trang liên hệ</a>.</p>

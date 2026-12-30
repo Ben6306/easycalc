@@ -45,8 +45,9 @@ def js_const(name):
 
 wh = re.search(r'^window\.WH_TABLE=.*$', calc, re.M).group(0)
 JS = 'const window={};' + wh + '\n' + '\n'.join(
-    [js_const(n) for n in ['fl10', 'pad', 'D', 'addM', 'fullMonths', 'leaveDays']] +
-    [js_function(n) for n in ['whBase', 'withholding', 'netPay', 'schedule', 'savCalc', 'severance', 'invCalc', 'inflCalc', 'raiseCalc', 'monthHours', 'otPay']]) + r'''
+    [js_const(n) for n in ['won', 'fl10', 'pad', 'D', 'addM', 'fullMonths', 'leaveDays']] +
+    [js_function(n) for n in ['whBase', 'withholding', 'netPay', 'schedule', 'savCalc', 'severance', 'invCalc', 'inflCalc', 'raiseCalc', 'monthHours', 'otPay', 'reading']]) + r'''
+const lang='ko';
 const C=JSON.parse(require('fs').readFileSync(0,'utf8')),R={};
 R.mh=C.mh.map(monthHours);R.ot=C.ot.map(a=>otPay(...a));
 R.salary=C.salary.map(a=>netPay(...a));
@@ -56,6 +57,7 @@ R.sev=C.sev.map(([s,e,p,b,l])=>severance(D(s),D(e),p,b,l));
 R.leave=C.leave.map(([s,b])=>{const m=fullMonths(D(s),D(b)),y=Math.floor(m/12);return y<1?Math.min(11,m):leaveDays(y)});
 R.invest=C.invest.map(a=>invCalc(...a));R.infl=C.infl.map(a=>inflCalc(...a));
 R.raise=C.raise.map(a=>{const r=raiseCalc(...a);r.chk=netPay(r.newPay,a[2],a[3],a[4],0,100).net-netPay(a[0],a[2],a[3],a[4],0,100).net;return r});
+R.read=C.sev.map((a,i)=>R.sev[i].amount).concat([0.4,9999.5,10000,1e8-0.4,123456789.5]).map(v=>[v,won(v),reading(v)]);
 process.stdout.write(JSON.stringify(R));'''
 
 
@@ -232,6 +234,11 @@ def main():
         check(f'퇴직금 {a} 재직일수', r['days'], w['days']); check(f'퇴직금 {a} 3개월 일수', r['pDays'], w['pDays'])
         check(f'퇴직금 {a} 지급 대상', r['eligible'], w['eligible'])
         check(f'퇴직금 {a} 금액', r['amount'], w['amount'], 1e-4)
+    # 큰 숫자(won)와 한글 표기(reading)가 같은 금액인지
+    for v, big, kr in R['read']:
+        m = re.match(r'(?:([\d,]+)억)? ?(?:([\d,]+)만)? ?([\d,]+)? 원$', kr)
+        got = sum(int((g or '0').replace(',', '')) * u for g, u in zip(m.groups(), (10**8, 10**4, 1))) if m else 0
+        check(f'금액 표기 {v}', got, int(big.replace(',', '')))
     for a, r in zip(CASES['leave'], R['leave']):
         check(f'연차 {a}', r, py_leave(*a))
 

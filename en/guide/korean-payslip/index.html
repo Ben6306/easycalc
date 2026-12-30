@@ -265,6 +265,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .topbar-in{flex-wrap:wrap;gap:8px}
 .topbar .brand{font-size:26px;flex:1 1 auto}
 .topbar .langsel{order:4;margin-left:0}
+.topbar .langsel select{max-width:min(11em,calc(100vw - 240px))} /* 좁은 휴대폰에서도 로고·언어·메뉴 버튼이 한 줄에 */
 .navbtn{display:inline-flex;order:5}
 .snav{display:none;order:10;flex:1 0 100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,32,27,.10)}
 .topbar.open .snav{display:flex}
