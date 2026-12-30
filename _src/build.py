@@ -382,7 +382,8 @@ def lang_band(l, sub=''):
 # ---------- 1. 계산기 페이지 / calculator pages ----------
 # 검색엔진이 자바스크립트 실행 전에도 읽도록 문구·표·FAQ를 HTML에 미리 넣음 (화면에서는 calc.html의 JS가 같은 값으로 다시 채움)
 FAQ = json.load(open(os.path.join(SRC, 'faq.json'), encoding='utf-8'))
-RANGE = list(range(30_000_000, 100_000_001, 10_000_000))  # calc.html calcSalary의 연봉 구간과 같게
+RANGE = list(range(30_000_000, 100_000_001, 10_000_000))  # calc.html calcSalary의 연봉 구간과 같게 (한국어: 연봉으로 시작)
+RANGE_FW = [27_000_000, 30_000_000, 33_000_000, 36_000_000, 42_000_000, 48_000_000, 54_000_000, 60_000_000]  # 그 외 언어: 시급으로 시작, 비과세 0
 NUMS_FILE = os.path.join(SRC, 'faq-numbers.json')  # node 없을 때 쓰는 계산값
 
 
@@ -401,7 +402,8 @@ def load_numbers():
     wh = re.search(r'^window\.WH_TABLE=.*$', calc, re.M).group(0)
     fl = re.search(r'^const fl10=.*$', calc, re.M).group(0)
     code = '\n'.join(['const window={};' + wh, fl] + [js_fn(n) for n in ('whBase', 'withholding', 'netPay', 'schedule', 'invCalc')]) + f"""
-const R={{net:{{}},loan:{{}}}};for(const p of {json.dumps(pays)}){{const r=netPay(p,200000,1,0,0,100);R.net[p]=[r.monthly,r.ded,r.net]}}
+const R={{net:{{}},net0:{{}},loan:{{}}}};for(const p of {json.dumps(RANGE_FW)}){{const r=netPay(p,0,1,0,0,100);R.net0[p]=[r.monthly,r.ded,r.net]}}
+for(const p of {json.dumps(pays)}){{const r=netPay(p,200000,1,0,0,100);R.net[p]=[r.monthly,r.ded,r.net]}}
 R.netm=netPay(...{json.dumps(HOME_SAMPLE_FW['args'])}).net;
 for(const m of ['annuity','principal','bullet'])R.loan[m]=schedule(300000000,4.2,360,m).ti;
 R.inv=invCalc(0,500000,7,240,'m').value;process.stdout.write(JSON.stringify(R));"""
@@ -470,7 +472,15 @@ def prerender(l, tool, body):
             sec = fill(sec)
             sec = re.sub(r'<h2( data-t="' + TOOL_H[tool] + r'")>(.*?)</h2>', r'<h1\1>\2</h1>', sec, count=1)
             if tool == 'salary':
-                rows = ''.join('<tr>' + ''.join(f'<td>{v}</td>' for v in (sal_label(l, a), *(w(x) for x in NUM['net'][str(a)]), w(NUM['net'][str(a)][2] * 12))) + '</tr>' for a in RANGE)
+                rng, nums = (RANGE, NUM['net']) if l == 'ko' else (RANGE_FW, NUM['net0'])
+                if l != 'ko':  # 한국어 외 언어는 최저임금 시급·비과세 0으로 시작
+                    for a, b2 in (('data-pm="h" aria-pressed="false"', 'data-pm="h" aria-pressed="true"'), ('data-pm="y" aria-pressed="true"', 'data-pm="y" aria-pressed="false"'),
+                                  ('data-pmbox="h" hidden', 'data-pmbox="h"'), ('id="s-free" inputmode="numeric" value="200,000"', 'id="s-free" inputmode="numeric" value="0"')):
+                        assert sec.count(a) == 1, a
+                        sec = sec.replace(a, b2)
+                    assert sec.count('data-pmbox="y"') == 2
+                    sec = sec.replace('data-pmbox="y"', 'data-pmbox="y" hidden')
+                rows = ''.join('<tr>' + ''.join(f'<td>{v}</td>' for v in (sal_label(l, a), *(w(x) for x in nums[str(a)]), w(nums[str(a)][2] * 12))) + '</tr>' for a in rng)
                 sec = sec.replace('<tbody id="s-body"></tbody>', f'<tbody id="s-body">{rows}</tbody>', 1)
             b = 'salary' if tool == 'raise' else tool
             if 'bas_' + b in t:
@@ -539,7 +549,8 @@ def home_receipt(l):
 for l in LANGS:
     t = I18N[l]
     a = home_sample(l)['args']
-    try_url = f'{base(l)}salary/#pay={a[0]}&free={a[1]}&fam={a[2]}&kid={a[3]}&sev={a[4]}&wh={a[5]}'
+    amt = 'pay=' + str(a[0]) if l == 'ko' else 'pm=h&hr=10700&wk=40'
+    try_url = f'{base(l)}salary/#{amt}&free={a[1]}&fam={a[2]}&kid={a[3]}&sev={a[4]}&wh={a[5]}'
     def cards(xs):
         return '<div class="tools">' + ''.join(f'<a class="tool" href="{base(l)}{x}/"><h3>{esc(t[TOOL_H[x]])}</h3><p>{esc(t[TOOL_LEDE[x]])}</p></a>' for x in xs) + '</div>'
     tools = (f'<section class="hsec"><h2 class="sec-h">{esc(t["homeWork"])}</h2>{cards(WORK_TOOLS)}</section>\n'

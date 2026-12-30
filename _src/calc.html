@@ -356,7 +356,27 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px}
   <section class="panel" id="salary" role="tabpanel" aria-labelledby="tab-salary" hidden>
     <div class="card">
       <div><h2 data-t="salH"></h2><p class="lede" data-t="salLede"></p></div>
-      <div class="field"><label for="s-pay" data-t="salAnnual"></label>
+      <div class="field"><span class="lbl" data-t="pmLbl"></span>
+        <div class="seg" id="pmSeg">
+          <button data-pm="h" aria-pressed="false" data-t="pmH"></button>
+          <button data-pm="m" aria-pressed="false" data-t="pmM"></button>
+          <button data-pm="y" aria-pressed="true" data-t="pmY"></button>
+        </div></div>
+      <div class="panel" data-pmbox="h" hidden>
+        <div class="row">
+          <div class="field"><label for="s-hr" data-t="hrL"></label>
+            <div class="inbox"><input id="s-hr" inputmode="numeric" value="10,700"><span data-t="cur"></span></div></div>
+          <div class="field"><label for="s-wk" data-t="wkL"></label>
+            <div class="inbox"><input id="s-wk" inputmode="numeric" value="40"><span data-t="hrU"></span></div></div>
+        </div>
+        <div class="hint" id="s-hr-res"></div>
+        <div class="warn" id="s-low" role="status" hidden></div>
+        <div class="hint" data-t="wkHint"></div>
+      </div>
+      <div class="field" data-pmbox="m" hidden><label for="s-mon" data-t="monL"></label>
+        <div class="inbox"><input id="s-mon" inputmode="numeric" value="2,236,300"><span data-t="cur"></span></div>
+        <div class="hint" id="s-mon-kr"></div></div>
+      <div class="field" data-pmbox="y"><label for="s-pay" data-t="salAnnual"></label>
         <div class="inbox"><input id="s-pay" inputmode="numeric" value="50,000,000"><span data-t="cur"></span></div>
         <div class="hint" id="s-pay-kr"></div>
         <div class="chips" id="salChips">
@@ -365,7 +385,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px}
           <button class="chip" data-sadd="10000000" data-t="add10m"></button>
           <button class="chip" data-sadd="0" data-t="clear"></button>
         </div></div>
-      <div class="field"><span class="lbl" data-t="sev"></span>
+      <div class="field" data-pmbox="y"><span class="lbl" data-t="sev"></span>
         <div class="seg" id="sevSeg">
           <button data-sev="0" aria-pressed="true" data-t="sevSep"></button>
           <button data-sev="1" aria-pressed="false" data-t="sevIn"></button>
@@ -681,7 +701,7 @@ ko:{langName:'한국어',
  schedH:'월별 상환표',showAll:'전체 보기 ({0}개월)',show12:'12개월만 보기',thNo:'회차',thPay:'납입금',thPrin:'원금',thInt:'이자',thBal:'남은 원금',
  schedNote:'이자는 월 단위(연이율 ÷ 12)로 계산했습니다. 실제 은행은 일 단위 계산, 중도상환수수료 등으로 금액이 조금 다를 수 있어요.',
  enterLoan:'대출 금액과 기간을 입력하세요',
- salH:'연봉 실수령액 계산기 2027',salLede:'세전 연봉에서 4대보험과 세금을 빼고 매달 통장에 들어오는 돈을 계산합니다. 2027년 1월 기준 요율.',
+ salH:'연봉 실수령액 계산기 2027',salLede:'시급, 월급, 연봉에서 4대보험과 세금을 빼고 매달 통장에 들어오는 돈을 계산합니다. 2027년 1월 기준 요율.',
  salAnnual:'세전 연봉',add1m:'+100만',add5m:'+500만',sev:'퇴직금',sevSep:'연봉에 별도',sevIn:'연봉에 포함',sevHint:'포함이면 연봉을 13으로 나눠 월급을 계산해요.',
  nontax:'비과세 (월)',nontaxHint:'식대는 월 20만 원까지 비과세',fam:'부양가족 (본인 포함)',kids:'그중 8세~20세 자녀',
  payslip:'월 급여 명세',rateTag:'2027.01 요율',netEst:'월 실수령액 (추정)',annualNet:'연 실수령 약 {0}',exSev:' (퇴직금 제외)',
@@ -1193,6 +1213,19 @@ my:{tabSev:'အလုပ်ထွက်ထောက်ပံ့ငွေ',svH:'�
  th:{"homeWork": "งานของคุณในเกาหลี", "homeMoney": "การเงินในชีวิตประจำวัน", "homeLang": "เลือกภาษาของคุณ", "insH": "ประกันที่หักจากเงินเดือน", "insHint": "บางรายการขึ้นอยู่กับสัญชาติและวีซ่า แตะเพื่อปิดรายการที่ไม่มีในสลิปเงินเดือนของคุณ"},
  my:{"homeWork": "ကိုရီးယားရှိ သင့်အလုပ်", "homeMoney": "နေ့စဉ် ငွေကြေး", "homeLang": "သင့်ဘာသာစကားကို ရွေးပါ", "insH": "လစာမှ နုတ်သော အာမခံ", "insHint": "အချို့သည် နိုင်ငံသားနှင့် ဗီဇာပေါ် မူတည်သည်။ လစာစာရွက်တွင် မပါသည်များကို နှိပ်၍ ပိတ်ပါ။"}
 };for(const l in S)Object.assign(window.I18N[l],S[l])})();
+/* 시급·월급 입력 문구 / hourly & monthly pay strings (최저임금 연도가 바뀌면 lowW 고치기) */
+(function(){const S={
+ ko:{"pmLbl": "급여를 어떻게 받으세요?", "pmH": "시급", "pmM": "월급", "pmY": "연봉", "hrL": "시급", "wkL": "1주 근무시간", "hrU": "시간", "wkHint": "잔업을 뺀 약속한 시간(소정근로시간)을 넣으세요. 최대 40시간이며 잔업수당은 포함하지 않아요.", "monL": "세전 월급", "hrRes": "한 달 약 {0} ({1}시간분). 이 중 약 {2}은 주휴수당이에요.", "hrRes0": "한 달 약 {0} ({1}시간분). 주 15시간 미만이면 주휴수당이 없어요.", "lowW": "2027년 최저임금 {0}보다 적어요. 수습 기간이 아니라면 회사에 확인하고, 도움이 필요하면 1577-0071(외국인력상담센터)이나 1350(고용노동부)에 문의하세요."},
+ en:{"pmLbl": "How are you paid?", "pmH": "Hourly", "pmM": "Monthly", "pmY": "Yearly", "hrL": "Hourly wage", "wkL": "Regular hours per week", "hrU": "hours", "wkHint": "Enter your contract hours without overtime, up to 40. Overtime pay is not included.", "monL": "Monthly pay before tax", "hrRes": "About {0} a month ({1} paid hours). About {2} of this is weekly holiday pay (주휴수당).", "hrRes0": "About {0} a month ({1} paid hours). Under 15 hours a week, there is no weekly holiday pay (주휴수당).", "lowW": "This is below the 2027 minimum wage of {0}. Unless you are on probation, ask your employer. For help, call 1577-0071 (Foreign Workforce Counseling Center) or 1350 (Ministry of Employment and Labor)."},
+ vi:{"pmLbl": "Bạn được trả lương theo cách nào?", "pmH": "Theo giờ", "pmM": "Theo tháng", "pmY": "Theo năm", "hrL": "Lương theo giờ", "wkL": "Số giờ làm chính thức mỗi tuần", "hrU": "giờ", "wkHint": "Nhập số giờ trong hợp đồng, không tính tăng ca, tối đa 40. Chưa gồm tiền tăng ca.", "monL": "Lương tháng trước thuế", "hrRes": "Khoảng {0} mỗi tháng ({1} giờ được trả lương). Trong đó khoảng {2} là tiền ngày nghỉ hằng tuần (주휴수당).", "hrRes0": "Khoảng {0} mỗi tháng ({1} giờ được trả lương). Làm dưới 15 giờ/tuần thì không có tiền ngày nghỉ hằng tuần (주휴수당).", "lowW": "Thấp hơn lương tối thiểu 2027 là {0}. Nếu không phải thời gian thử việc, hãy hỏi công ty. Cần giúp đỡ, gọi 1577-0071 (Trung tâm tư vấn lao động nước ngoài) hoặc 1350 (Bộ Việc làm và Lao động)."},
+ zh:{"pmLbl": "您的工资怎么计算？", "pmH": "时薪", "pmM": "月薪", "pmY": "年薪", "hrL": "时薪", "wkL": "每周正常工作时间", "hrU": "小时", "wkHint": "请输入合同约定的工时，不含加班，最多40小时。不包括加班费。", "monL": "税前月薪", "hrRes": "每月约 {0}（{1} 小时）。其中约 {2} 是周休津贴（주휴수당）。", "hrRes0": "每月约 {0}（{1} 小时）。每周不足15小时则没有周休津贴（주휴수당）。", "lowW": "低于2027年最低工资 {0}。如果不是试用期，请向公司确认。需要帮助时可拨打 1577-0071（外国人力咨询中心）或 1350（雇佣劳动部）。"},
+ ne:{"pmLbl": "तपाईंको तलब कसरी दिइन्छ?", "pmH": "प्रतिघण्टा", "pmM": "मासिक", "pmY": "वार्षिक", "hrL": "प्रतिघण्टा ज्याला", "wkL": "हप्ताको नियमित काम गर्ने घण्टा", "hrU": "घण्टा", "wkHint": "ओभरटाइम बाहेक सम्झौताको घण्टा राख्नुहोस्, बढीमा 40। ओभरटाइमको पैसा समावेश छैन।", "monL": "कर अघिको मासिक तलब", "hrRes": "महिनाको करिब {0} ({1} घण्टा)। यसमध्ये करिब {2} साप्ताहिक बिदा भत्ता (주휴수당) हो।", "hrRes0": "महिनाको करिब {0} ({1} घण्टा)। हप्तामा 15 घण्टाभन्दा कम भए साप्ताहिक बिदा भत्ता (주휴수당) पाइँदैन।", "lowW": "यो 2027 को न्यूनतम ज्याला {0} भन्दा कम छ। परीक्षणकाल होइन भने कम्पनीलाई सोध्नुहोस्। सहयोग चाहिए 1577-0071 (विदेशी कामदार परामर्श केन्द्र) वा 1350 (रोजगार तथा श्रम मन्त्रालय) मा फोन गर्नुहोस्।"},
+ id:{"pmLbl": "Bagaimana Anda dibayar?", "pmH": "Per jam", "pmM": "Per bulan", "pmY": "Per tahun", "hrL": "Upah per jam", "wkL": "Jam kerja biasa per minggu", "hrU": "jam", "wkHint": "Masukkan jam sesuai kontrak tanpa lembur, paling banyak 40. Uang lembur tidak termasuk.", "monL": "Gaji bulanan sebelum pajak", "hrRes": "Sekitar {0} per bulan ({1} jam dibayar). Sekitar {2} di antaranya adalah upah libur mingguan (주휴수당).", "hrRes0": "Sekitar {0} per bulan ({1} jam dibayar). Di bawah 15 jam seminggu tidak ada upah libur mingguan (주휴수당).", "lowW": "Ini di bawah upah minimum 2027 sebesar {0}. Jika bukan masa percobaan, tanyakan kepada perusahaan. Untuk bantuan, hubungi 1577-0071 (Pusat Konseling Pekerja Asing) atau 1350 (Kementerian Ketenagakerjaan)."},
+ km:{"pmLbl": "តើអ្នកទទួលប្រាក់ឈ្នួលតាមរបៀបណា?", "pmH": "ក្នុងមួយម៉ោង", "pmM": "ប្រចាំខែ", "pmY": "ប្រចាំឆ្នាំ", "hrL": "ប្រាក់ឈ្នួលក្នុងមួយម៉ោង", "wkL": "ម៉ោងធ្វើការធម្មតាក្នុងមួយសប្តាហ៍", "hrU": "ម៉ោង", "wkHint": "បញ្ចូលម៉ោងតាមកិច្ចសន្យា មិនរួមថែមម៉ោង យ៉ាងច្រើន 40។ មិនរួមប្រាក់ថែមម៉ោងទេ។", "monL": "ប្រាក់ខែមុនកាត់ពន្ធ", "hrRes": "ប្រហែល {0} ក្នុងមួយខែ ({1} ម៉ោង)។ ក្នុងនោះប្រហែល {2} គឺប្រាក់ថ្ងៃឈប់សម្រាកប្រចាំសប្តាហ៍ (주휴수당)។", "hrRes0": "ប្រហែល {0} ក្នុងមួយខែ ({1} ម៉ោង)។ ក្រោម 15 ម៉ោងក្នុងមួយសប្តាហ៍ គ្មានប្រាក់ថ្ងៃឈប់សម្រាកប្រចាំសប្តាហ៍ (주휴수당) ទេ។", "lowW": "តិចជាងប្រាក់ឈ្នួលអប្បបរមា 2027 គឺ {0}។ បើមិនមែនរយៈពេលសាកល្បងទេ សូមសួរក្រុមហ៊ុន។ បើត្រូវការជំនួយ ទូរសព្ទ 1577-0071 (មជ្ឈមណ្ឌលប្រឹក្សាកម្មករបរទេស) ឬ 1350 (ក្រសួងការងារ)។"},
+ uz:{"pmLbl": "Sizga haq qanday toʻlanadi?", "pmH": "Soatbay", "pmM": "Oylik", "pmY": "Yillik", "hrL": "Soatlik ish haqi", "wkL": "Haftalik asosiy ish soati", "hrU": "soat", "wkHint": "Shartnomadagi soatni kiriting, qoʻshimcha ishsiz, koʻpi bilan 40. Qoʻshimcha ish haqi kiritilmagan.", "monL": "Soliqqacha oylik maosh", "hrRes": "Oyiga taxminan {0} ({1} soat). Shundan taxminan {2} haftalik dam olish kuni haqi (주휴수당).", "hrRes0": "Oyiga taxminan {0} ({1} soat). Haftasiga 15 soatdan kam boʻlsa, haftalik dam olish kuni haqi (주휴수당) yoʻq.", "lowW": "Bu 2027-yilgi eng kam ish haqidan ({0}) past. Sinov muddatida boʻlmasangiz, kompaniyadan soʻrang. Yordam uchun 1577-0071 (Chet ellik ishchilar maslahat markazi) yoki 1350 (Mehnat vazirligi) ga qoʻngʻiroq qiling."},
+ th:{"pmLbl": "คุณได้รับค่าจ้างแบบไหน", "pmH": "รายชั่วโมง", "pmM": "รายเดือน", "pmY": "รายปี", "hrL": "ค่าจ้างต่อชั่วโมง", "wkL": "ชั่วโมงทำงานปกติต่อสัปดาห์", "hrU": "ชั่วโมง", "wkHint": "ใส่ชั่วโมงตามสัญญา ไม่รวมล่วงเวลา สูงสุด 40 ยังไม่รวมค่าล่วงเวลา", "monL": "เงินเดือนก่อนหักภาษี", "hrRes": "ประมาณ {0} ต่อเดือน ({1} ชั่วโมง) ในจำนวนนี้ประมาณ {2} เป็นค่าจ้างวันหยุดประจำสัปดาห์ (주휴수당)", "hrRes0": "ประมาณ {0} ต่อเดือน ({1} ชั่วโมง) ถ้าทำงานน้อยกว่า 15 ชั่วโมงต่อสัปดาห์จะไม่มีค่าจ้างวันหยุดประจำสัปดาห์ (주휴수당)", "lowW": "ต่ำกว่าค่าแรงขั้นต่ำปี 2027 ที่ {0} หากไม่ใช่ช่วงทดลองงาน ให้สอบถามบริษัท ต้องการความช่วยเหลือ โทร 1577-0071 (ศูนย์ให้คำปรึกษาแรงงานต่างชาติ) หรือ 1350 (กระทรวงแรงงานเกาหลี)"},
+ my:{"pmLbl": "သင့်လုပ်ခကို ဘယ်လို ပေးပါသလဲ?", "pmH": "တစ်နာရီအလိုက်", "pmM": "လစဉ်", "pmY": "နှစ်စဉ်", "hrL": "တစ်နာရီ လုပ်ခ", "wkL": "တစ်ပတ် ပုံမှန် အလုပ်ချိန်", "hrU": "နာရီ", "wkHint": "စာချုပ်ပါ အလုပ်ချိန်ကို အချိန်ပို မပါဘဲ ထည့်ပါ၊ အများဆုံး 40။ အချိန်ပိုကြေး မပါဝင်ပါ။", "monL": "အခွန်မနုတ်မီ လစဉ်လစာ", "hrRes": "တစ်လ {0} ခန့် ({1} နာရီ)။ ၎င်းအနက် {2} ခန့်သည် အပတ်စဉ် နားရက်ကြေး (주휴수당) ဖြစ်သည်။", "hrRes0": "တစ်လ {0} ခန့် ({1} နာရီ)။ တစ်ပတ် 15 နာရီအောက် ဖြစ်ပါက အပတ်စဉ် နားရက်ကြေး (주휴수당) မရပါ။", "lowW": "2027 အနည်းဆုံးလုပ်ခ {0} ထက် နည်းနေသည်။ အစမ်းခန့်ကာလ မဟုတ်ပါက ကုမ္ပဏီကို မေးပါ။ အကူအညီလိုပါက 1577-0071 (နိုင်ငံခြားသား အလုပ်သမား အကြံပေးစင်တာ) သို့မဟုတ် 1350 (အလုပ်သမားဝန်ကြီးဌာန) ကို ဖုန်းဆက်ပါ။"}
+};for(const l in S)Object.assign(window.I18N[l],S[l])})();
 /* 예·적금 계산기 문구 / deposit & savings strings */
 (function(){const S={
  ko:{tabSave:'예·적금',savH:'예·적금 이자 계산기',savLede:'예금이나 적금에 가입하면 세금을 떼고 실제로 얼마를 받는지 계산해 보세요. 단리·복리와 세율을 바꿔 가며 비교할 수 있어요.',savKind:'상품 종류',savDeposit:'예금 (목돈 한 번에)',savSaving:'적금 (매달 납입)',savAmtD:'예치 금액',savAmtS:'월 납입액',savRate:'연 이자율 (세전)',savTerm:'가입 기간',savMethod:'이자 계산 방식',savSimple:'단리',savCompound:'월복리',savSimpleDesc:'원금에만 이자가 붙어요. 일반적인 정기예금·정기적금에 많이 쓰이는 방식이에요.',savCompDesc:'매달 생긴 이자를 원금에 더해 다음 달 이자를 계산해요. 이자에도 이자가 붙어서 기간이 길수록 차이가 커져요.',savTax:'이자소득세율',savTaxGen:'일반과세 15.4%',savTaxFree:'비과세 0%',savTaxHint:'일반 이자에는 소득세 14% + 지방소득세 1.4%가 붙어요. 저율과세·비과세 상품은 세율을 직접 입력하세요.',savResult:'만기 수령액 (세후, 추정)',savPrinD:'예치 원금',savPrinS:'총 납입 원금',savPeriod:'가입 기간',savMonthsV:'{0}개월',savGross:'세전 이자',savTaxLine:'이자소득세 ({0}%)',savNetInt:'세후 이자',savYield:'원금 대비 세후 수익률',savLgN:'세후 이자 {0}%',savLgT:'세금 {0}%',savHalf:'적금은 매달 나눠 넣어서 돈이 맡겨진 기간이 평균 절반 정도예요. 연 {0}%여도 납입한 원금 대비 세전 수익률은 약 {1}%입니다.',savWarn:'이 이자만으로 2천만 원을 넘어요. 한 해에 받는 이자·배당 합계가 2천만 원을 넘으면 종합과세 대상이 될 수 있으니 세무서나 세무사에게 확인하세요.',savTblH:'개월 수별 이자 (그 기간만큼 유지했을 때)',savThM:'개월',savThP:'누적 원금',savThG:'세전 이자',savThN:'세후 이자',savNote:'적금은 매달 첫날 납입하고 이자는 원 미만을 버리는 방식으로 계산한 추정치예요. 우대금리, 중도해지, 은행별 계산 차이로 실제 금액은 조금 다를 수 있어요. 세율은 상품마다 다르니 가입 전에 은행에서 확인하세요.',enterSav:'금액과 기간을 입력하세요',titles:{saving:'예·적금 이자 계산기 · 세후 이자 단리 복리 비교 | EasyCalc'}},
@@ -1507,23 +1540,38 @@ function netPay(annual,free,fam,kids,sevIn,ratio,off=''){
   const ded=pension+health+care+emp+itax+ltax;
   return{monthly,pension,health,care,emp,itax,ltax,ded,net:monthly-ded};
 }
-function sIn(){return{annual:num($('s-pay').value),free:num($('s-free').value),fam:Math.max(1,Math.floor(num($('s-fam').value))),kids:Math.floor(num($('s-kid').value))}}
+/* 급여 형태: h 시급 / m 월급 / y 연봉. 처음 값은 HTML에서 눌려 있는 버튼 (build.py가 한국어 외 언어는 시급으로 바꿔 둠) */
+const MIN_WAGE=10700;  // 2027년 최저임금 시급 (매년 1월 고치기)
+let pmode=$('pmSeg').querySelector('[aria-pressed="true"]').dataset.pm;
+const setPm=m=>{pmode=m;press($('pmSeg'),'data-pm',m);document.querySelectorAll('[data-pmbox]').forEach(e=>e.hidden=e.dataset.pmbox!==m)};
+/* 월 유급시간 = (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12, 반올림. 주 40시간이면 209시간. 주 15시간 미만은 주휴 없음 */
+function monthHours(wk){const w=Math.min(40,Math.max(0,wk)),hol=w>=15?w/5:0;return{hours:Math.round((w+hol)*365/7/12),share:w?hol/(w+hol):0}}
+function payAnnual(){if(pmode==='m')return Math.floor(num($('s-mon').value))*12;
+  if(pmode==='h')return Math.floor(num($('s-hr').value))*monthHours(num($('s-wk').value)).hours*12;
+  return num($('s-pay').value)}
+function payHints(){const hr=Math.floor(num($('s-hr').value)),h=monthHours(num($('s-wk').value)),mon=hr*h.hours;
+  $('s-hr-res').textContent=mon?tf(h.share?'hrRes':'hrRes0',M(mon),h.hours,M(mon*h.share)):'';
+  $('s-low').hidden=!(hr&&hr<MIN_WAGE);$('s-low').textContent=tf('lowW',M(MIN_WAGE));
+  $('s-mon-kr').textContent=reading(num($('s-mon').value));$('s-pay-kr').textContent=reading(num($('s-pay').value))}
+const sevE=()=>pmode==='y'?sev:0;  // 퇴직금 포함 여부는 연봉일 때만
+$('pmSeg').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b)return;setPm(b.dataset.pm);calcSalary()};
+function sIn(){return{annual:payAnnual(),free:num($('s-free').value),fam:Math.max(1,Math.floor(num($('s-fam').value))),kids:Math.floor(num($('s-kid').value))}}
 function calcSalary(){
-  const s=sIn();$('s-pay-kr').textContent=reading(s.annual);
+  const s=sIn();payHints();
   if(!s.annual){$('s-big').innerHTML=bigM(0);$('s-big-s').textContent='';$('s-lines').innerHTML='';$('s-body').innerHTML='';return}
-  const r=netPay(s.annual,s.free,s.fam,s.kids,sev,whr,insOff);
+  const r=netPay(s.annual,s.free,s.fam,s.kids,sevE(),whr,insOff);
   $('s-big').innerHTML=bigM(r.net);
-  $('s-big-s').textContent=tf('annualNet',reading(Math.round(r.net*12/10000)*10000))+(sev?t('exSev'):'');
+  $('s-big-s').textContent=tf('annualNet',reading(Math.round(r.net*12/10000)*10000))+(sevE()?t('exSev'):'');
   $('s-lines').innerHTML=[[t('grossM'),r.monthly],...(insOff.includes('p')?[]:[[t('pension'),r.pension]]),[t('health'),r.health],...(insOff.includes('c')?[]:[[t('care'),r.care]]),...(insOff.includes('e')?[]:[[t('emp'),r.emp]]),
     [t('itax'),r.itax],[t('ltax'),r.ltax],[t('dedTotal'),r.ded,'strong']]
     .map(([a,b,c],i)=>`<li class="${c||''}"><span>${esc(a)}</span><span>${i>0&&!c?'−':''}${M(b)}</span></li>`).join('');
   const dp=r.ded/r.monthly*100;$('s-split-n').style.width=(100-dp)+'%';$('s-split-d').style.width=dp+'%';
   $('s-lg-n').textContent=tf('netPct',(100-dp).toFixed(1));$('s-lg-d').textContent=tf('dedPct',dp.toFixed(1));
-  const steps=[];for(let a=3e7;a<=1e8;a+=1e7)steps.push(a);
-  $('s-body').innerHTML=steps.map(a=>{const x=netPay(a,s.free,s.fam,s.kids,sev,whr,insOff);
+  const steps=pmode==='y'?[3e7,4e7,5e7,6e7,7e7,8e7,9e7,1e8]:[27e6,3e7,33e6,36e6,42e6,48e6,54e6,6e7];
+  $('s-body').innerHTML=steps.map(a=>{const x=netPay(a,s.free,s.fam,s.kids,sevE(),whr,insOff);
     return`<tr><td>${salLabel(a)}</td><td>${won(x.monthly)}</td><td>${won(x.ded)}</td><td>${won(x.net)}</td><td>${won(x.net*12)}</td></tr>`}).join('');
 }
-['s-pay','s-free','s-fam','s-kid'].forEach(id=>$(id).addEventListener('input',e=>{fmtInput(e.target);calcSalary()}));
+['s-hr','s-wk','s-mon','s-pay','s-free','s-fam','s-kid'].forEach(id=>$(id).addEventListener('input',e=>{fmtInput(e.target);calcSalary()}));
 $('whSeg').onclick=e=>{const b=e.target.closest('[data-wh]');if(!b)return;whr=+b.dataset.wh;[...$('whSeg').children].forEach(c=>c.setAttribute('aria-pressed',c===b));calcSalary()};
 const setIns=o=>{insOff=[...'pce'].filter(x=>o.includes(x)).join('');[...$('insChips').children].forEach(b=>b.setAttribute('aria-pressed',!insOff.includes(b.dataset.ins)))};
 $('insChips').onclick=e=>{const b=e.target.closest('[data-ins]');if(!b)return;const k=b.dataset.ins;setIns(insOff.includes(k)?insOff.replace(k,''):insOff+k);calcSalary()};
@@ -1665,7 +1713,7 @@ $('ifChips').onclick=e=>{const b=e.target.closest('[data-ifr]');if(!b)return;$('
 /* ---------- 결과 링크 공유 / share link (입력값을 주소의 #뒤에 담음: 브라우저가 #뒤는 서버로 보내지 않음. 예전 ?링크도 읽음) ---------- */
 const clean=s=>String(s).replace(/[|~]/g,' ').trim().slice(0,30);
 const SHARE={
-  salary:()=>({pay:num($('s-pay').value),free:num($('s-free').value),fam:num($('s-fam').value),kid:num($('s-kid').value),sev:sev,wh:whr,...(insOff?{off:insOff}:{})}),
+  salary:()=>({...(pmode==='h'?{pm:'h',hr:num($('s-hr').value),wk:num($('s-wk').value)}:pmode==='m'?{pm:'m',mon:num($('s-mon').value)}:{pay:num($('s-pay').value)}),free:num($('s-free').value),fam:num($('s-fam').value),kid:num($('s-kid').value),sev:sevE(),wh:whr,...(insOff?{off:insOff}:{})}),
   severance:()=>({start:$('sv-start').value,end:$('sv-end').value,pay:num($('sv-pay').value),bonus:num($('sv-bonus').value),lpay:num($('sv-lpay').value)}),
   leave:()=>({start:$('lv-start').value,base:$('lv-base').value,wage:num($('lv-wage').value),unused:num($('lv-unused').value)}),
   saving:()=>({kind:savKind,amt:num($('g-amt').value),rate:num($('g-rate').value),term:num($('g-term').value),unit:$('g-unit').value,c:savComp,tax:num($('g-tax').value)}),
@@ -1697,7 +1745,8 @@ function applyShared(tool){
   const setN=(id,k,max)=>{const v=N(k,max);if(v!==null)$(id).value=v.toLocaleString('en-US')};
   const setD=(id,k)=>{const s=q.get(k)||'';if(/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(D(s)))$(id).value=s};
   if(tool==='salary'){
-    setN('s-pay','pay',1e11);setN('s-free','free',1e9);setN('s-fam','fam',99);setN('s-kid','kid',99);
+    if(['h','m'].includes(q.get('pm')))setPm(q.get('pm'));else if(q.has('pay'))setPm('y');  // 예전 링크(pay만 있음)는 연봉
+    setN('s-hr','hr',1e7);setN('s-wk','wk',168);setN('s-mon','mon',1e10);setN('s-pay','pay',1e11);setN('s-free','free',1e9);setN('s-fam','fam',99);setN('s-kid','kid',99);
     const sv=N('sev',1);if(sv!==null){sev=sv?1:0;press($('sevSeg'),'data-sev',sev)}
     const w=N('wh',120);if([80,100,120].includes(w)){whr=w;press($('whSeg'),'data-wh',w)}
     setIns(/^[pce]{1,3}$/.test(q.get('off')||'')?q.get('off'):'');

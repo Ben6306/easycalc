@@ -46,8 +46,9 @@ def js_const(name):
 wh = re.search(r'^window\.WH_TABLE=.*$', calc, re.M).group(0)
 JS = 'const window={};' + wh + '\n' + '\n'.join(
     [js_const(n) for n in ['fl10', 'pad', 'D', 'addM', 'fullMonths', 'leaveDays']] +
-    [js_function(n) for n in ['whBase', 'withholding', 'netPay', 'schedule', 'savCalc', 'severance', 'invCalc', 'inflCalc', 'raiseCalc']]) + r'''
+    [js_function(n) for n in ['whBase', 'withholding', 'netPay', 'schedule', 'savCalc', 'severance', 'invCalc', 'inflCalc', 'raiseCalc', 'monthHours']]) + r'''
 const C=JSON.parse(require('fs').readFileSync(0,'utf8')),R={};
+R.mh=C.mh.map(monthHours);
 R.salary=C.salary.map(a=>netPay(...a));
 R.loan=C.loan.map(a=>{const s=schedule(...a);return{ti:s.ti,total:s.total,first:s.rows[0][1],last:s.rows[s.rows.length-1][1],bal:s.rows[s.rows.length-1][4]}});
 R.saving=C.saving.map(a=>savCalc(...a));
@@ -148,6 +149,7 @@ def py_infl(amt, rate, yrs):
 
 # ---------- 검산 조합 ----------
 CASES = {
+    'mh': [40, 20, 15, 14, 0, 52, 35],
     'salary': [list(a) for a, _ in GOLDEN_SALARY] + [[a, f, fam, k, sv, w] for a in (24_000_000, 36_000_000, 50_000_000, 72_000_000, 100_000_000, 150_000_000, 300_000_000)
                                                      for f, fam, k, sv, w in ((200_000, 1, 0, 0, 100), (0, 3, 1, 1, 80), (200_000, 4, 2, 0, 120))]
               + [[a, f, 1, 0, 0, 100, off] for a, f in ((26_836_000, 0), (36_000_000, 200_000)) for off in ('p', 'c', 'e', 'pce')]
@@ -184,6 +186,14 @@ def main():
         if (abs(float(got) - float(want)) > tol) if tol else (got != want):
             fails.append(f'{label}: JS={got} / 기대값={want}')
 
+    # 시급 → 월급: 주 40시간 = 209시간, 15시간 미만은 주휴 없음, 40시간 초과는 40시간까지
+    for a, r in zip(CASES['mh'], R['mh']):
+        h = min(40, a)
+        hol = Dc(h) / 5 if h >= 15 else Dc(0)
+        check(f'월 유급시간 주{a}시간', r['hours'], int(((h + hol) * 365 / 7 / 12).quantize(Dc(1), ROUND_HALF_UP)))
+        check(f'주휴 비율 주{a}시간', r['share'], hol / (h + hol) if h else 0, 1e-12)
+    check('주 40시간 = 209시간', R['mh'][0]['hours'], 209)
+    check('최저임금 월급', 10_700 * R['mh'][0]['hours'], HOME_SAMPLE_FW['monthly'])
     for (a, want) in GOLDEN_SALARY:
         r = R['salary'][0]
         for k, v in want.items():
