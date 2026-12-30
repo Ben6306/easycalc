@@ -59,6 +59,20 @@ RELG = {'ko': '관련 가이드', 'en': 'Related guides', 'vi': 'Hướng dẫn 
 HOME_SAMPLE = {"args": [50000000, 200000, 1, 0, 0, 100], "monthly": 4166667, "pension": 198300, "health": 142600, "care": 19820, "emp": 39660, "itax": 190620, "ltax": 19060, "ded": 610060, "net": 3556607}
 # 한국어 외 언어의 예시: 2027년 최저임금 10,700원 × 월 209시간 (해마다 1월에 고치기, calc.html homeEx 문구도 같이)
 HOME_SAMPLE_FW = {"args": [26835600, 0, 1, 0, 0, 100], "monthly": 2236300, "pension": 111800, "health": 80390, "care": 11170, "emp": 22360, "itax": 26910, "ltax": 2690, "ded": 255320, "net": 1980980}
+
+
+def home_presets(l):
+    """홈 명세서 빠른 예시 3개: (netPay 인자, 설명 문구 i18n 키). 기본 선택은 ko=연봉 5천, 그 외=최저임금"""
+    if l == 'ko':
+        return [([26835600, 0, 1, 0, 0, 100], 'homeExMin'), ([30000000, 200000, 1, 0, 0, 100], 'homeEx30'), (HOME_SAMPLE['args'], 'homeEx')]
+    return [(HOME_SAMPLE_FW['args'], 'homeEx'), ([30000000, 0, 1, 0, 0, 100], 'homeEx30'), ([50000000, 0, 1, 0, 0, 100], 'homeEx50')]
+
+
+PRESET_ARGS = []
+for _l in LANGS:
+    for _a, _k in home_presets(_l):
+        if _a not in PRESET_ARGS:
+            PRESET_ARGS.append(_a)
 WORK_TOOLS = ['salary', 'severance', 'leave', 'raise']  # 홈 첫 묶음: 일하는 사람용 계산기
 THEME = '#0E6A55'
 GA_ID = 'G-JQ5BBG87Z9'  # 구글 애널리틱스 측정 ID (easycalc.co.kr에서만 작동)
@@ -112,6 +126,7 @@ head_links = calc[:calc.index('<style>')]
 head_links = re.sub(r'<title>.*?</title>\n?', '', head_links)
 head_links = re.sub(r'<meta name="(description|claude:viewport-fit-sides)"[^>]*>\n?', '', head_links)
 calc_body = calc[calc.index('</style>') + len('</style>'):].lstrip()
+calc_body = re.sub(r'<header>.*?</header>\s*', '', calc_body, count=1, flags=re.S)  # 계산기 페이지는 build.py가 만든 공통 헤더를 쓴다
 
 EXTRA_CSS = r"""
 .pwa{margin:0 0 10px}
@@ -166,14 +181,59 @@ main.page{display:flex;flex-direction:column;gap:18px}
 :root[data-lx] .page .hero h1{font:600 24px/1.45 var(--f-body)}
 .hero-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .hero-t .btn{text-decoration:none;transition:background-color .15s ease-out}
+.hero-r{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 11px}
+.hero-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.preset{font:500 12px/1.3 var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer;transition:border-color .15s ease-out,background-color .15s ease-out}
+.preset:hover{border-color:var(--muted)}
+.preset[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .hero .receipt{padding:20px}
-.langband{display:flex;flex-direction:column;gap:12px}
-.langband p{margin:0;font-weight:600;font-size:16px}.langband p span{color:var(--muted);font-weight:400}
-.langband div{display:flex;flex-wrap:wrap;gap:8px}
-.langband a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.5;transition:border-color .15s ease-out}
+/* 상단 1줄 헤더 (홈·계산기·가이드 공통) */
+.topbar{display:block;padding:14px 0 10px}
+.topbar-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px 14px}
+.topbar .brand{font-size:28px;flex:0 0 auto}
+.snav{display:flex;align-items:center;justify-content:center;gap:2px;flex:1 1 auto;min-width:0}
+.snav>a,.ndrop-b{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border-radius:8px;color:var(--ink);text-decoration:none;font:500 14.5px/1.25 var(--f-body);white-space:nowrap;background:none;border:0;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.snav>a:hover,.ndrop-b:hover{background:var(--accent-soft)}
+.snav>a[aria-current="page"],.snav .ndrop-list a[aria-current="page"],.ndrop.on .ndrop-b{color:var(--accent);font-weight:700}
+.ndrop{position:relative}
+.ndrop .car{font-size:11px;color:var(--muted);line-height:1}
+.ndrop-list{display:none;position:absolute;top:100%;right:0;z-index:40;min-width:172px;padding:6px;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,32,27,.12)}
+.ndrop-list a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.3;white-space:nowrap}
+.ndrop-list a:hover,.ndrop-list a:focus-visible{background:var(--accent-soft)}
+.ndrop:hover .ndrop-list,.ndrop:focus-within .ndrop-list,.ndrop.open .ndrop-list{display:flex}
+.topbar .langsel{flex:0 0 auto;margin-left:auto}
+.navbtn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.snav>a:focus-visible,.ndrop-b:focus-visible,.navbtn:focus-visible,.preset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:1023px){
+.topbar{padding:10px 0 6px}
+.topbar-in{flex-wrap:wrap;gap:8px}
+.topbar .brand{font-size:26px;flex:1 1 auto}
+.topbar .langsel{order:4;margin-left:0}
+.navbtn{display:inline-flex;order:5}
+.snav{display:none;order:10;flex:1 0 100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,32,27,.10)}
+.topbar.open .snav{display:flex}
+.snav>a,.ndrop-b{display:flex;width:100%;padding:12px;font-size:15.5px;text-align:left;border-radius:8px}
+.ndrop-b{justify-content:space-between}
+.ndrop{position:static}
+.ndrop .car{display:none}
+.ndrop-list{display:flex;position:static;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 4px 12px;margin:0 0 2px 12px;border-left:2px solid var(--line);border-radius:0}
+.ndrop-list a{padding:10px 12px;font-size:15px;white-space:normal}
+}
+/* 언어 버튼: 1줄 컴팩트 칩 */
+.langband{display:flex;flex-direction:column;gap:6px}
+.langband p{margin:0;font-weight:600;font-size:13.5px;line-height:1.4}.langband p span{color:var(--muted);font-weight:400}
+.langband div{display:flex;flex-wrap:wrap;gap:4px}
+.langband a{display:inline-flex;align-items:center;min-height:30px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:12.5px;line-height:1.5;white-space:nowrap;transition:border-color .15s ease-out}
 .langband a:hover{border-color:var(--muted)}
 .langband a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .langband a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 브라우저 언어와 페이지 언어가 다를 때 조용히 제안하는 배너 */
+.langtip{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13.5px}
+.langtip a{color:var(--ink);text-decoration:none;font-weight:600}.langtip a:hover{text-decoration:underline}
+.langtip button{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+.langtip button:hover{color:var(--ink)}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .tool{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 44px 16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);text-decoration:none;transition:border-color .15s ease-out}
 .tool h3{margin:0;font:600 16px/1.4 var(--f-body)}
@@ -186,7 +246,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .home .sec-h{font-weight:600;margin:0}
 .home .glist a{padding:12px 20px}
 .home .glist b{font-weight:600}
-@media (max-width:640px){.home{gap:32px}.hero{grid-template-columns:1fr;gap:24px;padding-top:0}.page .hero h1{font-size:28px}}
+@media (max-width:640px){.home{gap:32px}.hero{grid-template-columns:1fr;gap:24px;padding-top:0}.page .hero h1{font-size:28px}.langband div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.langband div::-webkit-scrollbar{display:none}}
 """
 
 
@@ -247,15 +307,63 @@ gtag('set','user_properties',{{app_mode:m}});gtag('config','{GA_ID}',{{app_mode:
 '''
 
 
-def nav(l, current=None, tools=True):
-    items = []
-    if tools:
-        items += [(base(l) + t + '/', I18N[l][TOOL_TAB[t]], t) for t in TOOLS]
+NAV_FIN = ['raise', 'loan', 'saving', 'invest', 'inflation', 'dutch']  # 헤더 '금융 계산기' 드롭다운 안의 계산기
+
+
+def site_header(l, targets, current=None):
+    """상단 1줄 헤더: 로고 · 핵심 메뉴(+금융 계산기 드롭다운) · 언어 선택 (홈·계산기·가이드 공통)"""
     c = clang(l)
-    items += [(base(c) + 'guide/', ch(l, GUIDES), 'guide'), (base(c) + 'about/', ch(l, ABOUT), 'about')]
     cur = ' aria-current="page"'
-    return '<nav class="sitenav">' + ''.join(
-        f'<a href="{u}"{cur if k == current else ""}>{esc(t)}</a>' for u, t, k in items) + '</nav>'
+
+    def link(tool, text):
+        return f'<a href="{base(l)}{tool}/"{cur if tool == current else ""}>{esc(text)}</a>'
+
+    fin = ''.join(link(x, I18N[l][TOOL_TAB[x]]) for x in NAV_FIN)
+    return f'''<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="{base(l)}">Easy<b>Calc</b></a>
+    <button type="button" class="navbtn" aria-expanded="false" aria-controls="snav" aria-label="{esc(I18N[l]["navMenu"])}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="snav" id="snav" aria-label="{esc(I18N[l]["navMenu"])}">
+      {link("salary", I18N[l]["navSalary"])}
+      {link("severance", I18N[l]["navSev"])}
+      {link("leave", I18N[l]["navLeave"])}
+      <div class="ndrop{" on" if current in NAV_FIN else ""}">
+        <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">{esc(I18N[l]["navFin"])} <span class="car" aria-hidden="true">▾</span></button>
+        <div class="ndrop-list" id="finlist">{fin}</div>
+      </div>
+      <a href="{base(c)}guide/"{cur if current == "guide" else ""}>{esc(ch(l, GUIDES))}</a>
+    </nav>
+    {lang_select(l, targets)}
+  </div>
+</header>'''
+
+
+SITE_JS = '''<script>(function(){
+var h=document.querySelector('.topbar');if(!h)return;var b=h.querySelector('.navbtn'),d=h.querySelector('.ndrop'),db=d&&d.querySelector('.ndrop-b');
+function setNav(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.onclick=function(){setNav(!h.classList.contains('open'))};
+if(db)db.onclick=function(e){e.preventDefault();var o=d.classList.toggle('open');db.setAttribute('aria-expanded',o?'true':'false')};
+document.addEventListener('click',function(e){if(!h.contains(e.target)){setNav(false);if(d)d.classList.remove('open')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){setNav(false);if(d)d.classList.remove('open')}});
+/* 브라우저 언어가 페이지 언어와 다르면 조용히 전환을 제안 (닫으면 기억) */
+var S=__DATA__,M={ko:'ko',en:'en',vi:'vi',zh:'zh',ne:'ne',id:'id',in:'id',km:'km',uz:'uz',th:'th',my:'my'};
+var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''],want='';
+for(var i=0;i<ls.length;i++){var p=String(ls[i]||'').toLowerCase().split('-')[0];if(M[p]){if(M[p]!==S.cur)want=M[p];break}}
+if(!want||!S.to[want])return;
+var K='ech-lang-hint';try{if(localStorage.getItem(K)===want)return}catch(e){}
+var tip=document.createElement('div');tip.className='langtip';tip.setAttribute('role','region');
+var a=document.createElement('a');a.href=S.to[want]+(location.hash||'');a.textContent='🌐 '+S.view[want];a.lang=want;
+a.onclick=function(){try{localStorage.setItem(K,want)}catch(e){}};
+var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','×');
+x.onclick=function(){try{localStorage.setItem(K,want)}catch(e){}tip.remove()};
+tip.appendChild(a);tip.appendChild(x);document.body.insertBefore(tip,document.body.firstChild);
+})();</script>'''
+
+
+def site_js(l, targets):
+    hint = {x: I18N[x]['langView'] for x in LANGS if x != l and targets.get(x)}
+    data = json.dumps({'cur': l, 'to': {x: targets[x] for x in hint}, 'view': hint}, ensure_ascii=False)
+    return SITE_JS.replace('__DATA__', data.replace('</', '<\\/'))
 
 
 def footer(l, with_data_t=False):
@@ -287,7 +395,7 @@ def lang_select(l, targets):
     opts = ''.join(f'<option value="{targets[x]}" lang="{x}"{" selected" if x == l else ""}>{esc(I18N[x]["langName"])}</option>' for x in LANGS)
     return f'''<label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-      <select aria-label="Language / 언어" onchange="location.href=this.value">{opts}</select>
+      <select id="langSel" aria-label="Language / 언어" onchange="location.href=this.value">{opts}</select>
     </label>'''
 
 
@@ -298,17 +406,14 @@ def page_shell(l, title, desc, path, alts, targets, main_html, current=None, ext
 {head(l, title, desc, path, alts, extra_head)}<style>{style_css}{EXTRA_CSS}</style>
 </head>
 <body>
+{site_header(l, targets, current)}
 <div class="wrap wide">
-  <header>
-    <div class="brandbox"><a class="brand" href="{base(l)}">Easy<b>Calc</b></a><div class="tag">{esc(I18N[l]["tag"])}</div></div>
-    {lang_select(l, targets)}
-  </header>
-  {nav(l, current)}
   <main class="page">
 {main_html}
   </main>
   {footer(l)}
 </div>
+{site_js(l, targets)}
 </body>
 </html>
 '''
@@ -407,7 +512,9 @@ const R={{net:{{}},net0:{{}},loan:{{}}}};for(const p of {json.dumps(RANGE_FW)}){
 for(const p of {json.dumps(pays)}){{const r=netPay(p,200000,1,0,0,100);R.net[p]=[r.monthly,r.ded,r.net]}}
 R.netm=netPay(...{json.dumps(HOME_SAMPLE_FW['args'])}).net;
 for(const m of ['annuity','principal','bullet'])R.loan[m]=schedule(300000000,4.2,360,m).ti;
-R.inv=invCalc(0,500000,7,240,'m').value;process.stdout.write(JSON.stringify(R));"""
+R.inv=invCalc(0,500000,7,240,'m').value;
+R.presets={json.dumps(PRESET_ARGS)}.map(a=>{{const r=netPay(...a);return {{monthly:Math.round(r.monthly),pension:r.pension,health:r.health,care:r.care,emp:r.emp,itax:r.itax,ltax:r.ltax,ded:r.ded,net:Math.round(r.net)}}}});
+process.stdout.write(JSON.stringify(R));"""
     try:
         r = json.loads(subprocess.run(['node', '-'], input=code, capture_output=True, text=True, check=True).stdout)
         json.dump(r, open(NUMS_FILE, 'w', encoding='utf-8'))
@@ -455,10 +562,8 @@ def prerender(l, tool, body):
         s = re.sub(r'(<(\w+)\b[^>]*\bdata-t="(\w+)"[^>]*>)(</\2>)', lambda m: m.group(1) + (esc(t[m.group(3)]) if isinstance(t.get(m.group(3)), str) else '') + m.group(4), s)
         return re.sub(r'data-tp="(\w+)"', lambda m: m.group(0) + f' placeholder="{esc(t[m.group(1)])}"', s)
 
-    # 탭 → 링크
-    cur = ' aria-current="page"'
-    links = ''.join(f'<a id="tab-{x}" href="{base(l)}{x}/"{cur if x == tool else ""}>{esc(t[TOOL_TAB[x]])}</a>' for x in TOOLS)
-    body, n = re.subn(r'<div class="tabs" role="tablist">.*?</div>', lambda m: f'<nav class="tabs" aria-label="EasyCalc">{links}</nav>', body, count=1, flags=re.S)
+    # 계산기 페이지에서는 알약 탭 줄을 없앰 (상단 메뉴로 통합)
+    body, n = re.subn(r'\s*<div class="tabs" role="tablist">.*?</div>', '', body, count=1, flags=re.S)
     assert n == 1
     i = body.index('<section class="panel"')
     out, seen = [fill(body[:i])], set()
@@ -471,6 +576,7 @@ def prerender(l, tool, body):
         sec = sec.replace(tag, f'<section class="panel" id="{k}"' + ('' if k == tool else ' hidden') + '>', 1)
         if k == tool:  # 지금 페이지의 계산기만 글자를 채움 (다른 계산기 글이 섞이지 않게)
             sec = fill(sec)
+            sec = sec.replace(f' aria-labelledby="tab-{k}"', f' aria-label="{esc(t[TOOL_TAB[k]])}"', 1)  # 탭 줄이 없으니 이름을 직접 붙임
             sec = re.sub(r'<h2( data-t="' + TOOL_H[tool] + r'")>(.*?)</h2>', r'<h1\1>\2</h1>', sec, count=1)
             if tool == 'salary':
                 rng, nums = (RANGE, NUM['net']) if l == 'ko' else (RANGE_FW, NUM['net0'])
@@ -500,9 +606,7 @@ for l in LANGS:
     for tool in TOOLS:
         path = base(l) + tool + '/'
         alts = {x: base(x) + tool + '/' for x in LANGS}
-        body = calc_body.replace('<div class="brand">Easy<b>Calc</b></div>', f'<a class="brand" href="{base(l)}">Easy<b>Calc</b></a>')
-        body = prerender(l, tool, body)
-        body = body.replace('</header>', '</header>\n  ' + nav(l, tools=False), 1)
+        body = prerender(l, tool, calc_body)
         body, n = re.subn(r'<footer data-t="footer">.*?</footer>', lambda m: lang_band(l, tool + '/') + '\n  ' + footer(l), body)
         assert n == 1
         body = re.sub(r'\s*<!--RELGUIDES:(\w+)-->', lambda m: ('\n    ' + relguides(l, tool)) if m.group(1) == tool else '', body)
@@ -513,7 +617,9 @@ for l in LANGS:
 {head(l, title, t[TOOL_LEDE[tool]], path, alts)}<style>{style_css}{EXTRA_CSS}</style>
 </head>
 <body>
+{site_header(l, alts, current=tool)}
 {body}
+{site_js(l, alts)}
 </body>
 </html>
 '''
@@ -531,20 +637,65 @@ def home_sample(l):
     return HOME_SAMPLE if l == 'ko' else HOME_SAMPLE_FW
 
 
+RECEIPT_ROWS = [('grossM', 'monthly', ''), ('pension', 'pension', '−'), ('health', 'health', '−'), ('care', 'care', '−'),
+                ('emp', 'emp', '−'), ('itax', 'itax', '−'), ('ltax', 'ltax', '−'), ('dedTotal', 'ded', '')]
+
+
 def home_receipt(l):
     """홈 첫 화면 영수증: 연봉 실수령 계산기와 같은 문구·같은 계산 결과"""
     t, s = I18N[l], home_sample(l)
     big = f'{s["net"]:,}<small>원</small>' if l == 'ko' else f'<small style="margin:0 2px 0 0">₩</small>{s["net"]:,}'
-    rows = [('grossM', s['monthly'], '', '')] + [(k, s[k], '−', '') for k in ('pension', 'health', 'care', 'emp', 'itax', 'ltax')] + [('dedTotal', s['ded'], '', ' class="strong"')]
-    lines = ''.join(f'<li{c}><span>{esc(t[k])}</span><span>{sign}{money(l, v)}</span></li>' for k, v, sign, c in rows)
+    lines = ''
+    for lab, k, sign in RECEIPT_ROWS:
+        c = ' class="strong"' if k == 'ded' else ''
+        lines += f'<li{c}><span>{esc(t[lab])}</span><span data-hk="{k}" data-sg="{sign}">{sign}{money(l, s[k])}</span></li>'
     return f'''<div class="receipt">
 <div class="rhead"><span>{esc(t["payslip"])}</span><span>{esc(t["rateTag"])}</span></div>
-<div><div class="lbl">{esc(t["netEst"])}</div><div class="big">{big}</div></div>
+<div><div class="lbl">{esc(t["netEst"])}</div><div class="big" id="h-big">{big}</div></div>
 <hr class="dash">
 <ul class="lines">{lines}</ul>
 <hr class="dash">
-<p class="note">{esc(t["homeEx"])}</p>
+<p class="note" id="h-note">{esc(t["homeEx"])}</p>
 </div>'''
+
+
+def home_preset_data(l):
+    """명세서 빠른 예시 3개: 버튼 글자·설명·계산기 링크·빌드 때 netPay로 계산한 숫자"""
+    t = I18N[l]
+    out = []
+    for key, (args, note_key) in zip(('presetMin', 'preset3k', 'preset5k'), home_presets(l)):
+        r = NUM['presets'][PRESET_ARGS.index(args)]
+        if args[0] == HOME_SAMPLE_FW['args'][0]:  # 최저임금 시급 → 월급
+            h = f'pm=h&hr=10700&wk=40&free={args[1]}&fam=1&kid=0&sev=0&wh=100'
+        else:
+            h = f'pay={args[0]}&free={args[1]}&fam=1&kid=0&sev=0&wh=100'
+        out.append({'label': t[key], 'note': t[note_key], 'href': f'{base(l)}salary/#{h}', 'v': r})
+    return out
+
+
+def home_presets_html(l):
+    t = I18N[l]
+    default = 2 if l == 'ko' else 0
+    btns = ''.join(f'<button type="button" class="preset" data-hp="{i}" aria-pressed="{"true" if i == default else "false"}">{esc(d["label"])}</button>'
+                   for i, d in enumerate(home_preset_data(l)))
+    return f'<div class="presets" id="h-presets" role="group" aria-label="{esc(t["homeEx"].split(" · ")[0])}">{btns}</div>'
+
+
+def home_preset_js(l):
+    info = json.dumps({'ko': l == 'ko', 'd': home_preset_data(l)}, ensure_ascii=False).replace('</', '<\\/')
+    return f'''<script>(function(){{
+var H={info},P=document.getElementById('h-presets');if(!P)return;
+var big=document.getElementById('h-big'),note=document.getElementById('h-note'),tr=document.getElementById('h-try');
+var f=function(n){{return H.ko?n.toLocaleString('en-US')+'원':'₩'+n.toLocaleString('en-US')}};
+var b=function(n){{return H.ko?n.toLocaleString('en-US')+'<small>원</small>':'<small style="margin:0 2px 0 0">₩</small>'+n.toLocaleString('en-US')}};
+function show(i){{var p=H.d[i];if(!p)return;
+ P.querySelectorAll('[data-hp]').forEach(function(x){{x.setAttribute('aria-pressed',+x.dataset.hp===i?'true':'false')}});
+ big.innerHTML=b(p.v.net);note.textContent=p.note;
+ document.querySelectorAll('[data-hk]').forEach(function(x){{x.textContent=(x.dataset.sg||'')+f(p.v[x.dataset.hk])}});
+ if(tr)tr.href=p.href;
+}}
+P.addEventListener('click',function(e){{var x=e.target.closest('[data-hp]');if(x)show(+x.dataset.hp)}});
+}})();</script>'''
 
 
 for l in LANGS:
@@ -562,13 +713,13 @@ for l in LANGS:
     main = f'''<div class="home">
 {lang_band(l) if l == 'ko' else ''}
 <section class="hero">
-<div class="hero-t"><h1>{esc(t["homeH"])}</h1><p class="lede">{esc(t["homeLede"])}</p><div class="hero-b"><a class="btn" href="{base(l)}salary/#pm=h&amp;open=ot">{esc(t["homeOt"])}</a><a class="btn ghost" href="{esc(try_url)}">{esc(t["homeTry"])}</a></div></div>
-{home_receipt(l)}
+<div class="hero-t"><span class="hero-badge">{esc(t["heroBadge"])}</span><h1>{esc(t["homeH"])}</h1><p class="lede">{esc(t["homeLede"])}</p><div class="hero-b"><a class="btn" href="{base(l)}salary/#pm=h&amp;open=ot">{esc(t["homeOt"])}</a><a class="btn ghost" id="h-try" href="{esc(try_url)}">{esc(t["homeTry"])}</a></div></div>
+<div class="hero-r">{home_presets_html(l)}{home_receipt(l)}</div>
 </section>
 {tools}
 {gsec}
 {lang_band(l) if l != 'ko' else ''}
-</div>'''
+</div>{home_preset_js(l)}'''
     alts = {x: base(x) for x in LANGS}
     write(base(l), page_shell(l, t['metaTitle'], t['metaDesc'], base(l), alts, alts, main))
     SITEMAP.append((base(l), alts))
