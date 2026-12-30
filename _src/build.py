@@ -475,7 +475,7 @@ def prerender(l, tool, body):
                 rng, nums = (RANGE, NUM['net']) if l == 'ko' else (RANGE_FW, NUM['net0'])
                 if l != 'ko':  # 한국어 외 언어는 최저임금 시급·비과세 0으로 시작
                     for a, b2 in (('data-pm="h" aria-pressed="false"', 'data-pm="h" aria-pressed="true"'), ('data-pm="y" aria-pressed="true"', 'data-pm="y" aria-pressed="false"'),
-                                  ('data-pmbox="h" hidden', 'data-pmbox="h"'), ('id="s-free" inputmode="numeric" value="200,000"', 'id="s-free" inputmode="numeric" value="0"')):
+                                  ('data-pmbox="h" hidden', 'data-pmbox="h"'), ('data-pmbox="hm" hidden', 'data-pmbox="hm"'), ('id="s-free" inputmode="numeric" value="200,000"', 'id="s-free" inputmode="numeric" value="0"')):
                         assert sec.count(a) == 1, a
                         sec = sec.replace(a, b2)
                     assert sec.count('data-pmbox="y"') == 2

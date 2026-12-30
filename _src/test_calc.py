@@ -46,9 +46,9 @@ def js_const(name):
 wh = re.search(r'^window\.WH_TABLE=.*$', calc, re.M).group(0)
 JS = 'const window={};' + wh + '\n' + '\n'.join(
     [js_const(n) for n in ['fl10', 'pad', 'D', 'addM', 'fullMonths', 'leaveDays']] +
-    [js_function(n) for n in ['whBase', 'withholding', 'netPay', 'schedule', 'savCalc', 'severance', 'invCalc', 'inflCalc', 'raiseCalc', 'monthHours']]) + r'''
+    [js_function(n) for n in ['whBase', 'withholding', 'netPay', 'schedule', 'savCalc', 'severance', 'invCalc', 'inflCalc', 'raiseCalc', 'monthHours', 'otPay']]) + r'''
 const C=JSON.parse(require('fs').readFileSync(0,'utf8')),R={};
-R.mh=C.mh.map(monthHours);
+R.mh=C.mh.map(monthHours);R.ot=C.ot.map(a=>otPay(...a));
 R.salary=C.salary.map(a=>netPay(...a));
 R.loan=C.loan.map(a=>{const s=schedule(...a);return{ti:s.ti,total:s.total,first:s.rows[0][1],last:s.rows[s.rows.length-1][1],bal:s.rows[s.rows.length-1][4]}});
 R.saving=C.saving.map(a=>savCalc(...a));
@@ -149,6 +149,7 @@ def py_infl(amt, rate, yrs):
 
 # ---------- 검산 조합 ----------
 CASES = {
+    'ot': [[10_700, 1, 0, 0, 0, True], [10_700, 0, 1, 0, 0, True], [10_700, 40, 20, 16, 4, True], [10_700, 40, 20, 16, 4, False], [12_345, 10.5, 3, 8, 0, True]],
     'mh': [40, 20, 15, 14, 0, 52, 35],
     'salary': [list(a) for a, _ in GOLDEN_SALARY] + [[a, f, fam, k, sv, w] for a in (24_000_000, 36_000_000, 50_000_000, 72_000_000, 100_000_000, 150_000_000, 300_000_000)
                                                      for f, fam, k, sv, w in ((200_000, 1, 0, 0, 100), (0, 3, 1, 1, 80), (200_000, 4, 2, 0, 120))]
@@ -192,6 +193,11 @@ def main():
         hol = Dc(h) / 5 if h >= 15 else Dc(0)
         check(f'월 유급시간 주{a}시간', r['hours'], int(((h + hol) * 365 / 7 / 12).quantize(Dc(1), ROUND_HALF_UP)))
         check(f'주휴 비율 주{a}시간', r['share'], hol / (h + hol) if h else 0, 1e-12)
+    # 연장·야간·휴일수당 (근로기준법 제56조)
+    for a, r in zip(CASES['ot'], R['ot']):
+        rate, k = Dc(a[0]), ((3, 1, 3, 4) if a[5] else (2, 0, 2, 2))  # 배수 × 2
+        p = [int((rate * Dc(str(h)) * m / 2).quantize(Dc(1), ROUND_HALF_UP)) for h, m in zip(a[1:5], k)]
+        check(f'수당 {a}', [r['ot'], r['nt'], r['hd']], [p[0], p[1], p[2] + p[3]])
     check('주 40시간 = 209시간', R['mh'][0]['hours'], 209)
     check('최저임금 월급', 10_700 * R['mh'][0]['hours'], HOME_SAMPLE_FW['monthly'])
     for (a, want) in GOLDEN_SALARY:
