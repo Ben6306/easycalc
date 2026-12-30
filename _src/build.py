@@ -56,7 +56,10 @@ RELG = {'ko': '관련 가이드', 'en': 'Related guides', 'vi': 'Hướng dẫn 
         'ne': 'सम्बन्धित गाइड (अंग्रेजी)', 'id': 'Panduan terkait (bahasa Inggris)', 'km': 'មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ (ភាសាអង់គ្លេស)',
         'uz': 'Tegishli qoʻllanmalar (ingliz tilida)', 'th': 'คู่มือที่เกี่ยวข้อง (ภาษาอังกฤษ)', 'my': 'ဆက်စပ်လမ်းညွှန် (အင်္ဂလိပ်ဘာသာ)'}
 # 홈 첫 화면 영수증 예시 (calc.html netPay 결과. test_calc.py가 매 빌드마다 netPay와 비교하므로 요율이 바뀌면 같이 고치기)
-HOME_SAMPLE = {"args": [50000000, 200000, 1, 0, 0, 100], "monthly": 4166667, "pension": 188380, "health": 142600, "care": 18730, "emp": 35690, "itax": 190620, "ltax": 19060, "ded": 595080, "net": 3571587}
+HOME_SAMPLE = {"args": [50000000, 200000, 1, 0, 0, 100], "monthly": 4166667, "pension": 198300, "health": 142600, "care": 19820, "emp": 39660, "itax": 190620, "ltax": 19060, "ded": 610060, "net": 3556607}
+# 한국어 외 언어의 예시: 2027년 최저임금 10,700원 × 월 209시간 (해마다 1월에 고치기, calc.html homeEx 문구도 같이)
+HOME_SAMPLE_FW = {"args": [26835600, 0, 1, 0, 0, 100], "monthly": 2236300, "pension": 111800, "health": 80390, "care": 11170, "emp": 22360, "itax": 26910, "ltax": 2690, "ded": 255320, "net": 1980980}
+WORK_TOOLS = ['salary', 'severance', 'leave', 'raise']  # 홈 첫 묶음: 일하는 사람용 계산기
 THEME = '#0E6A55'
 GA_ID = 'G-JQ5BBG87Z9'  # 구글 애널리틱스 측정 ID (easycalc.co.kr에서만 작동)
 
@@ -151,6 +154,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .glist a:hover b{color:var(--accent)}
 .glist b{font-size:15.5px}.glist span{font-size:13.5px;color:var(--muted)}
 .sec-h{font:700 18px var(--f-body);margin:6px 0 0}
+.faq{gap:20px}.faq div{display:flex;flex-direction:column;gap:4px}
+.faq h3{margin:0;font:600 16px/1.5 var(--f-body)}
+.faq p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
 /* 홈 / home: 영수증 1장만 색을 쓰고 나머지는 조용하게 */
 .home{display:flex;flex-direction:column;gap:40px}
 :root[lang="ko"] .home{word-break:keep-all}
@@ -160,6 +166,13 @@ main.page{display:flex;flex-direction:column;gap:18px}
 :root[data-lx] .page .hero h1{font:600 24px/1.45 var(--f-body)}
 .hero-t .btn{margin-top:8px;text-decoration:none;transition:background-color .15s ease-out}
 .hero .receipt{padding:20px}
+.langband{display:flex;flex-direction:column;gap:12px}
+.langband p{margin:0;font-weight:600;font-size:16px}.langband p span{color:var(--muted);font-weight:400}
+.langband div{display:flex;flex-wrap:wrap;gap:8px}
+.langband a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.5;transition:border-color .15s ease-out}
+.langband a:hover{border-color:var(--muted)}
+.langband a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.langband a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .tool{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 44px 16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);text-decoration:none;transition:border-color .15s ease-out}
 .tool h3{margin:0;font:600 16px/1.4 var(--f-body)}
@@ -248,7 +261,7 @@ def footer(l, with_data_t=False):
     c = clang(l)
     links = f'<nav class="footlinks"><a href="{base(c)}about/">{esc(ch(l, ABOUT))}</a><a href="{base(c)}contact/">{esc(ch(l, CONTACT))}</a><a href="{base(c)}privacy/">{esc(ch(l, PRIVACY))}</a></nav>'
     txt = f'<div data-t="footer"></div>' if with_data_t else f'<div>{esc(I18N[l]["footer"])}</div>'
-    return f'<footer>{links}{pwa_ui(l)}{txt}<div style="margin-top:4px">© 2026 EasyCalc</div></footer>'
+    return f'<footer>{links}{pwa_ui(l)}{txt}<div style="margin-top:4px">© {TODAY[:4]} EasyCalc</div></footer>'
 
 
 def pwa_ui(l):
@@ -353,15 +366,134 @@ def relguides(l, tool):
     return f'<section class="relg"><h2 class="sec-h">{esc(RELG[l])}</h2>{glist(c, gs)}</section>' if gs else ''
 
 
+def lang_band(l, sub=''):
+    """언어 선택 버튼 (한국어 홈은 맨 위, 다른 언어 홈은 맨 아래)"""
+    title = esc(I18N[l]['homeLang'])
+    if l == 'ko':
+        title += ' <span lang="en">' + esc(I18N['en']['homeLang']) + '</span>'
+    cur = ' aria-current="page"'
+    links = ''
+    for x in [y for y in LANGS if y != 'ko'] + ['ko']:
+        h = HREFLANG.get(x, x)
+        links += f'<a href="{base(x)}{sub}" lang="{h}" hreflang="{h}"{cur if x == l else ""}>{esc(I18N[x]["langName"])}</a>'
+    return f'<nav class="langband" aria-label="Language"><p>{title}</p><div>{links}</div></nav>'
+
+
 # ---------- 1. 계산기 페이지 / calculator pages ----------
+# 검색엔진이 자바스크립트 실행 전에도 읽도록 문구·표·FAQ를 HTML에 미리 넣음 (화면에서는 calc.html의 JS가 같은 값으로 다시 채움)
+FAQ = json.load(open(os.path.join(SRC, 'faq.json'), encoding='utf-8'))
+RANGE = list(range(30_000_000, 100_000_001, 10_000_000))  # calc.html calcSalary의 연봉 구간과 같게
+NUMS_FILE = os.path.join(SRC, 'faq-numbers.json')  # node 없을 때 쓰는 계산값
+
+
+def js_fn(name):
+    i = calc.index(f'function {name}(')
+    depth = 0
+    for k in range(calc.index('{', i), len(calc)):
+        depth += {'{': 1, '}': -1}.get(calc[k], 0)
+        if depth == 0:
+            return calc[i:k + 1]
+
+
+def load_numbers():
+    """FAQ와 실수령액 표의 숫자를 calc.html의 실제 계산 함수로 계산 → 요율이 바뀌면 자동으로 바뀜"""
+    pays = sorted(set(RANGE) | {int(x) for x in re.findall(r'\{net:(\d+)\}', json.dumps(FAQ))} | {int(x) for m in re.findall(r'\{diff:(\d+):(\d+)\}', json.dumps(FAQ)) for x in m})
+    wh = re.search(r'^window\.WH_TABLE=.*$', calc, re.M).group(0)
+    fl = re.search(r'^const fl10=.*$', calc, re.M).group(0)
+    code = '\n'.join(['const window={};' + wh, fl] + [js_fn(n) for n in ('whBase', 'withholding', 'netPay', 'schedule', 'invCalc')]) + f"""
+const R={{net:{{}},loan:{{}}}};for(const p of {json.dumps(pays)}){{const r=netPay(p,200000,1,0,0,100);R.net[p]=[r.monthly,r.ded,r.net]}}
+R.netm=netPay(...{json.dumps(HOME_SAMPLE_FW['args'])}).net;
+for(const m of ['annuity','principal','bullet'])R.loan[m]=schedule(300000000,4.2,360,m).ti;
+R.inv=invCalc(0,500000,7,240,'m').value;process.stdout.write(JSON.stringify(R));"""
+    try:
+        r = json.loads(subprocess.run(['node', '-'], input=code, capture_output=True, text=True, check=True).stdout)
+        json.dump(r, open(NUMS_FILE, 'w', encoding='utf-8'))
+        return r
+    except FileNotFoundError:
+        return json.load(open(NUMS_FILE, encoding='utf-8'))
+
+
+NUM = load_numbers()
+
+
+def w(n):
+    return f'{int(n + 0.5):,}'
+
+
+def faq_text(s):
+    s = re.sub(r'\{net:(\d+)\}', lambda m: w(NUM['net'][m.group(1)][2]), s)
+    s = re.sub(r'\{diff:(\d+):(\d+)\}', lambda m: w(NUM['net'][m.group(2)][2] - NUM['net'][m.group(1)][2]), s)
+    s = re.sub(r'\{loan:(\w+)\}', lambda m: w(NUM['loan'][m.group(1)]), s)
+    s = s.replace('{netm}', w(NUM['netm'])).replace('{inv}', w(NUM['inv']))
+    assert not re.search(r'[{}]', s), s
+    return esc(s)
+
+
+def faq_html(l, tool):
+    qs = FAQ[l].get(tool)
+    if not qs:
+        return ''
+    return f'<section class="card faq"><h2>{esc(FAQ[l]["h"])}</h2>' + ''.join(f'<div><h3>{faq_text(q)}</h3><p>{faq_text(a)}</p></div>' for q, a in qs) + '</section>\n    '
+
+
+def sal_label(l, a):
+    """calc.html salLabel()과 같은 표기"""
+    if l in ('ko', 'zh'):
+        big, small = ('억', '만') if l == 'ko' else ('亿', '万')
+        n = a // 10_000
+        return f'{a // 100_000_000}{big}' if a >= 100_000_000 else (f'{n:,}' if l == 'ko' else str(n)) + small
+    return f'₩{a // 1_000_000}M'
+
+
+def prerender(l, tool, body):
+    t = I18N[l]
+
+    def fill(s):
+        s = re.sub(r'(<(\w+)\b[^>]*\bdata-t="(\w+)"[^>]*>)(</\2>)', lambda m: m.group(1) + (esc(t[m.group(3)]) if isinstance(t.get(m.group(3)), str) else '') + m.group(4), s)
+        return re.sub(r'data-tp="(\w+)"', lambda m: m.group(0) + f' placeholder="{esc(t[m.group(1)])}"', s)
+
+    # 탭 → 링크
+    cur = ' aria-current="page"'
+    links = ''.join(f'<a id="tab-{x}" href="{base(l)}{x}/"{cur if x == tool else ""}>{esc(t[TOOL_TAB[x]])}</a>' for x in TOOLS)
+    body, n = re.subn(r'<div class="tabs" role="tablist">.*?</div>', lambda m: f'<nav class="tabs" aria-label="EasyCalc">{links}</nav>', body, count=1, flags=re.S)
+    assert n == 1
+    i = body.index('<section class="panel"')
+    out, seen = [fill(body[:i])], set()
+    for part in filter(None, re.split(r'(?=<section class="panel" id=")', body[i:])):
+        k = re.match(r'<section class="panel" id="(\w+)"', part).group(1)
+        seen.add(k)
+        end = part.index('\n  </section>') + len('\n  </section>')
+        sec, rest = part[:end], part[end:]
+        tag = sec[:sec.index('>') + 1]
+        sec = sec.replace(tag, f'<section class="panel" id="{k}"' + ('' if k == tool else ' hidden') + '>', 1)
+        if k == tool:  # 지금 페이지의 계산기만 글자를 채움 (다른 계산기 글이 섞이지 않게)
+            sec = fill(sec)
+            sec = re.sub(r'<h2( data-t="' + TOOL_H[tool] + r'")>(.*?)</h2>', r'<h1\1>\2</h1>', sec, count=1)
+            if tool == 'salary':
+                rows = ''.join('<tr>' + ''.join(f'<td>{v}</td>' for v in (sal_label(l, a), *(w(x) for x in NUM['net'][str(a)]), w(NUM['net'][str(a)][2] * 12))) + '</tr>' for a in RANGE)
+                sec = sec.replace('<tbody id="s-body"></tbody>', f'<tbody id="s-body">{rows}</tbody>', 1)
+            b = 'salary' if tool == 'raise' else tool
+            if 'bas_' + b in t:
+                sec = sec.replace('<div class="basis-b"></div>', f'<div class="basis-b"><dl><dt>{esc(t["basisRule"])}</dt><dd>{esc(t["bas_" + b])}</dd><dt>{esc(t["basisEx"])}</dt><dd>{esc(t["ex_" + b])}</dd></dl></div>', 1)
+            faq = faq_html(l, tool)
+            at = sec.index('<details class="card basis"') if '<details class="card basis"' in sec else sec.index(f'<!--RELGUIDES:{tool}-->')
+            sec = sec[:at] + faq + sec[at:]
+            assert '<h1 data-t=' in sec
+        out += [sec, fill(rest)]
+    assert seen == set(TOOLS)
+    return ''.join(out)
+
+
 for l in LANGS:
     t = I18N[l]
     for tool in TOOLS:
         path = base(l) + tool + '/'
         alts = {x: base(x) + tool + '/' for x in LANGS}
         body = calc_body.replace('<div class="brand">Easy<b>Calc</b></div>', f'<a class="brand" href="{base(l)}">Easy<b>Calc</b></a>')
+        body = prerender(l, tool, body)
         body = body.replace('</header>', '</header>\n  ' + nav(l, tools=False), 1)
-        body = body.replace('<footer data-t="footer"></footer>', footer(l, True))
+        body, n = re.subn(r'<footer data-t="footer">.*?</footer>', lambda m: lang_band(l, tool + '/') + '\n  ' + footer(l), body)
+        assert n == 1
         body = re.sub(r'\s*<!--RELGUIDES:(\w+)-->', lambda m: ('\n    ' + relguides(l, tool)) if m.group(1) == tool else '', body)
         title = t['titles'][tool]
         page = f'''<!doctype html>
@@ -384,9 +516,13 @@ def money(l, n):
     return v + '원' if l == 'ko' else '₩' + v
 
 
+def home_sample(l):
+    return HOME_SAMPLE if l == 'ko' else HOME_SAMPLE_FW
+
+
 def home_receipt(l):
     """홈 첫 화면 영수증: 연봉 실수령 계산기와 같은 문구·같은 계산 결과"""
-    t, s = I18N[l], HOME_SAMPLE
+    t, s = I18N[l], home_sample(l)
     big = f'{s["net"]:,}<small>원</small>' if l == 'ko' else f'<small style="margin:0 2px 0 0">₩</small>{s["net"]:,}'
     rows = [('grossM', s['monthly'], '', '')] + [(k, s[k], '−', '') for k in ('pension', 'health', 'care', 'emp', 'itax', 'ltax')] + [('dedTotal', s['ded'], '', ' class="strong"')]
     lines = ''.join(f'<li{c}><span>{esc(t[k])}</span><span>{sign}{money(l, v)}</span></li>' for k, v, sign, c in rows)
@@ -402,19 +538,24 @@ def home_receipt(l):
 
 for l in LANGS:
     t = I18N[l]
-    a = HOME_SAMPLE['args']
+    a = home_sample(l)['args']
     try_url = f'{base(l)}salary/#pay={a[0]}&free={a[1]}&fam={a[2]}&kid={a[3]}&sev={a[4]}&wh={a[5]}'
-    tools = ''.join(f'<a class="tool" href="{base(l)}{x}/"><h3>{esc(t[TOOL_H[x]])}</h3><p>{esc(t[TOOL_LEDE[x]])}</p></a>' for x in TOOLS)
+    def cards(xs):
+        return '<div class="tools">' + ''.join(f'<a class="tool" href="{base(l)}{x}/"><h3>{esc(t[TOOL_H[x]])}</h3><p>{esc(t[TOOL_LEDE[x]])}</p></a>' for x in xs) + '</div>'
+    tools = (f'<section class="hsec"><h2 class="sec-h">{esc(t["homeWork"])}</h2>{cards(WORK_TOOLS)}</section>\n'
+             f'<section class="hsec"><h2 class="sec-h">{esc(t["homeMoney"])}</h2>{cards([x for x in TOOLS if x not in WORK_TOOLS])}</section>')
     c = clang(l)
     gs = GUIDE[c]
     gsec = f'<section class="hsec"><h2 class="sec-h">{esc(ch(l, GUIDES))}</h2>{glist(c, gs)}</section>' if gs else ''
     main = f'''<div class="home">
+{lang_band(l) if l == 'ko' else ''}
 <section class="hero">
 <div class="hero-t"><h1>{esc(t["homeH"])}</h1><p class="lede">{esc(t["homeLede"])}</p><a class="btn" href="{esc(try_url)}">{esc(t["homeTry"])}</a></div>
 {home_receipt(l)}
 </section>
-<div class="tools">{tools}</div>
+{tools}
 {gsec}
+{lang_band(l) if l != 'ko' else ''}
 </div>'''
     alts = {x: base(x) for x in LANGS}
     write(base(l), page_shell(l, t['metaTitle'], t['metaDesc'], base(l), alts, alts, main))
