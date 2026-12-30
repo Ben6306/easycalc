@@ -164,7 +164,8 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .hero-t{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .page .hero h1{font:400 32px/1.3 var(--f-display);letter-spacing:0;margin:0;text-wrap:balance}
 :root[data-lx] .page .hero h1{font:600 24px/1.45 var(--f-body)}
-.hero-t .btn{margin-top:8px;text-decoration:none;transition:background-color .15s ease-out}
+.hero-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hero-t .btn{text-decoration:none;transition:background-color .15s ease-out}
 .hero .receipt{padding:20px}
 .langband{display:flex;flex-direction:column;gap:12px}
 .langband p{margin:0;font-weight:600;font-size:16px}.langband p span{color:var(--muted);font-weight:400}
@@ -561,7 +562,7 @@ for l in LANGS:
     main = f'''<div class="home">
 {lang_band(l) if l == 'ko' else ''}
 <section class="hero">
-<div class="hero-t"><h1>{esc(t["homeH"])}</h1><p class="lede">{esc(t["homeLede"])}</p><a class="btn" href="{esc(try_url)}">{esc(t["homeTry"])}</a></div>
+<div class="hero-t"><h1>{esc(t["homeH"])}</h1><p class="lede">{esc(t["homeLede"])}</p><div class="hero-b"><a class="btn" href="{base(l)}salary/#pm=h&amp;open=ot">{esc(t["homeOt"])}</a><a class="btn ghost" href="{esc(try_url)}">{esc(t["homeTry"])}</a></div></div>
 {home_receipt(l)}
 </section>
 {tools}

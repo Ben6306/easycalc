@@ -82,6 +82,7 @@ button:focus-visible,.tabs a:focus-visible,input:focus-visible,select:focus-visi
 
 .panel{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:20px}
+:root[lang="ko"] .card h1,:root[lang="ko"] .card h2{word-break:keep-all}
 h2,.card h1{font-family:var(--f-display);font-weight:400;font-size:22px;margin:0;text-wrap:balance}
 .lede{margin:4px 0 0;color:var(--muted);font-size:14px}
 
@@ -233,7 +234,8 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .hero-t{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .page .hero h1{font:400 32px/1.3 var(--f-display);letter-spacing:0;margin:0;text-wrap:balance}
 :root[data-lx] .page .hero h1{font:600 24px/1.45 var(--f-body)}
-.hero-t .btn{margin-top:8px;text-decoration:none;transition:background-color .15s ease-out}
+.hero-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hero-t .btn{text-decoration:none;transition:background-color .15s ease-out}
 .hero .receipt{padding:20px}
 .langband{display:flex;flex-direction:column;gap:12px}
 .langband p{margin:0;font-weight:600;font-size:16px}.langband p span{color:var(--muted);font-weight:400}
@@ -266,7 +268,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
       <select aria-label="Language / 언어" onchange="location.href=this.value"><option value="/guide/equal-payment-vs-equal-principal/" lang="ko" selected>한국어</option><option value="/en/" lang="en">English</option><option value="/vi/" lang="vi">Tiếng Việt</option><option value="/zh/" lang="zh">简体中文</option><option value="/ne/" lang="ne">नेपाली</option><option value="/id/" lang="id">Bahasa Indonesia</option><option value="/km/" lang="km">ខ្មែរ</option><option value="/uz/" lang="uz">Oʻzbekcha</option><option value="/th/" lang="th">ไทย</option><option value="/my/" lang="my">မြန်မာ</option></select>
     </label>
   </header>
-  <nav class="sitenav"><a href="/salary/">연봉 실수령</a><a href="/raise/">연봉 인상</a><a href="/severance/">퇴직금</a><a href="/leave/">연차</a><a href="/loan/">대출이자</a><a href="/saving/">예·적금</a><a href="/invest/">복리 투자</a><a href="/inflation/">물가</a><a href="/dutch/">더치페이</a><a href="/guide/" aria-current="page">가이드</a><a href="/about/">소개</a></nav>
+  <nav class="sitenav"><a href="/salary/">월급·시급 실수령</a><a href="/raise/">연봉 인상</a><a href="/severance/">퇴직금</a><a href="/leave/">연차</a><a href="/loan/">대출이자</a><a href="/saving/">예·적금</a><a href="/invest/">복리 투자</a><a href="/inflation/">물가</a><a href="/dutch/">더치페이</a><a href="/guide/" aria-current="page">가이드</a><a href="/about/">소개</a></nav>
   <main class="page">
 <div class="crumb"><a href="/">홈</a> › <a href="/guide/">가이드</a></div>
 <article class="prose">
