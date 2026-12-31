@@ -220,6 +220,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -326,7 +329,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">Moliya kalkulyatorlari <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/uz/raise/" aria-current="page">Maosh oshishi</a><a href="/uz/loan/">Kredit foizi</a><a href="/uz/saving/">Jamgʻarma</a><a href="/uz/invest/">Murakkab foiz</a><a href="/uz/inflation/">Inflyatsiya</a><a href="/uz/dutch/">Hisobni boʻlish</a></div>
       </div>
-      <a href="/en/guide/">Qoʻllanmalar</a>
+      <a href="/uz/guide/">Qoʻllanmalar</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -748,7 +751,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
       <p class="note" data-t="rsNote">Daromad soligʻi stavkasi maosh bilan oshadi, shuning uchun yuqori maoshda bir xil oshishdan odatda kamroq ulush qoladi.</p>
     </div>
     <details class="card basis" data-basis="raise"><summary data-t="basisH">Hisoblash asosi va manbalar</summary><div class="basis-b"><dl><dt>Qoʻllangan qoidalar</dt><dd>Xodim toʻlaydigan sugʻurta stavkalari (Milliy pensiya 5%, oylik daromad oraligʻi ₩410,000–₩6,590,000, 2026-yil iyul – 2027-yil iyun; tibbiy sugʻurta 3,595%; uzoq muddatli parvarish tibbiy badalning 13,90%; bandlik sugʻurtasi 1,0%; Prezident qarori № 37052 va 37053, 2026-12-31 eʼlon qilingan, 2027-01-01 dan kuchga kiradi) va Milliy soliq xizmatining soddalashtirilgan ushlab qolish jadvali (2026-yil 1-martdan amalda).</dd><dt>Hisobga olinmagan</dt><dd>Kompaniyaga xos soliqsiz toʻlovlar, tibbiy badalning yillik qayta hisobi (har aprel), kichik va oʻrta korxona xodimlari uchun soliq imtiyozi, Durunuri badal yordami va yil yakunidagi soliq hisob-kitobi hisobga olinmagan, shuning uchun haqiqiy ish haqi varaqasidan farq qilishi mumkin.</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">Tegishli qoʻllanmalar (ingliz tilida)</h2><div class="glist"><a href="/en/guide/korean-payslip/"><b>How to Read a Korean Payslip: A Guide for Foreign Workers</b><span>What each line on a Korean payslip (급여명세서) means, from base pay and meal allowance to National Pension, health insurance and income tax, with a worked example.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">Tegishli qoʻllanmalar</h2><div class="glist"><a href="/uz/guide/korean-payslip/"><b>Koreyada ish haqi varaqasi (급여명세서) qanday oʻqiladi: chet ellik ishchilar uchun</b><span>Koreyadagi ish haqi varaqasidagi (급여명세서) har bir qatorning maʼnosi, 2027-yil eng kam ish haqi misolida.</span></a><a href="/uz/guide/overtime-pay/"><b>Koreyada qoʻshimcha, tungi va dam olish kuni ish haqi qanday hisoblanadi</b><span>Koreyada qachon soatlik haqning 1,5 yoki 2 baravari toʻlanadi, 2027-yil eng kam ish haqi misolida.</span></a></div></section>
   </section>
 
   <!-- ===== 복리 투자 / Compound investment ===== -->

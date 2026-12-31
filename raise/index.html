@@ -220,6 +220,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -749,7 +752,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     </div>
     <section class="card faq"><h2>자주 묻는 질문</h2><div><h3>연봉이 5% 오르면 실수령액도 5% 오르나요?</h3><p>대체로 5%보다 적게 오릅니다. 연봉 5,000만 원이 5% 오르면 세전 월급은 208,333원 늘지만, 실수령액은 월 157,893원 늡니다(본인 1명, 비과세 식대 월 20만 원 기준).</p></div><div><h3>세전 인상액과 실수령 인상액은 왜 다른가요?</h3><p>월급이 오르면 4대보험료가 같은 비율로 늘고, 소득세는 소득이 많을수록 높은 세율이 적용됩니다. 그래서 인상분에서 떼는 비율이 원래 월급에서 떼는 비율보다 높은 경우가 많습니다.</p></div><div><h3>연봉 협상에서 무엇을 확인해야 하나요?</h3><p>제안받은 연봉에 퇴직금이 포함되어 있는지 먼저 확인하세요. 포함이면 연봉을 13으로 나눈 금액이 월급이라서, 같은 연봉이라도 매달 받는 돈이 줄어듭니다.</p></div></section>
     <details class="card basis" data-basis="raise"><summary data-t="basisH">계산 기준과 출처</summary><div class="basis-b"><dl><dt>적용 기준</dt><dd>2027년 4대보험 근로자 부담 요율(국민연금 5%, 기준소득월액 41만~659만 원은 2026.7~2027.6 적용 / 건강보험 3.595% / 장기요양 건강보험료의 13.90% / 고용보험 1.0% — 대통령령 제37052호·제37053호, 2026-12-31 공포, 2027-01-01 시행)과 국세청 근로소득 간이세액표(2026.3.1 시행)</dd><dt>반영하지 않은 것</dt><dd>회사별 비과세 수당, 건강보험료 정산(매년 4월), 중소기업 취업자 소득세 감면, 두루누리 보험료 지원, 연말정산 결과는 반영하지 않아요. 실제 급여명세서와 차이가 날 수 있어요.</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">관련 가이드</h2><div class="glist"><a href="/guide/insurance-rates-2027/"><b>2027년 4대보험 요율 총정리: 1월 월급부터 얼마나 더 빠질까</b><span>2027년 국민연금 5%, 건강보험 3.595%, 장기요양 13.90%, 고용보험 1%. 2026년과 비교하고 월급별로 늘어나는 공제액을 계산했습니다.</span></a><a href="/guide/salary-take-home/"><b>연봉 실수령액 계산하는 법: 연봉 5천만 원 예시로 한 줄씩</b><span>세전 연봉에서 4대보험과 소득세를 빼 월 실수령액이 나오는 과정을 연봉 5천만 원 예시로 단계별로 설명합니다.</span></a><a href="/guide/year-end-tax-settlement/"><b>연말정산에서 돈을 돌려받거나 더 내는 이유</b><span>매달 떼는 소득세와 실제 1년 세금이 왜 다른지, 연말정산에서 환급과 추가 납부가 갈리는 원리를 정리했습니다.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">관련 가이드</h2><div class="glist"><a href="/guide/insurance-rates-2027/"><b>2027년 4대보험 요율 총정리: 1월 월급부터 얼마나 더 빠질까</b><span>2027년 국민연금 5%, 건강보험 3.595%, 장기요양 13.90%, 고용보험 1%. 2026년과 비교하고 월급별로 늘어나는 공제액을 계산했습니다.</span></a><a href="/guide/korean-payslip/"><b>급여명세서 읽는 법: 지급·공제 항목을 한 줄씩 확인하기</b><span>급여명세서의 지급 항목과 공제 항목이 무슨 뜻인지, 2027년 최저임금 월급 예시로 설명합니다.</span></a><a href="/guide/overtime-pay/"><b>잔업·야간·휴일수당 계산법: 언제 1.5배, 언제 2배일까</b><span>연장·야간·휴일근로수당이 몇 배인지, 2027년 최저임금 예시와 5명 미만 회사의 차이까지 정리했습니다.</span></a></div></section>
   </section>
 
   <!-- ===== 복리 투자 / Compound investment ===== -->

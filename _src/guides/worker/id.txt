@@ -1,0 +1,83 @@
+by|Redaksi EasyCalc
+dis|Artikel ini adalah informasi umum, bukan nasihat pajak atau hukum.
+rel|Baca juga
+relg|Panduan terkait
+help|Jika gaji Anda terlihat salah, tanyakan dulu ke perusahaan. Anda juga bisa menelepon Kementerian Ketenagakerjaan (1350) atau Pusat Konseling Tenaga Kerja Asing (1577-0071) yang melayani beberapa bahasa.
+p.t|Cara Membaca Slip Gaji Korea (급여명세서) untuk Pekerja Asing
+p.d|Arti setiap baris di slip gaji Korea (급여명세서), dengan contoh upah minimum 2027.
+p.l|Perusahaan wajib memberi slip gaji (급여명세서) setiap kali membayar Anda, tetapi biasanya hanya dalam bahasa Korea. Cocokkan kata Korea di bawah ini dengan slip gaji Anda.
+p.h1|Uang yang Anda terima (지급 내역)
+p.c|Korea::Arti::Isi
+p.r1|Gaji pokok::Upah untuk jam kerja sesuai kontrak
+p.r2|Upah libur mingguan::Satu hari libur berbayar per minggu jika bekerja 15 jam atau lebih seminggu. Bisa sudah termasuk dalam gaji pokok
+p.r3|Uang lembur::Jam kerja di atas 8 jam sehari atau 40 jam seminggu
+p.r4|Uang kerja malam::Tambahan untuk kerja pukul 22.00 sampai 06.00
+p.r5|Uang kerja hari libur::Kerja pada hari istirahat atau libur nasional
+p.r6|Tunjangan makan::Bebas pajak sampai {m:meal} sebulan
+p.r7|Bonus::Hanya jika tertulis di kontrak atau aturan perusahaan
+p.h2|Uang yang dipotong (공제 내역)
+p.c2|Korea::Arti::Bagian Anda (2027)
+p.s5|Tabel potongan pajak Badan Pajak Nasional
+p.n|Empat baris pertama disebut <b>4대보험</b> (empat asuransi utama). Perusahaan membayar bagiannya sendiri secara terpisah. Asuransi kecelakaan kerja (산재보험) dibayar penuh oleh perusahaan, jadi tidak boleh dipotong dari gaji Anda.
+p.h3|Contoh: upah minimum 2027, 40 jam seminggu
+p.e|{m:mw} per jam × 209 jam dibayar per bulan, 1 orang, tanpa tunjangan makan bebas pajak:
+p.en|Potongan asuransi bisa berbeda beberapa won karena pembulatan. Biaya asrama atau makan juga bisa dipotong jika Anda menyetujuinya, jadi periksa kontrak Anda.
+p.h4|Periksa empat hal ini
+p.k1|Apakah jam lembur, malam, dan hari libur sama dengan catatan Anda?
+p.k2|Apakah upah per jam Anda minimal {m:mw}, upah minimum 2027?
+p.k3|Apakah semua potongan Anda ketahui atau setujui?
+p.k4|Apakah uang yang masuk ke rekening sama dengan 실수령액 (gaji bersih)?
+p.h5|Pertanyaan umum
+p.q1|Mengapa salah satu dari empat asuransi tidak ada?
+p.a1|Asuransi yang berlaku bergantung pada kewarganegaraan dan visa. Pensiun Nasional bergantung pada kewarganegaraan. Pekerja E-9 ikut bagian tunjangan pengangguran dari Asuransi Ketenagakerjaan dengan mendaftar, dan bisa mengajukan untuk tidak ikut Asuransi Perawatan Jangka Panjang. Di kalkulator, matikan asuransi yang tidak ada di slip gaji Anda.
+p.q2|Mengapa gaji bulan Februari berbeda?
+p.a2|Perusahaan biasanya menghitung ulang pajak penghasilan setahun (연말정산) di gaji Februari. Jika potongan terlalu banyak, uang dikembalikan. Jika kurang, Anda membayar lagi.
+p.q3|Bisakah saya mendapat kembali Pensiun Nasional saat meninggalkan Korea?
+p.a3|Bergantung pada kewarganegaraan dan perjanjian Korea dengan negara Anda. Banyak pekerja bisa meminta pengembalian sekaligus (반환일시금). Tanyakan ke Layanan Pensiun Nasional (1355) sebelum pulang.
+o.t|Cara Menghitung Upah Lembur, Kerja Malam, dan Hari Libur di Korea
+o.d|Kapan Anda berhak atas 1,5 atau 2 kali upah per jam di Korea, dengan contoh upah minimum 2027.
+o.l|Di perusahaan dengan 5 pekerja atau lebih, hukum mewajibkan upah tambahan untuk lembur, kerja malam, dan hari libur. Aturannya sama untuk pekerja Korea dan asing.
+o.c|Jenis::Kapan::Upah per jam::Dengan {m:mw}
+o.r1|Lembur::Di atas 8 jam sehari atau 40 jam seminggu
+o.r2|Kerja malam::Pukul 22.00–06.00, ditambahkan
+o.r3|Hari libur::8 jam pertama pada hari istirahat atau libur nasional
+o.r4|Hari libur lebih dari 8 jam::Jam setelah 8 jam pertama hari itu
+o.m|Tambahan bisa digabung. Satu jam lembur pada malam hari adalah 1,5 + 0,5 = <b>2 kali</b> upah per jam, yaitu {m:x2}.
+o.h2|Contoh: satu bulan
+o.e|Upah minimum, 40 jam seminggu, ditambah 20 jam lembur (5 jam di antaranya malam) dan 8 jam kerja hari libur:
+o.b|Gaji pokok termasuk upah libur mingguan
+o.en|Gaji bersih dihitung untuk 1 orang, dengan keempat asuransi dan tanpa komponen bebas pajak.
+o.h3|Yang perlu diketahui
+o.k1|<b>Kurang dari 5 pekerja:</b> tambahan 50% atau 100% menurut hukum tidak berlaku. Namun setiap jam kerja tetap harus dibayar. Pada contoh di atas, kerja tambahannya dibayar {m:small}. Pemerintah sedang membahas perubahan aturan ini, jadi periksa kabar terbaru.
+o.k2|<b>Gaji bulanan:</b> untuk 40 jam seminggu, upah normal per jam = upah normal bulanan ÷ 209 jam.
+o.k3|<b>Lembur sudah termasuk dalam gaji (포괄임금):</b> periksa berapa jam yang termasuk. Jam di atas itu harus dibayar terpisah.
+o.h4|Simpan catatan sendiri
+o.k4|Catat jam mulai, selesai, dan istirahat setiap hari.
+o.k5|Simpan foto kartu absen atau jadwal kerja, dan semua slip gaji.
+o.k6|Upah yang belum dibayar bisa ditagih dalam 3 tahun, jadi jangan buang catatan Anda.
+s.t|Pesangon (퇴직금) dan Cuti Tahunan (연차) di Korea untuk Pekerja Asing
+s.d|Siapa yang berhak atas pesangon dan cuti tahunan di Korea, cara menghitungnya, dan hubungannya dengan asuransi kepulangan E-9.
+s.l|Pesangon (퇴직금) dan cuti tahunan berbayar (연차) berlaku bagi pekerja asing dengan syarat yang sama seperti pekerja Korea.
+s.h1|Pesangon (퇴직금)
+s.w|Anda berhak jika kedua syarat terpenuhi. Ukuran perusahaan tidak berpengaruh.
+s.w1|Bekerja di perusahaan yang sama selama <b>1 tahun atau lebih</b>.
+s.w2|Bekerja rata-rata <b>15 jam atau lebih seminggu</b>.
+s.av|Upah harian rata-rata adalah total upah 3 bulan terakhir, termasuk lembur, dibagi jumlah hari dalam 3 bulan itu. Bonus dan uang cuti setahun ditambahkan sebesar 3/12.
+s.hx|Contoh
+s.e|Anda bekerja tepat 3 tahun (1.095 hari) dan menerima {m:svpay} per bulan, termasuk lembur, selama 3 bulan terakhir (92 hari). Upah harian rata-rata sekitar {m:svavg}, dan pesangon sekitar <b>{m:sv}</b> sebelum pajak.
+s.h2|Yang perlu diketahui
+s.k1|Perusahaan harus membayar dalam <b>14 hari</b> setelah Anda berhenti, kecuali kedua pihak setuju menundanya.
+s.k2|Jika upah harian rata-rata lebih rendah dari upah harian normal, dipakai upah normal. Hasilnya bisa lebih tinggi dari angka kalkulator.
+s.k3|<b>Pekerja E-9:</b> perusahaan membayar asuransi kepulangan (출국만기보험) untuk pesangon Anda. Anda harus mengajukannya, dan biasanya dibayar dalam 14 hari setelah meninggalkan Korea.
+s.k4|Jika uang asuransi lebih kecil dari pesangon menurut hukum, <b>perusahaan harus membayar selisihnya</b>. Bandingkan kedua jumlah sebelum pulang.
+s.k5|Hak menagih pesangon berakhir setelah 3 tahun.
+s.h3|Cuti tahunan (연차)
+s.c|Masa kerja::Cuti berbayar
+s.r1|Tahun pertama::1 hari untuk setiap bulan penuh, paling banyak 11
+s.r2|Setelah 1 dan 2 tahun::15 hari
+s.r3|Setelah 3 dan 4 tahun::16 hari
+s.r4|Setelah itu::Tambah 1 hari setiap 2 tahun, paling banyak 25
+s.n|Setelah tahun pertama, kehadiran Anda pada tahun sebelumnya harus 80% atau lebih. Aturan ini tidak berlaku di perusahaan dengan kurang dari 5 pekerja.
+s.h4|Cuti yang tidak dipakai menjadi uang
+s.u|Cuti yang tidak sempat dipakai biasanya dibayar: upah harian normal × sisa hari. Dengan upah minimum 2027, satu hari 8 jam adalah {m:day}, jadi 5 hari adalah <b>{m:day5}</b>. Jika perusahaan sudah meminta Anda secara resmi dan tertulis untuk memakai cuti tetapi Anda tidak memakainya, perusahaan mungkin tidak wajib membayar.
+s.half|Mulai 10 Juni 2027, hukum juga membolehkan Anda meminta cuti tahunan dalam bagian lebih kecil, misalnya setengah hari.

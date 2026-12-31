@@ -36,11 +36,17 @@
 - 계산기 페이지도 같은 날 정리 (간격 4px 단위, 초록 줄임, 카드 간격·공유 버튼 버그 수정). build.py EXTRA_CSS에는 이제 `.card` 규칙이 없음, 계산기 카드 스타일은 calc.html에서만 관리
 
 ### 콘텐츠 (애드센스 심사용)
-- 가이드 한국어 15편 (`/guide/…`), 영어 3편 (`/en/guide/savings-tax-korea/`, `/en/guide/korean-payslip/`, `/en/guide/severance-and-leave/`)
+- 따로 쓴 가이드: 한국어 15편 (`_src/guides/ko`), 영어 1편 (`_src/guides/en/savings-tax-korea`)
+- **외국인 근로자용 가이드 (2026-12-31, 10개 언어)**: `korean-payslip`(급여명세서), `overtime-pay`(잔업·야간·휴일수당), `severance-and-leave`(퇴직금·연차, 한국어는 기존 `severance-pay`·`annual-leave`로 대신)
+  - 원고는 `_src/guides/worker/<언어>.txt` 한 파일(`키|문장`, 표 칸은 `::`). 글 뼈대는 build.py `worker_guides()` 한 곳. 문장을 고칠 때는 10개 파일의 같은 키를 함께 고치기
+  - 금액은 `{m:이름}`으로 쓰면 빌드할 때 실제 계산 함수로 채움(`NUM['guide']`). **매년 1월: 글 안의 "2027" 연도, build.py `WG_RATES`·`WG_DATE` 고치기**
+  - 5명 미만 사업장 가산수당 확대, 연차 분할 사용(2027-06-10 시행)이 바뀌면 `o.k1`·`s.n`·`s.half` 고치기
+  - ne·km·uz·th·my·vi·zh·id 원어민 검수 필요
+  - 다음: 한국을 떠날 때 받을 돈(반환일시금·출국만기보험) — 국가별 규정을 공식 자료로 확인한 뒤 작성
 - 소개·문의·개인정보처리방침 **10개 언어** (ko·en·vi·zh·ne·id·km·uz·th·my). 개인정보처리방침에 구글 광고 쿠키 고지 포함
-  - 원본: `_src/pages/<lang>/{about,contact,privacy}.html` (3페이지 × 8언어 = 24개 추가, 2026-12-31, 브랜치 `feat/unified-header-nav`). 가이드 글은 ko·en만 있어서 `CONTENT_LANGS`(가이드)와 `PAGES`(소개 등, `LANGS` 전체)를 분리함
-  - 번역 문구는 원어민 검수 필요(km·my·ne·uz 우선). 고유명사(`EasyCalc`, `easycalc.kr@gmail.com`, `Google Analytics`, `localStorage`, `GitHub Pages`, `Google AdSense` 등)와 링크·법령 인용은 원문 그대로 두고, 8개 언어 본문의 가이드 링크만 `/en/guide/`(영어 가이드)로 연결
-  - 푸터 소개·문의·개인정보 링크는 이제 각 언어판(`/<lang>/about/` 등)으로 연결. 소개·문의·개인정보 3종 페이지의 hreflang·언어 드롭다운·브라우저 언어 전환 배너는 10개 언어 서로를 가리킴(가이드 페이지는 기존대로 ko·en만)
+  - 원본: `_src/pages/<lang>/{about,contact,privacy}.html` (3페이지 × 8언어 = 24개 추가, 2026-12-31, 브랜치 `feat/unified-header-nav`). `CONTENT_LANGS`는 따로 쓴 가이드 글이 있는 언어(ko·en)
+  - 번역 문구는 원어민 검수 필요(km·my·ne·uz 우선). 고유명사(`EasyCalc`, `easycalc.kr@gmail.com`, `Google Analytics`, `localStorage`, `GitHub Pages`, `Google AdSense` 등)와 링크·법령 인용은 원문 그대로 두고, 가이드 링크는 각 언어의 `/<lang>/guide/`로 연결
+  - 푸터 소개·문의·개인정보 링크는 이제 각 언어판(`/<lang>/about/` 등)으로 연결. 소개·문의·개인정보 3종 페이지의 hreflang·언어 드롭다운·브라우저 언어 전환 배너는 10개 언어 서로를 가리킴(가이드는 그 글이 있는 언어끼리 연결)
   - 새 내용을 고칠 때는 ko·en을 원본으로 먼저 고치고 8개 언어도 같이 고치기. 새 페이지를 추가하면 `build.py` 4번 절의 `['about', 'contact', 'privacy']` 목록에 넣기
 
 ### 홈 화면 앱 (PWA, 2026-10-18 추가)

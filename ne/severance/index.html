@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">वित्तीय क्याल्कुलेटर <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/ne/raise/">तलब वृद्धि</a><a href="/ne/loan/">ऋणको ब्याज</a><a href="/ne/saving/">बचत</a><a href="/ne/invest/">चक्रवृद्धि लगानी</a><a href="/ne/inflation/">मूल्यवृद्धि</a><a href="/ne/dutch/">बिल बाँडफाँड</a></div>
       </div>
-      <a href="/en/guide/">गाइड</a>
+      <a href="/ne/guide/">गाइड</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -663,7 +666,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     <div class="card"><p class="note" data-t="svNote">बोनस र बिदा भत्ताको वार्षिक रकमको 3/12 मात्र औसत ज्यालामा जोडिन्छ। यो सेवा समाप्ति आयकर अघिको रकम हो। हप्तामा 15 घण्टा वा बढी काम गर्ने कामदारलाई लागू हुन्छ। औसत ज्याला साधारण ज्यालाभन्दा कम भए साधारण ज्याला प्रयोग हुन्छ।</p></div>
     <section class="card faq"><h2>बारम्बार सोधिने प्रश्न</h2><div><h3>सेवा समाप्ति भत्ता (퇴직금) कसले पाउँछ?</h3><p>हालको कानुन अनुसार एउटै कम्पनीमा 1 वर्ष वा बढी, हप्तामा औसत 15 घण्टा वा बढी काम गरेको कामदारले पाउँछ। विदेशी कामदार र 5 जनाभन्दा कम कामदार भएको कम्पनीमा पनि लागू हुन्छ।</p></div><div><h3>कहिलेसम्म पाउनुपर्छ?</h3><p>काम छोडेको 14 दिनभित्र। दुवै पक्ष सहमत भए मिति सार्न सकिन्छ। दाबी गर्ने अधिकार 3 वर्षपछि सकिन्छ।</p></div><div><h3>E-9 कामदारको हकमा के हुन्छ?</h3><p>पहिले प्रस्थान बीमा (출국만기보험) को रकम पाइन्छ। त्यो रकम कानुनी भत्ताभन्दा कम भए कम्पनीले फरक रकम तिर्नुपर्छ। 1577-0071 मा धेरै भाषामा सल्लाह पाइन्छ।</p></div></section>
     <details class="card basis" data-basis="severance"><summary data-t="basisH">हिसाबको आधार र स्रोत</summary><div class="basis-b"><dl><dt>लागू नियम</dt><dd>कामदार सेवानिवृत्ति सुविधा सुरक्षा ऐन, धारा 8 (हरेक एक वर्षको सेवामा कम्तीमा 30 दिनको औसत ज्याला) र श्रम मापदण्ड ऐन, धारा 2 (औसत ज्याला = काम छाड्नुअघिको 3 महिनाको कुल ज्याला ÷ त्यस अवधिका दिन)।</dd><dt>समावेश नगरिएको</dt><dd>औसत ज्याला साधारण ज्यालाभन्दा कम भएर साधारण ज्यालाले गणना गर्नुपर्ने अवस्था, औसतबाट हटाइने अवधि (बाल हेरचाह बिदा, कार्यस्थल दुर्घटना बिदा आदि), DC प्रकारको सेवानिवृत्ति पेन्सन र सेवानिवृत्ति आयकर समावेश छैन। नतिजा कर अघिको रकम हो।</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">सम्बन्धित गाइड (अंग्रेजी)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">सम्बन्धित गाइड</h2><div class="glist"><a href="/ne/guide/severance-and-leave/"><b>कोरियामा सेवा समाप्ति भत्ता (퇴직금) र वार्षिक बिदा (연차): विदेशी कामदारका लागि</b><span>कोरियामा सेवा समाप्ति भत्ता र वार्षिक बिदा कसले पाउँछ, कसरी हिसाब गर्ने, र E-9 को प्रस्थान बीमा कसरी जोडिन्छ।</span></a></div></section>
   </section>
 
   <!-- ===== 연차 / Annual leave ===== -->

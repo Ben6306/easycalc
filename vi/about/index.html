@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">Tài chính <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/vi/raise/">Tăng lương</a><a href="/vi/loan/">Lãi vay</a><a href="/vi/saving/">Tiền gửi</a><a href="/vi/invest/">Lãi kép</a><a href="/vi/inflation/">Lạm phát</a><a href="/vi/dutch/">Chia tiền</a></div>
       </div>
-      <a href="/en/guide/">Hướng dẫn</a>
+      <a href="/vi/guide/">Hướng dẫn</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -357,7 +360,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
 <h2>Cách trang hoạt động</h2>
 <ul>
 <li><b>Con số bạn nhập không đi đâu ra ngoài.</b> Mọi phép tính đều chạy ngay trong trình duyệt của bạn; không có gì được gửi lên máy chủ hay lưu lại.</li>
-<li><b>Công khai căn cứ tính toán.</b> Các mức đóng và cách tính đang áp dụng được ghi dưới từng máy tính và trong phần <a href="/en/guide/">Hướng dẫn (tiếng Anh)</a>.</li>
+<li><b>Công khai căn cứ tính toán.</b> Các mức đóng và cách tính đang áp dụng được ghi dưới từng máy tính và trong phần <a href="/vi/guide/">Hướng dẫn</a>.</li>
 <li><b>Mức đóng thay đổi thì trang sửa theo.</b> Mức bảo hiểm xã hội Hàn Quốc và mức trần lương hưu quốc dân thường thay đổi vào tháng 1 và tháng 7 hằng năm, nên trang kiểm tra vào đúng hai dịp đó.</li>
 </ul>
 

@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">ဘဏ္ဍာရေး တွက်စက်များ <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/my/raise/">လစာတိုး</a><a href="/my/loan/">ချေးငွေအတိုး</a><a href="/my/saving/">စုဆောင်းငွေ</a><a href="/my/invest/">အတိုးပေါင်း ရင်းနှီးမြှုပ်နှံမှု</a><a href="/my/inflation/">ငွေကြေးဖောင်းပွမှု</a><a href="/my/dutch/">ငွေခွဲပေးရန်</a></div>
       </div>
-      <a href="/en/guide/">လမ်းညွှန်</a>
+      <a href="/my/guide/">လမ်းညွှန်</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -628,7 +631,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     </div>
     <section class="card faq"><h2>မေးလေ့ရှိသော မေးခွန်းများ</h2><div><h3>2027 အနည်းဆုံးလုပ်ခဖြင့် လက်ခံရငွေ ဘယ်လောက်လဲ?</h3><p>2027 အနည်းဆုံးလုပ်ခသည် တစ်နာရီ ₩10,700 ဖြစ်သည်။ တစ်ပတ် 40 နာရီ အလုပ်လုပ်ပါက လစဉ်လစာ ₩2,236,300 (209 နာရီ) ရသည်။ အာမခံလေးမျိုးလုံး ပေးသော လူပျို/အပျိုသည် ₩1,980,980 ခန့် လက်ခံရသည်။</p></div><div><h3>အချိန်ပိုကြေး ဘယ်လောက်လဲ?</h3><p>ဝန်ထမ်း 5 ဦးနှင့်အထက် ကုမ္ပဏီတွင် အချိန်ပိုကို တစ်နာရီလုပ်ခ၏ 1.5 ဆ ပေးရသည်။ 2027 အနည်းဆုံးလုပ်ခဖြင့် တစ်နာရီ ₩16,050 ဖြစ်သည်။ ည 10 နာရီမှ မနက် 6 နာရီအတွင်း အလုပ်အတွက် 0.5 ဆ (₩5,350) ထပ်ရသည်။ ပိတ်ရက်အလုပ်သည် ပထမ 8 နာရီ 1.5 ဆ၊ ထို့နောက် 2 ဆ ဖြစ်သည်။</p></div><div><h3>နိုင်ငံခြားသား အလုပ်သမားများ အာမခံလေးမျိုးလုံး ပေးရပါသလား?</h3><p>အမြဲတမ်း မဟုတ်ပါ။ အမျိုးသားပင်စင်သည် နိုင်ငံသားပေါ် မူတည်သည်။ E-9 အလုပ်သမားများသည် အလုပ်အကိုင်အာမခံ၏ အလုပ်လက်မဲ့ထောက်ပံ့ကြေးအပိုင်းကို လျှောက်ထား၍ ဝင်ရပြီး ရေရှည်စောင့်ရှောက်မှုအာမခံမှ ထွက်ရန် လျှောက်ထားနိုင်သည်။ လစာစာရွက်တွင် မပါသော အာမခံကို ပိတ်ပါ။</p></div></section>
     <details class="card basis" data-basis="salary"><summary data-t="basisH">တွက်ချက်မှု အခြေခံနှင့် ရင်းမြစ်</summary><div class="basis-b"><dl><dt>အသုံးပြုထားသော စည်းမျဉ်း</dt><dd>အလုပ်သမားပေးရသော အာမခံနှုန်း (အမျိုးသားပင်စင် 5%၊ လစဉ်ဝင်ငွေ အကန့်အသတ် ₩410,000–₩6,590,000၊ 2026 ဇူလိုင်–2027 ဇွန်; ကျန်းမာရေးအာမခံ 3.595%; ရေရှည်စောင့်ရှောက်မှု ကျန်းမာရေးအာမခံကြေး၏ 13.90%; အလုပ်အကိုင်အာမခံ 1.0%; သမ္မတအမိန့် အမှတ် 37052 နှင့် 37053၊ 2026-12-31 ထုတ်ပြန်၊ 2027-01-01 အသက်ဝင်) နှင့် အမျိုးသားအခွန်ဌာန၏ ရိုးရှင်းသော အခွန်နုတ်ယူမှုဇယား (2026 မတ်လ 1 ရက်မှ အသက်ဝင်)။</dd><dt>ထည့်မတွက်ထားသည်များ</dt><dd>ကုမ္ပဏီအလိုက် အခွန်ကင်းစရိတ်များ၊ ကျန်းမာရေးအာမခံကြေး နှစ်စဉ်ညှိခြင်း (ဧပြီလတိုင်း)၊ အလတ်စားနှင့် အသေးစား ကုမ္ပဏီ အလုပ်သမား အခွန်လျှော့ခြင်း၊ Durunuri အာမခံကြေး ထောက်ပံ့မှုနှင့် နှစ်ကုန် အခွန်ရှင်းတမ်း ရလဒ်ကို မထည့်ထားသဖြင့် အမှန်တကယ် လစာစာရွက်နှင့် ကွာနိုင်သည်။</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">ဆက်စပ်လမ်းညွှန် (အင်္ဂလိပ်ဘာသာ)</h2><div class="glist"><a href="/en/guide/korean-payslip/"><b>How to Read a Korean Payslip: A Guide for Foreign Workers</b><span>What each line on a Korean payslip (급여명세서) means, from base pay and meal allowance to National Pension, health insurance and income tax, with a worked example.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">ဆက်စပ်လမ်းညွှန်</h2><div class="glist"><a href="/my/guide/korean-payslip/"><b>ကိုရီးယား လစာစာရွက် (급여명세서) ဖတ်နည်း - နိုင်ငံခြားသား အလုပ်သမားများအတွက်</b><span>ကိုရီးယား လစာစာရွက် (급여명세서) ရှိ စာကြောင်းတစ်ခုစီ၏ အဓိပ္ပာယ်ကို 2027 အနည်းဆုံးလုပ်ခ ဥပမာဖြင့် ရှင်းပြထားသည်။</span></a><a href="/my/guide/overtime-pay/"><b>ကိုရီးယားတွင် အချိန်ပို၊ ညဆိုင်းနှင့် ပိတ်ရက်အလုပ်ကြေး တွက်နည်း</b><span>ကိုရီးယားတွင် တစ်နာရီလုပ်ခ၏ 1.5 ဆ သို့မဟုတ် 2 ဆ ဘယ်အချိန် ရသင့်သည်ကို 2027 အနည်းဆုံးလုပ်ခ ဥပမာဖြင့် ရှင်းပြထားသည်။</span></a></div></section>
   </section>
 
   <!-- ===== 퇴직금 / Severance ===== -->

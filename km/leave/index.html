@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">ម៉ាស៊ីនគិតហិរញ្ញវត្ថុ <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/km/raise/">ដំឡើងប្រាក់ខែ</a><a href="/km/loan/">ការប្រាក់កម្ចី</a><a href="/km/saving/">ប្រាក់សន្សំ</a><a href="/km/invest/">វិនិយោគការប្រាក់ដក់</a><a href="/km/inflation/">អតិផរណា</a><a href="/km/dutch/">ចែកវិក្កយបត្រ</a></div>
       </div>
-      <a href="/en/guide/">មគ្គុទ្ទេសក៍</a>
+      <a href="/km/guide/">មគ្គុទ្ទេសក៍</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -699,7 +702,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     </div>
     <section class="card faq"><h2>សំណួរដែលសួរញឹកញាប់</h2><div><h3>ឆ្នាំដំបូងមានច្បាប់ឈប់ប៉ុន្មានថ្ងៃ?</h3><p>1 ថ្ងៃសម្រាប់រាល់ខែដែលធ្វើការពេញ យ៉ាងច្រើន 11 ថ្ងៃ។ ក្រោយ 1 ឆ្នាំ បើធ្វើការចាប់ពី 80% ឡើងទៅ អ្នកទទួលបាន 15 ថ្ងៃថ្មី។</p></div><div><h3>ក្រុមហ៊ុនដែលមានកម្មករតិចជាង 5 នាក់ ត្រូវផ្តល់ច្បាប់ប្រចាំឆ្នាំទេ?</h3><p>ច្បាប់បច្ចុប្បន្នមិនតម្រូវទេ។ បើកិច្ចសន្យា ឬវិធានក្រុមហ៊ុនមានចែងអំពីច្បាប់ឈប់ ត្រូវអនុវត្តតាមនោះ។</p></div></section>
     <details class="card basis" data-basis="leave"><summary data-t="basisH">មូលដ្ឋានគណនា និងប្រភព</summary><div class="basis-b"><dl><dt>ច្បាប់ដែលបានអនុវត្ត</dt><dd>ច្បាប់ស្តង់ដារការងារ មាត្រា 60 (តិចជាង 1 ឆ្នាំ៖ 1 ថ្ងៃក្នុងមួយខែដែលមកធ្វើការពេញ អតិបរមា 11 ថ្ងៃ / 1 ឆ្នាំឡើងទៅ និងវត្តមាន 80%៖ 15 ថ្ងៃ ចាប់ពីឆ្នាំទី 3 បន្ថែម 1 ថ្ងៃរៀងរាល់ 2 ឆ្នាំ អតិបរមា 25 ថ្ងៃ)។ ប្រាក់ច្បាប់ឈប់ = ប្រាក់ឈ្នួលធម្មតាប្រចាំខែ ÷ 209 ម៉ោង × 8 ម៉ោង × ចំនួនថ្ងៃមិនបានប្រើ។</dd><dt>មិនបានរួមបញ្ចូល</dt><dd>លទ្ធផលអាចខុស សម្រាប់ឆ្នាំដែលវត្តមានក្រោម 80% ក្រុមហ៊ុនដែលផ្តល់ច្បាប់តាមឆ្នាំប្រតិទិន (ចាប់ពីថ្ងៃទី 1 ខែមករា) កន្លែងការងារដែលមានកម្មករទៀងទាត់តិចជាង 5 នាក់ (មិនអនុវត្តច្បាប់ឈប់សម្រាកប្រចាំឆ្នាំ) និងបទបញ្ជាក្រុមហ៊ុនដែលផ្តល់ផលប្រយោជន៍ច្រើនជាង។</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ (ភាសាអង់គ្លេស)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ</h2><div class="glist"><a href="/km/guide/severance-and-leave/"><b>ប្រាក់បំណាច់ (퇴직금) និងច្បាប់ឈប់ប្រចាំឆ្នាំ (연차) នៅកូរ៉េ សម្រាប់កម្មករបរទេស</b><span>អ្នកណាទទួលបានប្រាក់បំណាច់ និងច្បាប់ឈប់ប្រចាំឆ្នាំនៅកូរ៉េ របៀបគិត និងធានារ៉ាប់រងចាកចេញរបស់កម្មករ E-9។</span></a></div></section>
   </section>
 
   <!-- ===== 연봉 인상 / Pay raise ===== -->

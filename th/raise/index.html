@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">เครื่องคิดการเงิน <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/th/raise/" aria-current="page">ขึ้นเงินเดือน</a><a href="/th/loan/">ดอกเบี้ยเงินกู้</a><a href="/th/saving/">เงินฝาก</a><a href="/th/invest/">ลงทุนทบต้น</a><a href="/th/inflation/">เงินเฟ้อ</a><a href="/th/dutch/">หารบิล</a></div>
       </div>
-      <a href="/en/guide/">คู่มือ</a>
+      <a href="/th/guide/">คู่มือ</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -749,7 +752,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
       <p class="note" data-t="rsNote">อัตราภาษีเงินได้สูงขึ้นตามเงินเดือน ดังนั้นที่อัตราขึ้นเท่ากัน คนเงินเดือนสูงมักได้สัดส่วนจริงน้อยกว่า</p>
     </div>
     <details class="card basis" data-basis="raise"><summary data-t="basisH">หลักเกณฑ์การคำนวณและแหล่งที่มา</summary><div class="basis-b"><dl><dt>หลักเกณฑ์ที่ใช้</dt><dd>อัตราประกันส่วนของลูกจ้าง (บำนาญแห่งชาติ 5% ฐานรายได้ต่อเดือน ₩410,000–₩6,590,000 ใช้ ก.ค. 2026–มิ.ย. 2027; ประกันสุขภาพ 3.595%; ประกันดูแลระยะยาว 13.90% ของเบี้ยประกันสุขภาพ; ประกันการจ้างงาน 1.0%; กฤษฎีกาประธานาธิบดี เลขที่ 37052 และ 37053 ประกาศ 31 ธ.ค. 2026 มีผล 1 ม.ค. 2027) และตารางหักภาษี ณ ที่จ่ายแบบง่ายของกรมสรรพากรแห่งชาติเกาหลี (มีผล 1 มีนาคม 2026)</dd><dt>สิ่งที่ไม่ได้รวม</dt><dd>ไม่รวมเงินช่วยเหลือที่ไม่ต้องเสียภาษีเฉพาะของบริษัท การปรับเบี้ยประกันสุขภาพประจำปี (ทุกเดือนเมษายน) การลดภาษีสำหรับลูกจ้างบริษัทขนาดกลางและขนาดย่อม เงินอุดหนุนเบี้ยประกัน Durunuri และผลการปรับภาษีสิ้นปี จึงอาจต่างจากสลิปเงินเดือนจริง</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">คู่มือที่เกี่ยวข้อง (ภาษาอังกฤษ)</h2><div class="glist"><a href="/en/guide/korean-payslip/"><b>How to Read a Korean Payslip: A Guide for Foreign Workers</b><span>What each line on a Korean payslip (급여명세서) means, from base pay and meal allowance to National Pension, health insurance and income tax, with a worked example.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">คู่มือที่เกี่ยวข้อง</h2><div class="glist"><a href="/th/guide/korean-payslip/"><b>วิธีอ่านสลิปเงินเดือนเกาหลี (급여명세서) สำหรับแรงงานต่างชาติ</b><span>ความหมายของแต่ละบรรทัดในสลิปเงินเดือนเกาหลี (급여명세서) พร้อมตัวอย่างค่าแรงขั้นต่ำปี 2027</span></a><a href="/th/guide/overtime-pay/"><b>วิธีคำนวณค่าล่วงเวลา กะกลางคืน และวันหยุดในเกาหลี</b><span>เมื่อไรควรได้ค่าจ้าง 1.5 เท่าหรือ 2 เท่าในเกาหลี พร้อมตัวอย่างค่าแรงขั้นต่ำปี 2027</span></a></div></section>
   </section>
 
   <!-- ===== 복리 투자 / Compound investment ===== -->

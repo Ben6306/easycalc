@@ -220,6 +220,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -326,7 +329,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">Moliya kalkulyatorlari <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/uz/raise/">Maosh oshishi</a><a href="/uz/loan/">Kredit foizi</a><a href="/uz/saving/">Jamgʻarma</a><a href="/uz/invest/">Murakkab foiz</a><a href="/uz/inflation/">Inflyatsiya</a><a href="/uz/dutch/">Hisobni boʻlish</a></div>
       </div>
-      <a href="/en/guide/">Qoʻllanmalar</a>
+      <a href="/uz/guide/">Qoʻllanmalar</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -698,7 +701,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     </div>
     <section class="card faq"><h2>Koʻp soʻraladigan savollar</h2><div><h3>Birinchi yilda necha kun taʼtil bor?</h3><p>Toʻliq ishlangan har oy uchun 1 kun, koʻpi bilan 11 kun. 1 yil toʻlib, davomat kamida 80% boʻlsa, yangi 15 kun beriladi.</p></div><div><h3>5 kishidan kam xodimi bor kompaniya yillik taʼtil berishi shartmi?</h3><p>Amaldagi qonun buni majburiy qilmaydi. Shartnoma yoki kompaniya qoidalarida taʼtil yozilgan boʻlsa, oʻsha amal qiladi.</p></div></section>
     <details class="card basis" data-basis="leave"><summary data-t="basisH">Hisoblash asosi va manbalar</summary><div class="basis-b"><dl><dt>Qoʻllangan qoidalar</dt><dd>Mehnat standartlari toʻgʻrisidagi qonun, 60-modda (1 yildan kam: toʻliq ishlangan har oy uchun 1 kun, koʻpi bilan 11 kun / 1 yil va undan koʻp, davomat 80%: 15 kun, 3-yildan boshlab har 2 yilda 1 kun qoʻshiladi, koʻpi bilan 25 kun). Taʼtil puli = oylik oddiy ish haqi ÷ 209 soat × 8 soat × ishlatilmagan kunlar.</dd><dt>Hisobga olinmagan</dt><dd>Davomat 80% dan past boʻlgan yil, taʼtilni kalendar yili (1-yanvar) boʻyicha beradigan kompaniyalar, doimiy xodimlari 5 nafardan kam ish joylari (yillik taʼtil qoidasi qoʻllanmaydi) va kompaniya qoidasi qulayroq boʻlgan holatlarda natija farq qilishi mumkin.</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">Tegishli qoʻllanmalar (ingliz tilida)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">Tegishli qoʻllanmalar</h2><div class="glist"><a href="/uz/guide/severance-and-leave/"><b>Koreyada ishdan boʻshash nafaqasi (퇴직금) va yillik taʼtil (연차): chet ellik ishchilar uchun</b><span>Koreyada ishdan boʻshash nafaqasi va yillik taʼtilni kim oladi, qanday hisoblanadi va E-9 ketish sugʻurtasi qanday bogʻlanadi.</span></a></div></section>
   </section>
 
   <!-- ===== 연봉 인상 / Pay raise ===== -->

@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">वित्तीय क्याल्कुलेटर <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/ne/raise/">तलब वृद्धि</a><a href="/ne/loan/">ऋणको ब्याज</a><a href="/ne/saving/">बचत</a><a href="/ne/invest/">चक्रवृद्धि लगानी</a><a href="/ne/inflation/">मूल्यवृद्धि</a><a href="/ne/dutch/">बिल बाँडफाँड</a></div>
       </div>
-      <a href="/en/guide/">गाइड</a>
+      <a href="/ne/guide/">गाइड</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -699,7 +702,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     </div>
     <section class="card faq"><h2>बारम्बार सोधिने प्रश्न</h2><div><h3>पहिलो वर्ष कति दिन बिदा पाइन्छ?</h3><p>पूरा हाजिर भएको हरेक महिनाको 1 दिन, बढीमा 11 दिन। 1 वर्ष पूरा भई 80% वा बढी हाजिर भए नयाँ 15 दिन पाइन्छ।</p></div><div><h3>5 जनाभन्दा कम कामदार भएको कम्पनीले पनि वार्षिक बिदा दिनुपर्छ?</h3><p>हालको कानुनले अनिवार्य गरेको छैन। सम्झौता वा कम्पनीको नियममा बिदा लेखिएको भए त्यही लागू हुन्छ।</p></div></section>
     <details class="card basis" data-basis="leave"><summary data-t="basisH">हिसाबको आधार र स्रोत</summary><div class="basis-b"><dl><dt>लागू नियम</dt><dd>श्रम मापदण्ड ऐन, धारा 60 (1 वर्षभन्दा कम: पूरा हाजिर भएको हरेक महिनामा 1 दिन, बढीमा 11 दिन / 1 वर्ष वा बढी र 80% हाजिरी: 15 दिन, तेस्रो वर्षदेखि हरेक 2 वर्षमा 1 दिन थप, बढीमा 25 दिन)। बिदाको रकम = मासिक साधारण ज्याला ÷ 209 घण्टा × 8 घण्टा × बाँकी दिन।</dd><dt>समावेश नगरिएको</dt><dd>80% भन्दा कम हाजिरी भएको वर्ष, क्यालेन्डर वर्ष (1 जनवरी) अनुसार बिदा दिने कम्पनी, 5 जनाभन्दा कम नियमित कामदार भएको कार्यस्थल (वार्षिक बिदाको नियम लागू हुँदैन) र कम्पनीको नियम बढी फाइदाजनक भएमा नतिजा फरक हुन सक्छ।</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">सम्बन्धित गाइड (अंग्रेजी)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">सम्बन्धित गाइड</h2><div class="glist"><a href="/ne/guide/severance-and-leave/"><b>कोरियामा सेवा समाप्ति भत्ता (퇴직금) र वार्षिक बिदा (연차): विदेशी कामदारका लागि</b><span>कोरियामा सेवा समाप्ति भत्ता र वार्षिक बिदा कसले पाउँछ, कसरी हिसाब गर्ने, र E-9 को प्रस्थान बीमा कसरी जोडिन्छ।</span></a></div></section>
   </section>
 
   <!-- ===== 연봉 인상 / Pay raise ===== -->
