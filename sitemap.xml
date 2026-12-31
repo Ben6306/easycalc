@@ -1203,8 +1203,40 @@
   <url><loc>https://easycalc.co.kr/guide/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
   </url>
   <url><loc>https://easycalc.co.kr/guide/insurance-rates-2027/</loc><lastmod>2026-12-31</lastmod>
+  </url>
+  <url><loc>https://easycalc.co.kr/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
   </url>
   <url><loc>https://easycalc.co.kr/guide/salary-take-home/</loc><lastmod>2026-12-31</lastmod>
   </url>
@@ -1237,12 +1269,427 @@
   <url><loc>https://easycalc.co.kr/en/guide/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
   </url>
   <url><loc>https://easycalc.co.kr/en/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/en/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
   </url>
   <url><loc>https://easycalc.co.kr/en/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
   </url>
   <url><loc>https://easycalc.co.kr/en/guide/savings-tax-korea/</loc><lastmod>2026-12-31</lastmod>
+  </url>
+  <url><loc>https://easycalc.co.kr/vi/guide/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/vi/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/vi/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/vi/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/zh/guide/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/zh/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/zh/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/zh/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/ne/guide/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/ne/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/ne/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/ne/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/id/guide/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/id/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/id/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/id/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/km/guide/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/km/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/km/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/km/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/uz/guide/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/uz/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/uz/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/uz/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/th/guide/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/th/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/th/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/th/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/my/guide/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/my/guide/korean-payslip/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/korean-payslip/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/korean-payslip/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/my/guide/overtime-pay/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/overtime-pay/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/overtime-pay/"/>
+  </url>
+  <url><loc>https://easycalc.co.kr/my/guide/severance-and-leave/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://easycalc.co.kr/vi/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://easycalc.co.kr/zh/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://easycalc.co.kr/ne/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://easycalc.co.kr/id/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://easycalc.co.kr/km/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://easycalc.co.kr/uz/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/guide/severance-and-leave/"/>
+    <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/guide/severance-and-leave/"/>
   </url>
   <url><loc>https://easycalc.co.kr/about/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/about/"/>

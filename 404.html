@@ -209,6 +209,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}

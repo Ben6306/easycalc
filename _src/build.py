@@ -77,7 +77,13 @@ WORK_TOOLS = ['salary', 'severance', 'leave', 'raise']  # 홈 첫 묶음: 일하
 THEME = '#0E6A55'
 GA_ID = 'G-JQ5BBG87Z9'  # 구글 애널리틱스 측정 ID (easycalc.co.kr에서만 작동)
 
-CONTENT_LANGS = ['ko', 'en']  # 가이드 글이 있는 언어 (소개·문의·개인정보는 10개 언어 모두)
+CONTENT_LANGS = ['ko', 'en']  # 따로 쓴 가이드 글(guides/ko, guides/en)이 있는 언어. 외국인 근로자용 3편은 guides/worker에서 10개 언어로 만듦
+
+
+# 외국인 근로자용 가이드 원고: _src/guides/worker/<언어>.txt ("키|문장" 한 줄씩, 표 칸은 ::로 구분, 금액은 {m:이름})
+WG = {l: dict(x.split('|', 1) for x in open(os.path.join(SRC, 'guides', 'worker', l + '.txt'), encoding='utf-8').read().splitlines() if x) for l in LANGS}
+for _l in LANGS:  # 가이드 공통 문구(편집·안내·함께 읽기)도 같은 파일에서
+    CH[_l][6], CH[_l][7], CH[_l][8] = WG[_l]['by'], WG[_l]['dis'], WG[_l]['rel']
 
 
 def ch(l, i):
@@ -90,7 +96,7 @@ def base(l):
 
 
 def clang(l):
-    """가이드 글이 없는 언어는 영어 가이드로 연결"""
+    """그 계산기에 맞는 가이드가 자기 언어에 없으면 영어 가이드로 연결"""
     return l if l in CONTENT_LANGS else 'en'
 
 
@@ -157,6 +163,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -265,8 +274,8 @@ def html_attrs(l, page=None):
 
 def alt_links(alts):
     s = ''.join(f'<link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{SITE}{u}">\n' for l, u in alts.items())
-    if 'ko' in alts:
-        s += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alts["ko"]}">\n'
+    if 'ko' in alts or len(alts) > 1:
+        s += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alts.get("ko") or alts["en"]}">\n'
     return s
 
 
@@ -313,7 +322,6 @@ NAV_FIN = ['raise', 'loan', 'saving', 'invest', 'inflation', 'dutch']  # 헤더 
 
 def site_header(l, targets, current=None):
     """상단 1줄 헤더: 로고 · 핵심 메뉴(+금융 계산기 드롭다운) · 언어 선택 (홈·계산기·가이드 공통)"""
-    c = clang(l)
     cur = ' aria-current="page"'
 
     def link(tool, text):
@@ -332,7 +340,7 @@ def site_header(l, targets, current=None):
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">{esc(I18N[l]["navFin"])} <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist">{fin}</div>
       </div>
-      <a href="{base(c)}guide/"{cur if current == "guide" else ""}>{esc(ch(l, GUIDES))}</a>
+      <a href="{base(l)}guide/"{cur if current == "guide" else ""}>{esc(ch(l, GUIDES))}</a>
     </nav>
     {lang_select(l, targets)}
   </div>
@@ -446,14 +454,14 @@ def load_dir(kind, l):
     return sorted(out, key=lambda g: g.get('order', 99))
 
 
-GUIDE = {l: load_dir('guides', l) for l in CONTENT_LANGS}
+GUIDE = {l: load_dir('guides', l) for l in LANGS}
 PAGES = {l: {p['slug']: p for p in load_dir('pages', l)} for l in LANGS}
 
 
-def cta(l, tool):
+def cta(l, tool, frag=''):
     t = I18N[l]
     return (f'<div class="cta"><div><b>{esc(t[TOOL_H[tool]])}</b><span>{esc(t["tag"])}</span></div>'
-            f'<a class="btn" href="{base(l)}{tool}/">{esc(ch(l, OPEN))}</a></div>')
+            f'<a class="btn" href="{base(l)}{tool}/{esc(frag)}">{esc(ch(l, OPEN))}</a></div>')
 
 
 def glist(l, guides):
@@ -466,10 +474,12 @@ REL_ALIAS = {'raise': 'salary'}  # 전용 가이드가 없는 계산기는 가�
 
 def relguides(l, tool):
     """계산기 결과 아래 관련 가이드 (최대 3편)"""
-    c = clang(l)
     tool = REL_ALIAS.get(tool, tool)
-    gs = [g for g in GUIDE[c] if g.get('tool') == tool or tool in g.get('tools', [])][:3]
-    return f'<section class="relg"><h2 class="sec-h">{esc(RELG[l])}</h2>{glist(c, gs)}</section>' if gs else ''
+    for c, title in ((l, WG[l]['relg']), (clang(l), RELG[l])):  # 자기 언어 먼저, 없으면 영어 가이드("(영어)" 표시)
+        gs = [g for g in GUIDE[c] if g.get('tool') == tool or tool in g.get('tools', [])][:3]
+        if gs:
+            return f'<section class="relg"><h2 class="sec-h">{esc(title)}</h2>{glist(c, gs)}</section>'
+    return ''
 
 
 def lang_band(l, sub=''):
@@ -507,13 +517,17 @@ def load_numbers():
     pays = sorted(set(RANGE) | {int(x) for x in re.findall(r'\{net:(\d+)\}', json.dumps(FAQ))} | {int(x) for m in re.findall(r'\{diff:(\d+):(\d+)\}', json.dumps(FAQ)) for x in m})
     wh = re.search(r'^window\.WH_TABLE=.*$', calc, re.M).group(0)
     fl = re.search(r'^const fl10=.*$', calc, re.M).group(0)
-    code = '\n'.join(['const window={};' + wh, fl] + [js_fn(n) for n in ('whBase', 'withholding', 'netPay', 'schedule', 'invCalc')]) + f"""
+    code = '\n'.join(['const window={};' + wh, fl] + [js_fn(n) for n in ('whBase', 'withholding', 'netPay', 'schedule', 'invCalc', 'monthHours', 'otPay', 'severance')]
+                     + [re.search(rf'^const {n}=.*$', calc, re.M).group(0) for n in ('pad', 'D', 'addM', 'fullMonths', 'MIN_WAGE')]) + f"""
 const R={{net:{{}},net0:{{}},loan:{{}}}};for(const p of {json.dumps(RANGE_FW)}){{const r=netPay(p,0,1,0,0,100);R.net0[p]=[r.monthly,r.ded,r.net]}}
 for(const p of {json.dumps(pays)}){{const r=netPay(p,200000,1,0,0,100);R.net[p]=[r.monthly,r.ded,r.net]}}
 R.netm=netPay(...{json.dumps(HOME_SAMPLE_FW['args'])}).net;
 for(const m of ['annuity','principal','bullet'])R.loan[m]=schedule(300000000,4.2,360,m).ti;
 R.inv=invCalc(0,500000,7,240,'m').value;
 R.presets={json.dumps(PRESET_ARGS)}.map(a=>{{const r=netPay(...a);return {{monthly:Math.round(r.monthly),pension:r.pension,health:r.health,care:r.care,emp:r.emp,itax:r.itax,ltax:r.ltax,ded:r.ded,net:Math.round(r.net)}}}});
+const W=MIN_WAGE,B=W*monthHours(40).hours,x=otPay(W,20,5,8,0,true),y=otPay(W,20,5,8,0,false),S=x.ot+x.nt+x.hd,sv=severance(D('2024-01-02'),D('2026-12-31'),3000000,0,0);
+if(sv.days!==1095||sv.pDays!==92)throw Error('severance example');
+R.guide={{mw:W,meal:200000,x15:W*1.5,x05:W*.5,x2:W*2,base:B,ot:x.ot,nt:x.nt,hd:x.hd,gross:B+S,net:netPay((B+S)*12,0,1,0,0,100).net,small:y.ot+y.nt+y.hd,svpay:3000000,svavg:sv.avg,sv:sv.amount,day:W*8,day5:W*40}};
 process.stdout.write(JSON.stringify(R));"""
     try:
         r = json.loads(subprocess.run(['node', '-'], input=code, capture_output=True, text=True, check=True).stdout)
@@ -537,6 +551,94 @@ def faq_text(s):
     s = s.replace('{netm}', w(NUM['netm'])).replace('{inv}', w(NUM['inv']))
     assert not re.search(r'[{}]', s), s
     return esc(s)
+
+
+# ---------- 외국인 근로자용 가이드 3편 (10개 언어, 한국어는 2편) ----------
+WG_RATES = {'pension': '5%', 'health': '3.595%', 'care': '13.90%', 'emp': '1%', 'ltax': '10%'}  # 근로자 부담 요율, 매년 1월 고치기
+assert all(v in calc for v in WG_RATES.values())
+WG_DATE = '2026-12-31'  # 내용을 고치면 날짜도 바꾸기
+
+
+def worker_guides(l):
+    g, t, ko = WG[l], I18N[l], l == 'ko'
+    n = NUM['guide']
+
+    def m(v):
+        return f'<span class="nw">{w(v)}원</span>' if ko else f'₩{w(v)}'
+
+    def x(k):
+        r = re.sub(r'\{m:(\w+)\}', lambda a: m(n[a.group(1)]) if k[2:] not in ('t', 'd') else m(n[a.group(1)]).replace('<span class="nw">', '').replace('</span>', ''), g[k])
+        assert '{' not in r, r
+        return r
+
+    def cells(k):
+        return x(k).split('::')
+
+    def table(head, rows, strong=False):
+        h = '<thead><tr>' + ''.join(f'<th>{c}</th>' for c in head) + '</tr></thead>' if head else ''
+        b = ''.join(('<tr class="strong">' if strong and i == len(rows) - 1 else '<tr>') + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for i, r in enumerate(rows))
+        return f'<div class="tablewrap"><table>{h}<tbody>{b}</tbody></table></div>'
+
+    def ul(*ks):
+        return '<ul>' + ''.join(f'<li>{x(k)}</li>' for k in ks) + '</ul>'
+
+    def p(k):
+        return f'<p>{x(k)}</p>'
+
+    def h(k, tag='h2'):
+        return f'<{tag}>{x(k)}</{tag}>'
+
+    def lab(k):  # 계산기와 같은 항목 이름 + 명세서에서 찾을 한국어
+        a, b = t[k], I18N['ko'][k]
+        return esc(a) if ko else f'{esc(a)} ({b})'
+
+    ded = ('pension', 'health', 'care', 'emp', 'itax', 'ltax')
+    share = {**WG_RATES, 'care': f'{esc(t["health"])} × {WG_RATES["care"]}', 'itax': x('p.s5'), 'ltax': f'{esc(t["itax"])} × {WG_RATES["ltax"]}'}
+    pay_ko = ('기본급', '주휴수당', '연장근로수당', '야간근로수당', '휴일근로수당', '식대', '상여금')
+    c2 = cells('p.c2')
+    s = HOME_SAMPLE_FW
+    lede = '<p class="lede">{}</p>'
+    payslip = '\n'.join([
+        lede.format(x('p.l')),
+        h('p.h1'), table(cells('p.c'), [[f'<b>{k}</b>', *cells(f'p.r{i}')] for i, k in enumerate(pay_ko, 1)]),
+        h('p.h2'), table([c2[0], c2[2]] if ko else c2, [[f'<b>{I18N["ko"][k]}</b>'] + ([] if ko else [esc(t[k])]) + [share[k]] for k in ded]), p('p.n'),
+        h('p.h3'), p('p.e'), table(None, [[lab('grossM'), m(s['monthly'])]] + [[lab(k), '− ' + m(s[k])] for k in ded] + [[esc(t['netEst']) + ('' if ko else ' (실수령액)'), m(s['net'])]], True), p('p.en'),
+        h('p.h4'), ul('p.k1', 'p.k2', 'p.k3', 'p.k4'),
+        h('p.h5'), *[h(f'p.q{i}', 'h3') + p(f'p.a{i}') for i in (1, 2, 3)],
+        p('help'), cta(l, 'salary', '#pm=h&hr=10700&wk=40&free=0')])
+    name = [cells(f'o.r{i}') for i in (1, 2, 3, 4)]
+    mul = ('1.5배', '+0.5배', '1.5배', '2배') if ko else ('1.5×', '+0.5×', '1.5×', '2×')
+    kr = ('연장근로', '야간근로', '휴일근로', '휴일근로')
+    nm = [a[0] if ko else f'{a[0]} ({b})' for a, b in zip(name, kr)]
+    overtime = '\n'.join([
+        lede.format(x('o.l')),
+        table(cells('o.c'), [[f'<b>{nm[i]}</b>', name[i][1], mul[i], ('+' if i == 1 else '') + m(n[k])] for i, k in enumerate(('x15', 'x05', 'x15', 'x2'))]), p('o.m'),
+        h('o.h2'), p('o.e'), table(None, [[x('o.b'), m(n['base'])], [nm[0], '+ ' + m(n['ot'])], [nm[1], '+ ' + m(n['nt'])], [nm[2], '+ ' + m(n['hd'])], [lab('grossM'), m(n['gross'])], [esc(t['netEst']) + ('' if ko else ' (실수령액)'), m(n['net'])]], True), p('o.en'),
+        h('o.h3'), ul('o.k1', 'o.k2', 'o.k3'), h('o.h4'), ul('o.k4', 'o.k5', 'o.k6'),
+        p('help'), cta(l, 'salary', '#pm=h&open=ot')])
+    base_meta = {'date': WG_DATE, 'updated': WG_DATE}
+    first = {'date': '2026-10-18', 'updated': WG_DATE} if l == 'en' else base_meta  # 영어판 2편은 10월에 처음 게시
+    out = [{'slug': 'korean-payslip', 'title': x('p.t'), 'desc': x('p.d'), 'tool': 'salary', 'order': 1.1, 'body': payslip, **first},
+           {'slug': 'overtime-pay', 'title': x('o.t'), 'desc': x('o.d'), 'tool': 'salary', 'order': 1.2, 'body': overtime, **base_meta}]
+    if not ko:  # 한국어는 퇴직금·연차 글이 따로 있음
+        body = '\n'.join([
+            lede.format(x('s.l')),
+            h('s.h1'), p('s.w'), ul('s.w1', 's.w2'), f'<div class="callout"><b>{esc(t["svFormula"])}</b></div>', p('s.av'),
+            h('s.hx', 'h3'), p('s.e'), h('s.h2', 'h3'), ul('s.k1', 's.k2', 's.k3', 's.k4', 's.k5'), cta(l, 'severance'),
+            h('s.h3'), table(cells('s.c'), [cells(f's.r{i}') for i in (1, 2, 3, 4)]), p('s.n'), h('s.h4', 'h3'), p('s.u'), p('s.half'),
+            p('help'), cta(l, 'leave')])
+        out.append({'slug': 'severance-and-leave', 'title': x('s.t'), 'desc': x('s.d'), 'tool': 'severance', 'tools': ['leave'], 'order': 1.3, 'body': body, **first})
+        for a in out:  # 본문 속 한국어 낱말은 줄 중간에서 끊기지 않게, 화면 읽기 프로그램도 한국어로 읽게
+            a['body'] = ''.join(q if q.startswith('<') else re.sub(r'[가-힣0-9]*[가-힣]+', lambda z: f'<span class="nw" lang="ko">{z.group(0)}</span>', q) for q in re.split(r'(<[^>]+>)', a['body']))
+    return out
+
+
+for l in LANGS:
+    GUIDE[l] = sorted(GUIDE[l] + worker_guides(l), key=lambda g: g.get('order', 99))
+GUIDE_LANGS = {}  # 글 주소(slug) → 그 글이 있는 언어들
+for l in LANGS:
+    for g in GUIDE[l]:
+        GUIDE_LANGS.setdefault(g['slug'], []).append(l)
 
 
 def faq_html(l, tool):
@@ -707,9 +809,8 @@ for l in LANGS:
         return '<div class="tools">' + ''.join(f'<a class="tool" href="{base(l)}{x}/"><h3>{esc(t[TOOL_H[x]])}</h3><p>{esc(t[TOOL_LEDE[x]])}</p></a>' for x in xs) + '</div>'
     tools = (f'<section class="hsec"><h2 class="sec-h">{esc(t["homeWork"])}</h2>{cards(WORK_TOOLS)}</section>\n'
              f'<section class="hsec"><h2 class="sec-h">{esc(t["homeMoney"])}</h2>{cards([x for x in TOOLS if x not in WORK_TOOLS])}</section>')
-    c = clang(l)
-    gs = GUIDE[c]
-    gsec = f'<section class="hsec"><h2 class="sec-h">{esc(ch(l, GUIDES))}</h2>{glist(c, gs)}</section>' if gs else ''
+    gs = GUIDE[l]
+    gsec = f'<section class="hsec"><h2 class="sec-h">{esc(ch(l, GUIDES))}</h2>{glist(l, gs)}</section>' if gs else ''
     main = f'''<div class="home">
 {lang_band(l) if l == 'ko' else ''}
 <section class="hero">
@@ -725,17 +826,19 @@ for l in LANGS:
     SITEMAP.append((base(l), alts))
 
 # ---------- 3. 가이드 / guides ----------
-for l in CONTENT_LANGS:
+for l in LANGS:
     gs = GUIDE[l]
-    targets = {x: (base(x) + 'guide/' if x in CONTENT_LANGS else base(x)) for x in LANGS}
-    alts = {x: base(x) + 'guide/' for x in CONTENT_LANGS}
+    targets = {x: base(x) + 'guide/' for x in LANGS}
+    alts = targets
     main = f'<div class="crumb"><a href="{base(l)}">{esc(ch(l, HOME))}</a> › {esc(ch(l, GUIDES))}</div><h1>{esc(ch(l, ALLG))}</h1>{glist(l, gs)}'
     write(base(l) + 'guide/', page_shell(l, f'{ch(l, ALLG)} | EasyCalc', I18N[l]['metaDesc'], base(l) + 'guide/', alts, targets, main, 'guide'))
     SITEMAP.append((base(l) + 'guide/', alts))
     for g in gs:
         path = f'{base(l)}guide/{g["slug"]}/'
         body = re.sub(r'\{\{tool:(\w+)\}\}', lambda m: cta(l, m.group(1)), g['body'])
-        rel = [x for x in gs if x['slug'] != g['slug'] and x.get('tool') == g.get('tool')][:3] or [x for x in gs if x['slug'] != g['slug']][:3]
+        rel = [x for x in gs if x['slug'] != g['slug'] and x.get('tool') == g.get('tool')][:3]
+        if len(rel) < 2:
+            rel = (rel + [x for x in gs if x['slug'] != g['slug'] and x not in rel])[:3]
         relsec = f'<h2 class="sec-h">{esc(ch(l, RELATED))}</h2>{glist(l, rel)}' if rel else ''
         ld = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': g['title'], 'description': g['desc'],
                          'datePublished': g['date'], 'dateModified': g.get('updated', g['date']), 'inLanguage': l,
@@ -749,10 +852,13 @@ for l in CONTENT_LANGS:
 <p class="small">{esc(ch(l, DISCLAIM))}</p>
 </article>
 {relsec}'''
-        targets = {x: (base(x) if x != l else path) for x in LANGS}
-        write(path, page_shell(l, f'{g["title"]} | EasyCalc', g['desc'], path, {l: path}, targets, main, 'guide',
+        galts = {x: f'{base(x)}guide/{g["slug"]}/' for x in GUIDE_LANGS[g['slug']]}
+        targets = {x: galts.get(x, base(x) + 'guide/') for x in LANGS}
+        if g['slug'] == 'severance-and-leave':
+            targets['ko'] = '/guide/severance-pay/'
+        write(path, page_shell(l, f'{g["title"]} | EasyCalc', g['desc'], path, galts, targets, main, 'guide',
                                f'<script type="application/ld+json">{ld}</script>\n'))
-        SITEMAP.append((path, {l: path}))
+        SITEMAP.append((path, galts))
 
 # ---------- 4. 소개·문의·개인정보 / static pages ----------
 for slug in ['about', 'contact', 'privacy']:

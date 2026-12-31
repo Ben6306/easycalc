@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">ဘဏ္ဍာရေး တွက်စက်များ <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/my/raise/">လစာတိုး</a><a href="/my/loan/">ချေးငွေအတိုး</a><a href="/my/saving/">စုဆောင်းငွေ</a><a href="/my/invest/">အတိုးပေါင်း ရင်းနှီးမြှုပ်နှံမှု</a><a href="/my/inflation/">ငွေကြေးဖောင်းပွမှု</a><a href="/my/dutch/">ငွေခွဲပေးရန်</a></div>
       </div>
-      <a href="/en/guide/">လမ်းညွှန်</a>
+      <a href="/my/guide/">လမ်းညွှန်</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -663,7 +666,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     <div class="card"><p class="note" data-t="svNote">ဆုကြေးနှင့် ခွင့်ရက်ငွေကို တစ်နှစ်စာ၏ 3/12 ကိုသာ ပျမ်းမျှလုပ်ခထဲ ထည့်တွက်သည်။ ဤပမာဏသည် အလုပ်ထွက်ဝင်ငွေခွန် မနုတ်မီ ပမာဏ ဖြစ်သည်။ တစ်ပတ်လျှင် 15 နာရီနှင့်အထက် အလုပ်လုပ်သူများအတွက် ဖြစ်သည်။ ပျမ်းမျှလုပ်ခသည် ပုံမှန်လုပ်ခထက် နည်းပါက ပုံမှန်လုပ်ခဖြင့် တွက်သည်။</p></div>
     <section class="card faq"><h2>မေးလေ့ရှိသော မေးခွန်းများ</h2><div><h3>အလုပ်ထွက်ထောက်ပံ့ငွေ (퇴직금) ကို ဘယ်သူ ရနိုင်သလဲ?</h3><p>လက်ရှိဥပဒေအရ ကုမ္ပဏီတစ်ခုတည်းတွင် 1 နှစ်နှင့်အထက်၊ တစ်ပတ် ပျမ်းမျှ 15 နာရီနှင့်အထက် အလုပ်လုပ်သူ ရနိုင်သည်။ နိုင်ငံခြားသား အလုပ်သမားများနှင့် ဝန်ထမ်း 5 ဦးအောက် ကုမ္ပဏီများတွင်လည်း အကျုံးဝင်သည်။</p></div><div><h3>ဘယ်အချိန်တွင် ရရမလဲ?</h3><p>အလုပ်ထွက်ပြီး 14 ရက်အတွင်း ရရမည်။ နှစ်ဖက် သဘောတူပါက ရက်ရွှေ့နိုင်သည်။ တောင်းဆိုခွင့်သည် 3 နှစ်အကြာတွင် ကုန်ဆုံးသည်။</p></div><div><h3>E-9 အလုပ်သမားများအတွက် ဘယ်လိုလဲ?</h3><p>ထွက်ခွာမှုအာမခံငွေ (출국만기보험) ကို အရင် ရသည်။ ၎င်းသည် ဥပဒေအရ ရရမည့်ငွေထက် နည်းပါက ကုမ္ပဏီက ကွာခြားငွေကို ပေးရမည်။ 1577-0071 တွင် ဘာသာစကားများစွာဖြင့် တိုင်ပင်နိုင်သည်။</p></div></section>
     <details class="card basis" data-basis="severance"><summary data-t="basisH">တွက်ချက်မှု အခြေခံနှင့် ရင်းမြစ်</summary><div class="basis-b"><dl><dt>အသုံးပြုထားသော စည်းမျဉ်း</dt><dd>အလုပ်သမား အငြိမ်းစားခံစားခွင့် အာမခံဥပဒေ ပုဒ်မ 8 (လုပ်သက် 1 နှစ်လျှင် ပျမ်းမျှလုပ်ခ အနည်းဆုံး 30 ရက်စာ) နှင့် အလုပ်သမားစံနှုန်းဥပဒေ ပုဒ်မ 2 (ပျမ်းမျှလုပ်ခ = အလုပ်မထွက်မီ 3 လ လုပ်ခစုစုပေါင်း ÷ ထိုကာလ၏ ရက်အရေအတွက်)။</dd><dt>ထည့်မတွက်ထားသည်များ</dt><dd>ပျမ်းမျှလုပ်ခသည် ပုံမှန်လုပ်ခထက် နည်းသဖြင့် ပုံမှန်လုပ်ခဖြင့် တွက်ရမည့်အခြေအနေ၊ တွက်ချက်မှုမှ ဖယ်ရသော ကာလများ (ကလေးစောင့်ရှောက်ခွင့်၊ လုပ်ငန်းခွင်ထိခိုက်မှုခွင့် စသည်)၊ DC အမျိုးအစား ပင်စင်နှင့် အငြိမ်းစားဝင်ငွေခွန်ကို မထည့်ထားပါ။ ရလဒ်သည် အခွန်မဖြတ်မီ ပမာဏဖြစ်သည်။</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">ဆက်စပ်လမ်းညွှန် (အင်္ဂလိပ်ဘာသာ)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">ဆက်စပ်လမ်းညွှန်</h2><div class="glist"><a href="/my/guide/severance-and-leave/"><b>ကိုရီးယား အလုပ်ထွက်ထောက်ပံ့ငွေ (퇴직금) နှင့် နှစ်စဉ်ခွင့် (연차) - နိုင်ငံခြားသား အလုပ်သမားများအတွက်</b><span>ကိုရီးယားတွင် အလုပ်ထွက်ထောက်ပံ့ငွေနှင့် နှစ်စဉ်ခွင့်ကို ဘယ်သူရသည်၊ ဘယ်လိုတွက်သည်၊ E-9 ထွက်ခွာမှုအာမခံနှင့် ဘယ်လိုဆက်စပ်သည်ကို ရှင်းပြထားသည်။</span></a></div></section>
   </section>
 
   <!-- ===== 연차 / Annual leave ===== -->

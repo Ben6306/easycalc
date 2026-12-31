@@ -220,6 +220,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -326,7 +329,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">Moliya kalkulyatorlari <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/uz/raise/">Maosh oshishi</a><a href="/uz/loan/">Kredit foizi</a><a href="/uz/saving/">Jamgʻarma</a><a href="/uz/invest/">Murakkab foiz</a><a href="/uz/inflation/">Inflyatsiya</a><a href="/uz/dutch/">Hisobni boʻlish</a></div>
       </div>
-      <a href="/en/guide/">Qoʻllanmalar</a>
+      <a href="/uz/guide/">Qoʻllanmalar</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -662,7 +665,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     <div class="card"><p class="note" data-t="svNote">Mukofot va taʼtil pulining faqat yillik summaning 3/12 qismi oʻrtacha ish haqiga qoʻshiladi. Bu nafaqa daromad soligʻidan oldingi summa. Haftasiga 15 soat va undan koʻp ishlaydiganlarga tegishli. Oʻrtacha ish haqi oddiy ish haqidan past boʻlsa, oddiy ish haqi olinadi.</p></div>
     <section class="card faq"><h2>Koʻp soʻraladigan savollar</h2><div><h3>Ishdan boʻshash nafaqasini (퇴직금) kim oladi?</h3><p>Amaldagi qonunga koʻra, bitta kompaniyada kamida 1 yil, haftasiga oʻrtacha 15 soat yoki undan koʻp ishlagan xodim. Bu chet ellik ishchilarga va 5 kishidan kam xodimi bor kompaniyalarga ham tegishli.</p></div><div><h3>Qachon toʻlanishi kerak?</h3><p>Ishdan ketgandan keyin 14 kun ichida. Tomonlar kelishib, muddatni uzaytirishi mumkin. Talab qilish huquqi 3 yildan keyin tugaydi.</p></div><div><h3>E-9 ishchilari uchun qanday?</h3><p>Avval ketish sugʻurtasi (출국만기보험) puli beriladi. U qonuniy nafaqadan kam boʻlsa, farqni kompaniya toʻlashi shart. 1577-0071 raqamida koʻp tilda maslahat beriladi.</p></div></section>
     <details class="card basis" data-basis="severance"><summary data-t="basisH">Hisoblash asosi va manbalar</summary><div class="basis-b"><dl><dt>Qoʻllangan qoidalar</dt><dd>Xodimlarning pensiya nafaqasini kafolatlash toʻgʻrisidagi qonun, 8-modda (har bir yillik ish uchun kamida 30 kunlik oʻrtacha ish haqi) va Mehnat standartlari toʻgʻrisidagi qonun, 2-modda (oʻrtacha ish haqi = ishdan ketishdan oldingi 3 oylik ish haqi jami ÷ shu davrdagi kunlar soni).</dd><dt>Hisobga olinmagan</dt><dd>Oʻrtacha ish haqi oddiy ish haqidan past boʻlib, oddiy ish haqi bilan hisoblash kerak boʻlgan holatlar, hisobdan chiqariladigan davrlar (bola parvarishi taʼtili, ishlab chiqarishdagi jarohat taʼtili va h.k.), DC turidagi pensiya va pensiya daromad soligʻi hisobga olinmagan. Natija soliqdan oldingi summa.</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">Tegishli qoʻllanmalar (ingliz tilida)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">Tegishli qoʻllanmalar</h2><div class="glist"><a href="/uz/guide/severance-and-leave/"><b>Koreyada ishdan boʻshash nafaqasi (퇴직금) va yillik taʼtil (연차): chet ellik ishchilar uchun</b><span>Koreyada ishdan boʻshash nafaqasi va yillik taʼtilni kim oladi, qanday hisoblanadi va E-9 ketish sugʻurtasi qanday bogʻlanadi.</span></a></div></section>
   </section>
 
   <!-- ===== 연차 / Annual leave ===== -->

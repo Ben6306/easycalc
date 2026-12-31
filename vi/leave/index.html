@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">Tài chính <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/vi/raise/">Tăng lương</a><a href="/vi/loan/">Lãi vay</a><a href="/vi/saving/">Tiền gửi</a><a href="/vi/invest/">Lãi kép</a><a href="/vi/inflation/">Lạm phát</a><a href="/vi/dutch/">Chia tiền</a></div>
       </div>
-      <a href="/en/guide/">Hướng dẫn</a>
+      <a href="/vi/guide/">Hướng dẫn</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -699,7 +702,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     </div>
     <section class="card faq"><h2>Câu hỏi thường gặp</h2><div><h3>Năm đầu tiên được nghỉ bao nhiêu ngày?</h3><p>Mỗi tháng đi làm đầy đủ được 1 ngày, tối đa 11 ngày. Sau 1 năm, nếu đi làm từ 80% trở lên, bạn có thêm 15 ngày mới.</p></div><div><h3>Công ty dưới 5 người có phải cho nghỉ phép năm không?</h3><p>Luật hiện hành chưa bắt buộc. Nếu hợp đồng hoặc nội quy công ty có ghi ngày phép thì áp dụng theo đó.</p></div></section>
     <details class="card basis" data-basis="leave"><summary data-t="basisH">Cơ sở tính toán và nguồn</summary><div class="basis-b"><dl><dt>Quy định áp dụng</dt><dd>Luật Tiêu chuẩn lao động, Điều 60 (dưới 1 năm: mỗi tháng đi làm đủ được 1 ngày, tối đa 11 ngày / từ 1 năm trở lên và đi làm từ 80%: 15 ngày, từ năm thứ 3 cứ 2 năm thêm 1 ngày, tối đa 25 ngày). Tiền phép = lương thông thường tháng ÷ 209 giờ × 8 giờ × số ngày chưa dùng.</dd><dt>Chưa bao gồm</dt><dd>Kết quả có thể khác nếu năm đó đi làm dưới 80%, công ty cấp phép theo năm dương lịch (từ 1/1), nơi làm việc dưới 5 lao động thường xuyên (không áp dụng quy định nghỉ phép năm) hoặc quy định công ty có lợi hơn.</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">Hướng dẫn liên quan (tiếng Anh)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">Hướng dẫn liên quan</h2><div class="glist"><a href="/vi/guide/severance-and-leave/"><b>Trợ cấp thôi việc (퇴직금) và nghỉ phép năm (연차) tại Hàn Quốc</b><span>Ai được nhận trợ cấp thôi việc và nghỉ phép năm tại Hàn Quốc, cách tính, và bảo hiểm mãn hạn xuất cảnh của người lao động E-9.</span></a></div></section>
   </section>
 
   <!-- ===== 연봉 인상 / Pay raise ===== -->

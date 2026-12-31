@@ -1,0 +1,83 @@
+by|EasyCalc editors
+dis|This article is general information, not tax or legal advice.
+rel|Related
+relg|Related guides
+help|If your pay looks wrong, ask your company first. You can also call the Ministry of Employment and Labor (1350) or the Foreign Workforce Counseling Center (1577-0071), which gives advice in several languages.
+p.t|How to Read a Korean Payslip: A Guide for Foreign Workers
+p.d|What each line on a Korean payslip (급여명세서) means, with a worked example at the 2027 minimum wage.
+p.l|Your employer must give you a payslip (급여명세서) every time you are paid, but it is usually written only in Korean. Match the Korean words below with your own payslip.
+p.h1|Money you receive (지급 내역)
+p.c|Korean::Meaning::What it is
+p.r1|Base pay::Pay for your contract hours
+p.r2|Weekly holiday pay::One paid rest day a week if you work 15 hours or more a week. It may be included in base pay
+p.r3|Overtime pay::Hours beyond 8 a day or 40 a week
+p.r4|Night work pay::Extra for work between 10 p.m. and 6 a.m.
+p.r5|Holiday work pay::Work on a rest day or public holiday
+p.r6|Meal allowance::Tax-free up to {m:meal} a month
+p.r7|Bonus::Only if your contract or company rules include it
+p.h2|Money taken out (공제 내역)
+p.c2|Korean::Meaning::Your share (2027)
+p.s5|National Tax Service withholding table
+p.n|The first four are called <b>4대보험</b>, the four major insurances. The company pays its own share separately. Industrial accident insurance (산재보험) is paid fully by the company, so it should not be taken from your pay.
+p.h3|Example: 2027 minimum wage, 40 hours a week
+p.e|{m:mw} an hour × 209 paid hours a month, one person, no meal allowance:
+p.en|Insurance lines can differ by a few won because of rounding. Dormitory or meal costs may also be taken out if you agreed to them, so check your contract.
+p.h4|Check these four things
+p.k1|Are your overtime, night and holiday hours the same as your own record?
+p.k2|Is your hourly pay at least {m:mw}, the 2027 minimum wage?
+p.k3|Is every deduction one you know or agreed to?
+p.k4|Is the amount in your bank account the same as 실수령액 (take-home pay)?
+p.h5|Common questions
+p.q1|Why is one of the four insurances missing?
+p.a1|Nationality and visa can decide which ones apply. National Pension depends on your nationality. E-9 workers join the unemployment benefit part of Employment Insurance by applying, and can apply to be left out of Long-term Care Insurance. In the calculator, turn off any insurance that is not on your payslip.
+p.q2|Why is my pay different in February?
+p.a2|Companies usually settle the whole year's income tax (연말정산) in February pay. If too much was taken during the year, you get money back. If too little was taken, you pay more.
+p.q3|Can I get my National Pension back when I leave Korea?
+p.a3|It depends on your nationality and Korea's agreement with your country. Many workers can claim a lump-sum refund (반환일시금). Ask the National Pension Service (1355) before you leave.
+o.t|Overtime, Night and Holiday Pay in Korea: How to Calculate It
+o.d|When you should get 1.5 or 2 times your hourly pay in Korea, with examples at the 2027 minimum wage.
+o.l|In a company with 5 or more workers, the law sets extra pay for overtime, night and holiday work. It is the same for Korean and foreign workers.
+o.c|Type::When::Hourly pay::At {m:mw}
+o.r1|Overtime::Beyond 8 hours a day or 40 hours a week
+o.r2|Night work::10 p.m. to 6 a.m., added on top
+o.r3|Holiday work::First 8 hours on a rest day or public holiday
+o.r4|Holiday work, longer::Hours after the first 8 that day
+o.m|Extra pay adds up. One hour of overtime at night is 1.5 + 0.5 = <b>2 times</b> your hourly pay, or {m:x2}.
+o.h2|Example: one month
+o.e|Minimum wage, 40 hours a week, plus 20 hours of overtime (5 of them at night) and 8 hours of holiday work:
+o.b|Base pay with weekly holiday pay
+o.en|Take-home pay is for one person with all four insurances and no tax-free pay.
+o.h3|Points to know
+o.k1|<b>Fewer than 5 workers:</b> the legal extra 50% or 100% does not apply. You must still be paid for every hour worked. In the example above, the extra work would pay {m:small}. The government has discussed changing this rule, so check the latest news.
+o.k2|<b>Paid by the month:</b> your ordinary hourly wage is your monthly ordinary wage ÷ 209 hours for a 40-hour week.
+o.k3|<b>Overtime already in your salary (포괄임금):</b> check how many hours are included. Hours beyond that should be paid on top.
+o.h4|Keep your own record
+o.k4|Write down your start and finish times and breaks every day.
+o.k5|Keep photos of time cards or schedules, and all payslips.
+o.k6|You can claim unpaid wages for 3 years, so do not throw records away.
+s.t|Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know
+s.d|Who gets severance pay (퇴직금) and paid annual leave (연차) in Korea, how to calculate them, and how E-9 departure insurance fits in.
+s.l|Severance pay (퇴직금) and paid annual leave (연차) apply to foreign workers on the same terms as Korean workers.
+s.h1|Severance pay (퇴직금)
+s.w|You can get it if both are true. The size of the company does not matter.
+s.w1|You worked for the same company for <b>1 year or more</b>.
+s.w2|You worked <b>15 hours or more a week</b> on average.
+s.av|The average daily wage is your total pay for the last 3 months, including overtime, divided by the number of days in those months. For yearly bonuses and leave pay, 3/12 is added.
+s.hx|Example
+s.e|You worked exactly 3 years (1,095 days) and earned {m:svpay} a month, including overtime, for the last 3 months (92 days). The average daily wage is about {m:svavg}, and severance pay is about <b>{m:sv}</b> before tax.
+s.h2|Points to know
+s.k1|The company must pay within <b>14 days</b> after you leave, unless you both agree to a later date.
+s.k2|If your average daily wage is lower than your ordinary daily wage, the ordinary wage is used. The result can then be higher than the calculator shows.
+s.k3|<b>E-9 workers:</b> the company pays into departure guarantee insurance (출국만기보험) for your severance. You apply for it, and it is normally paid within 14 days after you leave Korea.
+s.k4|If the insurance money is less than your legal severance pay, <b>the company must pay the difference</b>. Compare the two amounts before you go.
+s.k5|The right to claim severance pay ends after 3 years.
+s.h3|Annual leave (연차)
+s.c|Time worked::Paid leave
+s.r1|First year::1 day for each full month, up to 11
+s.r2|After 1 and 2 years::15 days
+s.r3|After 3 and 4 years::16 days
+s.r4|After that::1 more day every 2 years, up to 25
+s.n|After the first year, you need 80% attendance in the year before. These rules do not apply to companies with fewer than 5 workers.
+s.h4|Unused leave becomes pay
+s.u|Leave you could not use is normally paid as ordinary daily wage × days left. At the 2027 minimum wage, one 8-hour day is {m:day}, so 5 days are <b>{m:day5}</b>. If the company formally asked you in writing to use your leave and you did not, it may not have to pay.
+s.half|From June 10, 2027, the law also lets you ask to use annual leave in smaller parts, such as half days.

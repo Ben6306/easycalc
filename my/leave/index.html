@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">ဘဏ္ဍာရေး တွက်စက်များ <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/my/raise/">လစာတိုး</a><a href="/my/loan/">ချေးငွေအတိုး</a><a href="/my/saving/">စုဆောင်းငွေ</a><a href="/my/invest/">အတိုးပေါင်း ရင်းနှီးမြှုပ်နှံမှု</a><a href="/my/inflation/">ငွေကြေးဖောင်းပွမှု</a><a href="/my/dutch/">ငွေခွဲပေးရန်</a></div>
       </div>
-      <a href="/en/guide/">လမ်းညွှန်</a>
+      <a href="/my/guide/">လမ်းညွှန်</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -699,7 +702,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     </div>
     <section class="card faq"><h2>မေးလေ့ရှိသော မေးခွန်းများ</h2><div><h3>ပထမနှစ်တွင် ခွင့်ဘယ်နှစ်ရက် ရသလဲ?</h3><p>လပြည့် အလုပ်ဆင်းသည့် လတိုင်း 1 ရက်၊ အများဆုံး 11 ရက် ရသည်။ 1 နှစ်ပြည့်ပြီး 80% နှင့်အထက် အလုပ်ဆင်းပါက ခွင့်ရက်အသစ် 15 ရက် ရသည်။</p></div><div><h3>ဝန်ထမ်း 5 ဦးအောက် ကုမ္ပဏီသည် နှစ်စဉ်ခွင့် ပေးရပါသလား?</h3><p>လက်ရှိဥပဒေက မဖြစ်မနေ မသတ်မှတ်ထားပါ။ စာချုပ် သို့မဟုတ် ကုမ္ပဏီစည်းမျဉ်းတွင် ခွင့်ရက် ပါရှိပါက ထိုအတိုင်း ကျင့်သုံးသည်။</p></div></section>
     <details class="card basis" data-basis="leave"><summary data-t="basisH">တွက်ချက်မှု အခြေခံနှင့် ရင်းမြစ်</summary><div class="basis-b"><dl><dt>အသုံးပြုထားသော စည်းမျဉ်း</dt><dd>အလုပ်သမားစံနှုန်းဥပဒေ ပုဒ်မ 60 (1 နှစ်မပြည့်: အပြည့်တက်သော လတိုင်း 1 ရက်၊ အများဆုံး 11 ရက် / 1 နှစ်နှင့်အထက်၊ တက်ရောက်မှု 80%: 15 ရက်၊ 3 နှစ်မြောက်မှစ၍ 2 နှစ်တိုင်း 1 ရက်တိုး၊ အများဆုံး 25 ရက်)။ ခွင့်ငွေ = လစဉ်ပုံမှန်လုပ်ခ ÷ 209 နာရီ × 8 နာရီ × မသုံးရသေးသောရက်။</dd><dt>ထည့်မတွက်ထားသည်များ</dt><dd>တက်ရောက်မှု 80% အောက်ရှိသောနှစ်၊ ပြက္ခဒိန်နှစ် (ဇန်နဝါရီ 1 ရက်) အလိုက် ခွင့်ပေးသော ကုမ္ပဏီ၊ ပုံမှန်အလုပ်သမား 5 ဦးအောက်ရှိသော လုပ်ငန်းခွင် (နှစ်ပတ်လည်ခွင့် စည်းမျဉ်း မသက်ဆိုင်) နှင့် ကုမ္ပဏီစည်းမျဉ်းက ပိုအကျိုးရှိသည့်အခါ ရလဒ်ကွာနိုင်သည်။</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">ဆက်စပ်လမ်းညွှန် (အင်္ဂလိပ်ဘာသာ)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">ဆက်စပ်လမ်းညွှန်</h2><div class="glist"><a href="/my/guide/severance-and-leave/"><b>ကိုရီးယား အလုပ်ထွက်ထောက်ပံ့ငွေ (퇴직금) နှင့် နှစ်စဉ်ခွင့် (연차) - နိုင်ငံခြားသား အလုပ်သမားများအတွက်</b><span>ကိုရီးယားတွင် အလုပ်ထွက်ထောက်ပံ့ငွေနှင့် နှစ်စဉ်ခွင့်ကို ဘယ်သူရသည်၊ ဘယ်လိုတွက်သည်၊ E-9 ထွက်ခွာမှုအာမခံနှင့် ဘယ်လိုဆက်စပ်သည်ကို ရှင်းပြထားသည်။</span></a></div></section>
   </section>
 
   <!-- ===== 연봉 인상 / Pay raise ===== -->

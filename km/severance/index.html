@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">ម៉ាស៊ីនគិតហិរញ្ញវត្ថុ <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/km/raise/">ដំឡើងប្រាក់ខែ</a><a href="/km/loan/">ការប្រាក់កម្ចី</a><a href="/km/saving/">ប្រាក់សន្សំ</a><a href="/km/invest/">វិនិយោគការប្រាក់ដក់</a><a href="/km/inflation/">អតិផរណា</a><a href="/km/dutch/">ចែកវិក្កយបត្រ</a></div>
       </div>
-      <a href="/en/guide/">មគ្គុទ្ទេសក៍</a>
+      <a href="/km/guide/">មគ្គុទ្ទេសក៍</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -663,7 +666,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     <div class="card"><p class="note" data-t="svNote">ប្រាក់រង្វាន់ និងប្រាក់ច្បាប់ប្រចាំឆ្នាំ រាប់តែ 3/12 នៃចំនួនមួយឆ្នាំចូលក្នុងប្រាក់ឈ្នួលមធ្យម។ នេះជាចំនួនមុនកាត់ពន្ធលើប្រាក់ចំណូលពេលចូលនិវត្តន៍។ អនុវត្តចំពោះកម្មករដែលធ្វើការចាប់ពី 15 ម៉ោងក្នុងមួយសប្តាហ៍។ បើប្រាក់ឈ្នួលមធ្យមទាបជាងប្រាក់ឈ្នួលធម្មតា នឹងប្រើប្រាក់ឈ្នួលធម្មតា។</p></div>
     <section class="card faq"><h2>សំណួរដែលសួរញឹកញាប់</h2><div><h3>តើអ្នកណាអាចទទួលប្រាក់បំណាច់ (퇴직금)?</h3><p>តាមច្បាប់បច្ចុប្បន្ន អ្នកដែលធ្វើការនៅក្រុមហ៊ុនតែមួយចាប់ពី 1 ឆ្នាំឡើងទៅ ជាមធ្យមចាប់ពី 15 ម៉ោងក្នុងមួយសប្តាហ៍។ ច្បាប់នេះអនុវត្តចំពោះកម្មករបរទេស និងក្រុមហ៊ុនដែលមានបុគ្គលិកតិចជាង 5 នាក់ផងដែរ។</p></div><div><h3>ត្រូវទទួលបាននៅពេលណា?</h3><p>ក្នុងរយៈពេល 14 ថ្ងៃ ក្រោយឈប់ធ្វើការ។ ភាគីទាំងពីរអាចព្រមព្រៀងពន្យារពេល។ សិទ្ធិទាមទារផុតកំណត់ក្រោយ 3 ឆ្នាំ។</p></div><div><h3>ចុះកម្មករ E-9 វិញ?</h3><p>ដំបូងអ្នកទទួលបានប្រាក់ធានារ៉ាប់រងចាកចេញ (출국만기보험)។ បើតិចជាងប្រាក់បំណាច់តាមច្បាប់ ក្រុមហ៊ុនត្រូវបង់ផ្នែកដែលខ្វះ។ អាចទូរសព្ទទៅ 1577-0071 ដើម្បីពិគ្រោះជាច្រើនភាសា។</p></div></section>
     <details class="card basis" data-basis="severance"><summary data-t="basisH">មូលដ្ឋានគណនា និងប្រភព</summary><div class="basis-b"><dl><dt>ច្បាប់ដែលបានអនុវត្ត</dt><dd>ច្បាប់ធានាអត្ថប្រយោជន៍និវត្តន៍កម្មករ មាត្រា 8 (យ៉ាងតិច 30 ថ្ងៃនៃប្រាក់ឈ្នួលមធ្យមក្នុងមួយឆ្នាំការងារ) និងច្បាប់ស្តង់ដារការងារ មាត្រា 2 (ប្រាក់ឈ្នួលមធ្យម = ប្រាក់ឈ្នួលសរុប 3 ខែមុនឈប់ ÷ ចំនួនថ្ងៃនៃរយៈពេលនោះ)។</dd><dt>មិនបានរួមបញ្ចូល</dt><dd>មិនរួមបញ្ចូលករណីត្រូវប្រើប្រាក់ឈ្នួលធម្មតា ព្រោះខ្ពស់ជាងប្រាក់ឈ្នួលមធ្យម រយៈពេលដែលដកចេញពីការគណនា (ច្បាប់ឈប់ថែទាំកូន ច្បាប់ឈប់ដោយគ្រោះថ្នាក់ការងារ ។ល។) សោធននិវត្តន៍ប្រភេទ DC និងពន្ធលើប្រាក់ចំណូលនិវត្តន៍។ លទ្ធផលជាចំនួនមុនកាត់ពន្ធ។</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ (ភាសាអង់គ្លេស)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ</h2><div class="glist"><a href="/km/guide/severance-and-leave/"><b>ប្រាក់បំណាច់ (퇴직금) និងច្បាប់ឈប់ប្រចាំឆ្នាំ (연차) នៅកូរ៉េ សម្រាប់កម្មករបរទេស</b><span>អ្នកណាទទួលបានប្រាក់បំណាច់ និងច្បាប់ឈប់ប្រចាំឆ្នាំនៅកូរ៉េ របៀបគិត និងធានារ៉ាប់រងចាកចេញរបស់កម្មករ E-9។</span></a></div></section>
   </section>
 
   <!-- ===== 연차 / Annual leave ===== -->

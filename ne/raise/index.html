@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">वित्तीय क्याल्कुलेटर <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/ne/raise/" aria-current="page">तलब वृद्धि</a><a href="/ne/loan/">ऋणको ब्याज</a><a href="/ne/saving/">बचत</a><a href="/ne/invest/">चक्रवृद्धि लगानी</a><a href="/ne/inflation/">मूल्यवृद्धि</a><a href="/ne/dutch/">बिल बाँडफाँड</a></div>
       </div>
-      <a href="/en/guide/">गाइड</a>
+      <a href="/ne/guide/">गाइड</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -749,7 +752,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
       <p class="note" data-t="rsNote">तलब बढी भए आयकर दर बढ्छ, त्यसैले उही वृद्धि दरमा उच्च तलबमा प्रायः कम अनुपात हातमा रहन्छ।</p>
     </div>
     <details class="card basis" data-basis="raise"><summary data-t="basisH">हिसाबको आधार र स्रोत</summary><div class="basis-b"><dl><dt>लागू नियम</dt><dd>कामदारले तिर्ने सामाजिक बीमा दर (राष्ट्रिय पेन्सन 5%, मासिक आय सीमा ₩410,000–₩6,590,000, जुलाई 2026–जुन 2027; स्वास्थ्य बीमा 3.595%; दीर्घकालीन हेरचाह स्वास्थ्य बीमा शुल्कको 13.90%; रोजगार बीमा 1.0%; राष्ट्रपतिय आदेश नं. 37052 र 37053, 2026-12-31 प्रकाशित, 2027-01-01 देखि लागू) र राष्ट्रिय कर सेवाको सरल कर कट्टी तालिका (1 मार्च 2026 देखि लागू)।</dd><dt>समावेश नगरिएको</dt><dd>कम्पनीअनुसारका करमुक्त भत्ता, स्वास्थ्य बीमाको वार्षिक मिलान (हरेक अप्रिल), साना तथा मझौला कम्पनीका कामदारको आयकर छुट, दुरुनुरी बीमा सहयोग र वर्षान्त कर मिलानको नतिजा समावेश छैन, त्यसैले वास्तविक तलब पर्चीसँग फरक हुन सक्छ।</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">सम्बन्धित गाइड (अंग्रेजी)</h2><div class="glist"><a href="/en/guide/korean-payslip/"><b>How to Read a Korean Payslip: A Guide for Foreign Workers</b><span>What each line on a Korean payslip (급여명세서) means, from base pay and meal allowance to National Pension, health insurance and income tax, with a worked example.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">सम्बन्धित गाइड</h2><div class="glist"><a href="/ne/guide/korean-payslip/"><b>कोरियाको तलब पर्ची (급여명세서) कसरी पढ्ने: विदेशी कामदारका लागि</b><span>कोरियाको तलब पर्ची (급여명세서) को हरेक लाइनको अर्थ, 2027 को न्यूनतम ज्यालाको उदाहरणसहित।</span></a><a href="/ne/guide/overtime-pay/"><b>कोरियामा ओभरटाइम, राति र बिदाको कामको पैसा कसरी हिसाब गर्ने</b><span>कोरियामा कहिले प्रतिघण्टा ज्यालाको 1.5 वा 2 गुणा पाइन्छ, 2027 को न्यूनतम ज्यालाको उदाहरणसहित।</span></a></div></section>
   </section>
 
   <!-- ===== 복리 투자 / Compound investment ===== -->

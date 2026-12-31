@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">Tài chính <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/vi/raise/">Tăng lương</a><a href="/vi/loan/">Lãi vay</a><a href="/vi/saving/">Tiền gửi</a><a href="/vi/invest/">Lãi kép</a><a href="/vi/inflation/">Lạm phát</a><a href="/vi/dutch/">Chia tiền</a></div>
       </div>
-      <a href="/en/guide/">Hướng dẫn</a>
+      <a href="/vi/guide/">Hướng dẫn</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -663,7 +666,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     <div class="card"><p class="note" data-t="svNote">Tiền thưởng và tiền phép năm chỉ được tính 3/12 của cả năm vào lương bình quân. Đây là số tiền trước thuế thu nhập khi nghỉ việc. Áp dụng cho người làm từ 15 giờ/tuần trở lên. Nếu lương bình quân thấp hơn lương thông thường thì dùng lương thông thường.</p></div>
     <section class="card faq"><h2>Câu hỏi thường gặp</h2><div><h3>Ai được nhận trợ cấp thôi việc (퇴직금)?</h3><p>Theo luật hiện hành, người làm cho cùng một công ty từ 1 năm trở lên, trung bình từ 15 giờ/tuần. Người nước ngoài và người làm ở công ty dưới 5 nhân viên cũng được nhận.</p></div><div><h3>Khi nào phải được trả?</h3><p>Trong vòng 14 ngày sau khi nghỉ việc. Hai bên có thể thỏa thuận lùi ngày trả. Quyền yêu cầu hết hiệu lực sau 3 năm.</p></div><div><h3>Người có visa E-9 thì sao?</h3><p>Bạn nhận trước tiền bảo hiểm mãn hạn xuất cảnh (출국만기보험). Nếu số tiền này ít hơn trợ cấp thôi việc theo luật, công ty phải trả phần chênh lệch. Có thể gọi 1577-0071 để được tư vấn bằng nhiều ngôn ngữ.</p></div></section>
     <details class="card basis" data-basis="severance"><summary data-t="basisH">Cơ sở tính toán và nguồn</summary><div class="basis-b"><dl><dt>Quy định áp dụng</dt><dd>Luật Bảo đảm trợ cấp hưu trí cho người lao động, Điều 8 (mỗi năm làm việc ít nhất 30 ngày lương bình quân) và Luật Tiêu chuẩn lao động, Điều 2 (lương bình quân = tổng lương 3 tháng trước khi nghỉ ÷ số ngày của giai đoạn đó).</dd><dt>Chưa bao gồm</dt><dd>Chưa tính trường hợp phải dùng lương thông thường vì cao hơn lương bình quân, các giai đoạn bị loại khỏi cách tính (nghỉ chăm con, nghỉ do tai nạn lao động…), lương hưu doanh nghiệp loại DC và thuế thu nhập hưu trí. Kết quả là số tiền trước thuế.</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">Hướng dẫn liên quan (tiếng Anh)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">Hướng dẫn liên quan</h2><div class="glist"><a href="/vi/guide/severance-and-leave/"><b>Trợ cấp thôi việc (퇴직금) và nghỉ phép năm (연차) tại Hàn Quốc</b><span>Ai được nhận trợ cấp thôi việc và nghỉ phép năm tại Hàn Quốc, cách tính, và bảo hiểm mãn hạn xuất cảnh của người lao động E-9.</span></a></div></section>
   </section>
 
   <!-- ===== 연차 / Annual leave ===== -->

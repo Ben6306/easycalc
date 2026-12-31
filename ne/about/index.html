@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">वित्तीय क्याल्कुलेटर <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/ne/raise/">तलब वृद्धि</a><a href="/ne/loan/">ऋणको ब्याज</a><a href="/ne/saving/">बचत</a><a href="/ne/invest/">चक्रवृद्धि लगानी</a><a href="/ne/inflation/">मूल्यवृद्धि</a><a href="/ne/dutch/">बिल बाँडफाँड</a></div>
       </div>
-      <a href="/en/guide/">गाइड</a>
+      <a href="/ne/guide/">गाइड</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -357,7 +360,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
 <h2>हामी कसरी चल्छौं</h2>
 <ul>
 <li><b>तपाईंले लेखेका अंक बाहिर जाँदैनन्।</b> सबै हिसाब तपाईंको ब्राउजरभित्रै मात्र हुन्छ; सर्भरमा पठाइँदैन र सुरक्षित गरिँदैन।</li>
-<li><b>हिसाबको आधार सार्वजनिक गर्छौं।</b> प्रयोग गरिएका दर र हिसाब गर्ने तरिका हरेक क्याल्कुलेटरमुनि र <a href="/en/guide/">गाइड (अंग्रेजी)</a> मा लेखिएका छन्।</li>
+<li><b>हिसाबको आधार सार्वजनिक गर्छौं।</b> प्रयोग गरिएका दर र हिसाब गर्ने तरिका हरेक क्याल्कुलेटरमुनि र <a href="/ne/guide/">गाइड</a> मा लेखिएका छन्।</li>
 <li><b>दर बदलिएपछि सच्याउँछौं।</b> कोरियाका सामाजिक बीमाका दर र राष्ट्रिय पेन्सनको उच्चतम सीमा प्रायः जनवरी र जुलाईमा बदलिन्छन्, त्यसैले ती बेला जाँच गर्छौं।</li>
 </ul>
 

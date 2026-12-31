@@ -221,6 +221,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -327,7 +330,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">ម៉ាស៊ីនគិតហិរញ្ញវត្ថុ <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/km/raise/" aria-current="page">ដំឡើងប្រាក់ខែ</a><a href="/km/loan/">ការប្រាក់កម្ចី</a><a href="/km/saving/">ប្រាក់សន្សំ</a><a href="/km/invest/">វិនិយោគការប្រាក់ដក់</a><a href="/km/inflation/">អតិផរណា</a><a href="/km/dutch/">ចែកវិក្កយបត្រ</a></div>
       </div>
-      <a href="/en/guide/">មគ្គុទ្ទេសក៍</a>
+      <a href="/km/guide/">មគ្គុទ្ទេសក៍</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -749,7 +752,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
       <p class="note" data-t="rsNote">អត្រាពន្ធលើប្រាក់ចំណូលកើនតាមប្រាក់ខែ ដូច្នេះប្រាក់ខែកាន់តែខ្ពស់ ជាធម្មតាទទួលបានសមាមាត្រតិចជាងពីការដំឡើងដូចគ្នា។</p>
     </div>
     <details class="card basis" data-basis="raise"><summary data-t="basisH">មូលដ្ឋានគណនា និងប្រភព</summary><div class="basis-b"><dl><dt>ច្បាប់ដែលបានអនុវត្ត</dt><dd>អត្រាធានារ៉ាប់រងផ្នែកកម្មករ (សោធននិវត្តន៍ជាតិ 5% ជាមួយចន្លោះប្រាក់ចំណូលប្រចាំខែ ₩410,000–₩6,590,000 សម្រាប់ខែកក្កដា 2026–ខែមិថុនា 2027; ធានារ៉ាប់រងសុខភាព 3.595%; ការថែទាំរយៈពេលវែង 13.90% នៃបុព្វលាភសុខភាព; ធានារ៉ាប់រងការងារ 1.0%; បទបញ្ជាប្រធានាធិបតីលេខ 37052 និង 37053 ចុះ 31-12-2026 ចាប់អនុវត្ត 01-01-2027) និងតារាងកាត់ពន្ធសាមញ្ញរបស់សេវាពន្ធដារជាតិ (អនុវត្តចាប់ពីថ្ងៃទី 1 ខែមីនា ឆ្នាំ 2026)។</dd><dt>មិនបានរួមបញ្ចូល</dt><dd>មិនរួមបញ្ចូលប្រាក់ឧបត្ថម្ភរួចពន្ធតាមក្រុមហ៊ុន ការទូទាត់បុព្វលាភសុខភាពប្រចាំឆ្នាំ (ខែមេសា) ការបន្ធូរពន្ធសម្រាប់កម្មករក្រុមហ៊ុនតូច និងមធ្យម ជំនួយបុព្វលាភ Durunuri និងលទ្ធផលទូទាត់ពន្ធចុងឆ្នាំ ដូច្នេះអាចខុសពីប័ណ្ណបើកប្រាក់ខែពិត។</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ (ភាសាអង់គ្លេស)</h2><div class="glist"><a href="/en/guide/korean-payslip/"><b>How to Read a Korean Payslip: A Guide for Foreign Workers</b><span>What each line on a Korean payslip (급여명세서) means, from base pay and meal allowance to National Pension, health insurance and income tax, with a worked example.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ</h2><div class="glist"><a href="/km/guide/korean-payslip/"><b>របៀបអានប័ណ្ណបើកប្រាក់ខែកូរ៉េ (급여명세서) សម្រាប់កម្មករបរទេស</b><span>អត្ថន័យនៃបន្ទាត់នីមួយៗលើប័ណ្ណបើកប្រាក់ខែកូរ៉េ (급여명세서) ជាមួយឧទាហរណ៍ប្រាក់ឈ្នួលអប្បបរមា 2027។</span></a><a href="/km/guide/overtime-pay/"><b>របៀបគិតប្រាក់ថែមម៉ោង ធ្វើការយប់ និងថ្ងៃឈប់នៅកូរ៉េ</b><span>ពេលណាអ្នកគួរទទួលបាន 1.5 ឬ 2 ដងនៃប្រាក់ឈ្នួលក្នុងមួយម៉ោងនៅកូរ៉េ ជាមួយឧទាហរណ៍ប្រាក់ឈ្នួលអប្បបរមា 2027។</span></a></div></section>
   </section>
 
   <!-- ===== 복리 투자 / Compound investment ===== -->

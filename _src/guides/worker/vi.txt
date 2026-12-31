@@ -1,0 +1,83 @@
+by|Ban biên tập EasyCalc
+dis|Bài viết này là thông tin chung, không phải tư vấn thuế hay pháp lý.
+rel|Đọc thêm
+relg|Hướng dẫn liên quan
+help|Nếu thấy tiền lương không đúng, hãy hỏi công ty trước. Bạn cũng có thể gọi Bộ Việc làm và Lao động (1350) hoặc Trung tâm tư vấn lao động nước ngoài (1577-0071), nơi tư vấn bằng nhiều ngôn ngữ.
+p.t|Cách đọc bảng lương Hàn Quốc (급여명세서) cho người lao động nước ngoài
+p.d|Ý nghĩa từng dòng trên bảng lương Hàn Quốc (급여명세서), kèm ví dụ theo lương tối thiểu năm 2027.
+p.l|Mỗi lần trả lương, công ty phải đưa cho bạn bảng lương (급여명세서), nhưng thường chỉ viết bằng tiếng Hàn. Hãy so các từ tiếng Hàn dưới đây với bảng lương của bạn.
+p.h1|Tiền bạn nhận (지급 내역)
+p.c|Tiếng Hàn::Nghĩa::Nội dung
+p.r1|Lương cơ bản::Tiền cho số giờ làm trong hợp đồng
+p.r2|Tiền ngày nghỉ hằng tuần::Mỗi tuần một ngày nghỉ có lương nếu làm từ 15 giờ/tuần. Có thể đã nằm trong lương cơ bản
+p.r3|Tiền tăng ca::Giờ làm vượt quá 8 giờ/ngày hoặc 40 giờ/tuần
+p.r4|Tiền làm đêm::Phần cộng thêm khi làm từ 22 giờ đến 6 giờ sáng
+p.r5|Tiền làm ngày nghỉ::Làm vào ngày nghỉ hoặc ngày lễ
+p.r6|Tiền ăn::Miễn thuế tối đa {m:meal} mỗi tháng
+p.r7|Tiền thưởng::Chỉ có khi hợp đồng hoặc quy định công ty có ghi
+p.h2|Tiền bị trừ (공제 내역)
+p.c2|Tiếng Hàn::Nghĩa::Phần bạn đóng (2027)
+p.s5|Bảng khấu trừ thuế của Cục Thuế Quốc gia
+p.n|Bốn khoản đầu gọi là <b>4대보험</b> (bốn loại bảo hiểm). Công ty đóng riêng phần của công ty. Bảo hiểm tai nạn lao động (산재보험) do công ty đóng toàn bộ, nên không được trừ vào lương của bạn.
+p.h3|Ví dụ: lương tối thiểu 2027, tuần 40 giờ
+p.e|{m:mw} một giờ × 209 giờ được trả lương mỗi tháng, 1 người, không có tiền ăn miễn thuế:
+p.en|Các khoản bảo hiểm có thể lệch vài won do làm tròn. Tiền ký túc xá hoặc tiền ăn cũng có thể bị trừ nếu bạn đã đồng ý, nên hãy xem lại hợp đồng.
+p.h4|Hãy kiểm tra bốn điều này
+p.k1|Số giờ tăng ca, làm đêm và ngày nghỉ có đúng với ghi chép của bạn không?
+p.k2|Lương mỗi giờ có từ {m:mw} (lương tối thiểu 2027) trở lên không?
+p.k3|Bạn có biết hoặc đã đồng ý với mọi khoản bị trừ không?
+p.k4|Số tiền vào tài khoản có bằng 실수령액 (lương thực nhận) không?
+p.h5|Câu hỏi thường gặp
+p.q1|Vì sao thiếu một trong bốn loại bảo hiểm?
+p.a1|Loại bảo hiểm áp dụng tùy theo quốc tịch và visa. Bảo hiểm hưu trí quốc dân tùy theo quốc tịch. Người lao động E-9 phải đăng ký mới tham gia phần trợ cấp thất nghiệp của bảo hiểm việc làm, và có thể xin không tham gia bảo hiểm chăm sóc dài hạn. Trong máy tính, hãy tắt loại bảo hiểm không có trên bảng lương.
+p.q2|Vì sao lương tháng 2 khác các tháng khác?
+p.a2|Công ty thường quyết toán thuế thu nhập cả năm (연말정산) trong lương tháng 2. Nếu trong năm đã trừ nhiều, bạn được hoàn lại. Nếu trừ ít, bạn phải nộp thêm.
+p.q3|Khi rời Hàn Quốc, tôi có nhận lại tiền bảo hiểm hưu trí không?
+p.a3|Tùy theo quốc tịch và hiệp định giữa Hàn Quốc với nước bạn. Nhiều người có thể nhận khoản hoàn trả một lần (반환일시금). Hãy hỏi Cơ quan Hưu trí Quốc dân (1355) trước khi về nước.
+o.t|Cách tính tiền tăng ca, làm đêm và ngày nghỉ tại Hàn Quốc
+o.d|Khi nào bạn được trả gấp 1,5 hoặc 2 lần lương giờ tại Hàn Quốc, kèm ví dụ theo lương tối thiểu 2027.
+o.l|Ở công ty có từ 5 người lao động trở lên, luật quy định phải trả thêm tiền khi tăng ca, làm đêm và làm ngày nghỉ. Người Hàn và người nước ngoài được áp dụng như nhau.
+o.c|Loại::Khi nào::Mức trả::Theo {m:mw}
+o.r1|Tăng ca::Vượt quá 8 giờ/ngày hoặc 40 giờ/tuần
+o.r2|Làm đêm::Từ 22 giờ đến 6 giờ sáng, cộng thêm
+o.r3|Làm ngày nghỉ::8 giờ đầu vào ngày nghỉ hoặc ngày lễ
+o.r4|Làm ngày nghỉ quá 8 giờ::Số giờ sau 8 giờ đầu trong ngày đó
+o.m|Các khoản cộng thêm được tính chồng lên nhau. Một giờ tăng ca vào ban đêm là 1,5 + 0,5 = <b>2 lần</b> lương giờ, tức {m:x2}.
+o.h2|Ví dụ: một tháng
+o.e|Lương tối thiểu, tuần 40 giờ, thêm 20 giờ tăng ca (trong đó 5 giờ ban đêm) và 8 giờ làm ngày nghỉ:
+o.b|Lương cơ bản gồm tiền ngày nghỉ hằng tuần
+o.en|Lương thực nhận tính cho 1 người, đóng đủ bốn loại bảo hiểm và không có khoản miễn thuế.
+o.h3|Điều cần biết
+o.k1|<b>Công ty dưới 5 người:</b> không áp dụng mức cộng thêm 50% hoặc 100% theo luật. Nhưng bạn vẫn phải được trả cho mọi giờ đã làm. Trong ví dụ trên, phần làm thêm sẽ là {m:small}. Chính phủ đang thảo luận thay đổi quy định này, nên hãy theo dõi tin mới.
+o.k2|<b>Lương tháng:</b> với tuần 40 giờ, lương giờ thông thường = lương thông thường tháng ÷ 209 giờ.
+o.k3|<b>Lương đã gồm tăng ca (포괄임금):</b> hãy xem đã gồm bao nhiêu giờ. Số giờ vượt quá phải được trả thêm.
+o.h4|Tự ghi lại giờ làm
+o.k4|Mỗi ngày ghi giờ bắt đầu, giờ kết thúc và giờ nghỉ.
+o.k5|Giữ ảnh chụp thẻ chấm công, lịch làm việc và mọi bảng lương.
+o.k6|Bạn có thể đòi lương chưa trả trong vòng 3 năm, nên đừng bỏ các ghi chép.
+s.t|Trợ cấp thôi việc (퇴직금) và nghỉ phép năm (연차) tại Hàn Quốc
+s.d|Ai được nhận trợ cấp thôi việc và nghỉ phép năm tại Hàn Quốc, cách tính, và bảo hiểm mãn hạn xuất cảnh của người lao động E-9.
+s.l|Trợ cấp thôi việc (퇴직금) và nghỉ phép năm có lương (연차) áp dụng cho người lao động nước ngoài giống như người Hàn Quốc.
+s.h1|Trợ cấp thôi việc (퇴직금)
+s.w|Bạn được nhận nếu đủ cả hai điều kiện. Quy mô công ty không ảnh hưởng.
+s.w1|Làm ở cùng một công ty từ <b>1 năm trở lên</b>.
+s.w2|Làm trung bình từ <b>15 giờ một tuần trở lên</b>.
+s.av|Lương bình quân ngày là tổng lương 3 tháng cuối (gồm cả tăng ca) chia cho số ngày của 3 tháng đó. Tiền thưởng và tiền phép của cả năm được cộng vào 3/12.
+s.hx|Ví dụ
+s.e|Bạn làm đúng 3 năm (1.095 ngày), 3 tháng cuối (92 ngày) nhận {m:svpay} mỗi tháng gồm cả tăng ca. Lương bình quân ngày khoảng {m:svavg}, trợ cấp thôi việc khoảng <b>{m:sv}</b> trước thuế.
+s.h2|Điều cần biết
+s.k1|Công ty phải trả trong vòng <b>14 ngày</b> sau khi bạn nghỉ việc, trừ khi hai bên đồng ý lùi ngày.
+s.k2|Nếu lương bình quân ngày thấp hơn lương thông thường ngày thì dùng lương thông thường. Khi đó số tiền có thể cao hơn kết quả của máy tính.
+s.k3|<b>Người lao động E-9:</b> công ty đóng bảo hiểm mãn hạn xuất cảnh (출국만기보험) để trả trợ cấp thôi việc. Bạn phải nộp đơn xin nhận, và tiền thường được trả trong 14 ngày sau khi rời Hàn Quốc.
+s.k4|Nếu tiền bảo hiểm ít hơn trợ cấp thôi việc theo luật, <b>công ty phải trả phần chênh lệch</b>. Hãy so hai số tiền trước khi về nước.
+s.k5|Quyền đòi trợ cấp thôi việc hết hạn sau 3 năm.
+s.h3|Nghỉ phép năm (연차)
+s.c|Thời gian làm việc::Số ngày phép có lương
+s.r1|Năm đầu tiên::1 ngày cho mỗi tháng làm đủ, tối đa 11 ngày
+s.r2|Sau 1 và 2 năm::15 ngày
+s.r3|Sau 3 và 4 năm::16 ngày
+s.r4|Sau đó::Cứ 2 năm thêm 1 ngày, tối đa 25 ngày
+s.n|Sau năm đầu tiên, bạn cần đi làm từ 80% trở lên trong năm trước. Quy định này không áp dụng cho công ty dưới 5 người.
+s.h4|Ngày phép chưa dùng được đổi thành tiền
+s.u|Ngày phép không dùng được thường được trả bằng lương thông thường ngày × số ngày còn lại. Theo lương tối thiểu 2027, một ngày 8 giờ là {m:day}, nên 5 ngày là <b>{m:day5}</b>. Nếu công ty đã chính thức yêu cầu bằng văn bản mà bạn không nghỉ, công ty có thể không phải trả.
+s.half|Từ ngày 10/6/2027, luật cho phép bạn xin dùng phép năm theo phần nhỏ hơn, ví dụ nửa ngày.

@@ -1,0 +1,83 @@
+by|EasyCalc tahririyati
+dis|Bu maqola umumiy maʼlumot boʻlib, soliq yoki huquqiy maslahat emas.
+rel|Yana oʻqing
+relg|Tegishli qoʻllanmalar
+help|Maosh notoʻgʻri koʻrinsa, avval kompaniyadan soʻrang. Mehnat vazirligiga (1350) yoki bir necha tilda maslahat beradigan Chet ellik ishchilar maslahat markaziga (1577-0071) ham qoʻngʻiroq qilish mumkin.
+p.t|Koreyada ish haqi varaqasi (급여명세서) qanday oʻqiladi: chet ellik ishchilar uchun
+p.d|Koreyadagi ish haqi varaqasidagi (급여명세서) har bir qatorning maʼnosi, 2027-yil eng kam ish haqi misolida.
+p.l|Kompaniya har safar maosh toʻlaganda ish haqi varaqasini (급여명세서) berishi shart, lekin u odatda faqat koreys tilida boʻladi. Quyidagi koreyscha soʻzlarni oʻz varaqangiz bilan solishtiring.
+p.h1|Siz oladigan pul (지급 내역)
+p.c|Koreyscha::Maʼnosi::Mazmuni
+p.r1|Asosiy maosh::Shartnomadagi ish soatlari uchun haq
+p.r2|Haftalik dam olish kuni haqi::Haftasiga 15 soat yoki koʻproq ishlasangiz, haftada bir kun haq toʻlanadigan dam olish. Asosiy maoshga kirgan boʻlishi mumkin
+p.r3|Qoʻshimcha ish haqi::Kuniga 8 soatdan yoki haftasiga 40 soatdan ortiq ish
+p.r4|Tungi ish haqi::22:00 dan 6:00 gacha ishlaganlik uchun ustama
+p.r5|Dam olish kuni ish haqi::Dam olish yoki bayram kunidagi ish
+p.r6|Ovqat puli::Oyiga {m:meal} gacha soliqsiz
+p.r7|Mukofot::Faqat shartnoma yoki kompaniya qoidasida yozilgan boʻlsa
+p.h2|Ushlab qolinadigan pul (공제 내역)
+p.c2|Koreyscha::Maʼnosi::Sizning ulushingiz (2027)
+p.s5|Milliy soliq xizmatining ushlab qolish jadvali
+p.n|Dastlabki toʻrttasi <b>4대보험</b> (toʻrtta asosiy sugʻurta) deyiladi. Kompaniya oʻz ulushini alohida toʻlaydi. Ishlab chiqarishdagi baxtsiz hodisa sugʻurtasini (산재보험) toʻliq kompaniya toʻlaydi, shuning uchun u maoshingizdan ushlanmasligi kerak.
+p.h3|Misol: 2027-yil eng kam ish haqi, haftasiga 40 soat
+p.e|Soatiga {m:mw} × oyiga 209 soat, 1 kishi, soliqsiz ovqat puli yoʻq:
+p.en|Yaxlitlash sababli sugʻurta summasi bir necha vonga farq qilishi mumkin. Rozi boʻlgan boʻlsangiz, yotoqxona yoki ovqat puli ham ushlanishi mumkin, shartnomangizni tekshiring.
+p.h4|Shu toʻrt narsani tekshiring
+p.k1|Qoʻshimcha, tungi va dam olish kuni soatlari oʻz yozuvingizga mosmi?
+p.k2|Soatlik haqingiz 2027-yil eng kam ish haqi {m:mw} dan kam emasmi?
+p.k3|Har bir ushlanmani bilasizmi yoki unga rozi boʻlganmisiz?
+p.k4|Bank hisobingizga tushgan pul 실수령액 (qoʻlga tegadigan maosh) bilan bir xilmi?
+p.h5|Koʻp beriladigan savollar
+p.q1|Nega toʻrt sugʻurtadan biri yoʻq?
+p.a1|Qaysi sugʻurta amal qilishi fuqarolik va vizaga bogʻliq. Milliy pensiya fuqarolikka bogʻliq. E-9 ishchilari bandlik sugʻurtasining ishsizlik nafaqasi qismiga ariza berib qoʻshiladi va uzoq muddatli parvarish sugʻurtasidan chiqish uchun ariza bera oladi. Kalkulyatorda ish haqi varaqangizda yoʻq sugʻurtani oʻchiring.
+p.q2|Nega fevral maoshi boshqacha?
+p.a2|Kompaniyalar odatda fevral maoshida butun yillik daromad soligʻini qayta hisoblaydi (연말정산). Koʻp ushlangan boʻlsa, pul qaytariladi. Kam ushlangan boʻlsa, qoʻshimcha toʻlaysiz.
+p.q3|Koreyadan ketayotganda Milliy pensiya pulini qaytarib olsam boʻladimi?
+p.a3|Bu fuqaroligingiz va Koreyaning davlatingiz bilan kelishuviga bogʻliq. Bir martalik qaytarish pulini (반환일시금) olish mumkinligini ketishdan oldin Milliy pensiya xizmatidan (1355) soʻrang.
+o.t|Koreyada qoʻshimcha, tungi va dam olish kuni ish haqi qanday hisoblanadi
+o.d|Koreyada qachon soatlik haqning 1,5 yoki 2 baravari toʻlanadi, 2027-yil eng kam ish haqi misolida.
+o.l|5 va undan koʻp xodimi bor kompaniya qoʻshimcha, tungi va dam olish kuni ishi uchun qonunda belgilangan ustamani toʻlashi shart. Qoida koreys va chet ellik ishchilar uchun bir xil.
+o.c|Turi::Qachon::Soatlik haq::{m:mw} boʻyicha
+o.r1|Qoʻshimcha ish::Kuniga 8 soatdan yoki haftasiga 40 soatdan ortiq
+o.r2|Tungi ish::22:00 dan 6:00 gacha, ustiga qoʻshiladi
+o.r3|Dam olish kuni ishi::Dam olish yoki bayram kunidagi dastlabki 8 soat
+o.r4|Dam olish kuni 8 soatdan ortiq::Oʻsha kuni 8 soatdan keyingi soatlar
+o.m|Ustamalar qoʻshiladi. Tunda qilingan 1 soat qoʻshimcha ish 1,5 + 0,5 = soatlik haqning <b>2 baravari</b>, yaʼni {m:x2}.
+o.h2|Misol: bir oy
+o.e|Eng kam ish haqi, haftasiga 40 soat, ustiga 20 soat qoʻshimcha ish (shundan 5 soati tunda) va 8 soat dam olish kuni ishi:
+o.b|Asosiy maosh, haftalik dam olish kuni haqi bilan
+o.en|Qoʻlga tegadigan maosh 1 kishi, toʻrtala sugʻurta toʻlanadi va soliqsiz summa yoʻq deb hisoblangan.
+o.h3|Bilib qoʻying
+o.k1|<b>5 kishidan kam xodim:</b> qonuniy 50% yoki 100% ustama qoʻllanmaydi. Lekin ishlangan har bir soat uchun haq toʻlanishi shart. Yuqoridagi misolda qoʻshimcha ish uchun {m:small} boʻladi. Hukumat bu qoidani oʻzgartirishni muhokama qilmoqda, yangi xabarlarni kuzating.
+o.k2|<b>Oylik maosh:</b> haftasiga 40 soat ishda oddiy soatlik haq = oylik oddiy ish haqi ÷ 209 soat.
+o.k3|<b>Maoshga qoʻshimcha ish kiritilgan (포괄임금):</b> necha soat kiritilganini tekshiring. Undan ortiq soatlar alohida toʻlanishi kerak.
+o.h4|Oʻz yozuvingizni yuriting
+o.k4|Har kuni ish boshlangan, tugagan va tanaffus vaqtini yozib boring.
+o.k5|Tabel yoki ish jadvali suratlarini va barcha ish haqi varaqalarini saqlang.
+o.k6|Toʻlanmagan ish haqini 3 yil ichida talab qilish mumkin, shuning uchun yozuvlarni tashlamang.
+s.t|Koreyada ishdan boʻshash nafaqasi (퇴직금) va yillik taʼtil (연차): chet ellik ishchilar uchun
+s.d|Koreyada ishdan boʻshash nafaqasi va yillik taʼtilni kim oladi, qanday hisoblanadi va E-9 ketish sugʻurtasi qanday bogʻlanadi.
+s.l|Ishdan boʻshash nafaqasi (퇴직금) va haq toʻlanadigan yillik taʼtil (연차) chet ellik ishchilarga ham koreys ishchilari kabi beriladi.
+s.h1|Ishdan boʻshash nafaqasi (퇴직금)
+s.w|Ikkala shart bajarilsa, nafaqa olasiz. Kompaniya kattaligi ahamiyatsiz.
+s.w1|Bitta kompaniyada <b>1 yil yoki undan koʻp</b> ishlagan boʻlsangiz.
+s.w2|Haftasiga oʻrtacha <b>15 soat yoki undan koʻp</b> ishlagan boʻlsangiz.
+s.av|Kunlik oʻrtacha ish haqi — oxirgi 3 oydagi jami haq (qoʻshimcha ish bilan) shu 3 oydagi kunlar soniga boʻlinadi. Yillik mukofot va taʼtil pulining 3/12 qismi qoʻshiladi.
+s.hx|Misol
+s.e|Roppa-rosa 3 yil (1 095 kun) ishladingiz va oxirgi 3 oyda (92 kun) qoʻshimcha ish bilan oyiga {m:svpay} oldingiz. Kunlik oʻrtacha ish haqi taxminan {m:svavg}, nafaqa esa soliqqacha taxminan <b>{m:sv}</b>.
+s.h2|Bilib qoʻying
+s.k1|Kompaniya ishdan ketganingizdan keyin <b>14 kun</b> ichida toʻlashi shart, faqat ikki tomon muddatni kechiktirishga kelishsa, keyinroq boʻladi.
+s.k2|Kunlik oʻrtacha ish haqi oddiy kunlik ish haqidan past boʻlsa, oddiy ish haqi olinadi. Bunda summa kalkulyator natijasidan yuqori boʻlishi mumkin.
+s.k3|<b>E-9 ishchilari:</b> kompaniya nafaqangiz uchun ketish sugʻurtasiga (출국만기보험) pul toʻlab boradi. Siz ariza berishingiz kerak va pul odatda Koreyadan ketganingizdan keyin 14 kun ichida toʻlanadi.
+s.k4|Sugʻurta puli qonuniy nafaqadan kam boʻlsa, <b>farqni kompaniya toʻlashi shart</b>. Ketishdan oldin ikkala summani solishtiring.
+s.k5|Nafaqani talab qilish huquqi 3 yildan keyin tugaydi.
+s.h3|Yillik taʼtil (연차)
+s.c|Ishlagan vaqt::Haq toʻlanadigan taʼtil
+s.r1|Birinchi yil::Toʻliq ishlangan har oy uchun 1 kun, koʻpi bilan 11 kun
+s.r2|1 va 2 yildan keyin::15 kun
+s.r3|3 va 4 yildan keyin::16 kun
+s.r4|Undan keyin::Har 2 yilda yana 1 kun, koʻpi bilan 25 kun
+s.n|Birinchi yildan keyin oldingi yildagi davomat kamida 80% boʻlishi kerak. Bu qoidalar 5 kishidan kam xodimi bor kompaniyalarga tegishli emas.
+s.h4|Foydalanilmagan taʼtil uchun pul
+s.u|Foydalana olmagan taʼtil uchun odatda oddiy kunlik ish haqi × qolgan kunlar toʻlanadi. 2027-yil eng kam ish haqida 8 soatlik bir kun {m:day}, demak 5 kun <b>{m:day5}</b>. Kompaniya taʼtildan foydalanishni rasman yozma soʻragan, lekin siz foydalanmagan boʻlsangiz, kompaniya toʻlamasligi mumkin.
+s.half|2027-yil 10-iyundan qonun yillik taʼtilni yarim kun kabi kichik qismlarga boʻlib soʻrashga ham ruxsat beradi.

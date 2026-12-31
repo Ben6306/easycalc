@@ -220,6 +220,9 @@ main.page{display:flex;flex-direction:column;gap:18px}
 .prose th,.prose td{text-align:left;white-space:normal;font-family:var(--f-body);vertical-align:top}
 .prose td+td{font-variant-numeric:tabular-nums}
 .prose tr.strong td{font-weight:700;color:var(--ink)}
+.nw{white-space:nowrap}
+.prose h1{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:480px){.prose th,.prose td{padding-left:7px;padding-right:7px}.prose table{font-size:13.5px}}
 .small{font-size:13px!important;color:var(--muted)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;margin-top:8px}
 .cta b{display:block;font-size:16px}.cta span{color:var(--muted);font-size:14px}
@@ -326,7 +329,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">Kalkulator keuangan <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist"><a href="/id/raise/">Kenaikan gaji</a><a href="/id/loan/">Bunga pinjaman</a><a href="/id/saving/">Tabungan</a><a href="/id/invest/">Bunga majemuk</a><a href="/id/inflation/">Inflasi</a><a href="/id/dutch/">Bagi tagihan</a></div>
       </div>
-      <a href="/en/guide/">Panduan</a>
+      <a href="/id/guide/">Panduan</a>
     </nav>
     <label class="langsel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -662,7 +665,7 @@ main.page{display:flex;flex-direction:column;gap:18px}
     <div class="card"><p class="note" data-t="svNote">Bonus dan uang cuti hanya dihitung 3/12 dari jumlah setahun ke dalam upah rata-rata. Ini jumlah sebelum pajak penghasilan pensiun. Berlaku bagi pekerja dengan jam kerja 15 jam atau lebih per minggu. Jika upah rata-rata lebih rendah dari upah biasa, yang dipakai adalah upah biasa.</p></div>
     <section class="card faq"><h2>Pertanyaan umum</h2><div><h3>Siapa yang berhak atas pesangon (퇴직금)?</h3><p>Menurut hukum saat ini, pekerja yang bekerja di perusahaan yang sama minimal 1 tahun dengan rata-rata 15 jam atau lebih per minggu. Ini juga berlaku bagi pekerja asing dan perusahaan dengan kurang dari 5 karyawan.</p></div><div><h3>Kapan harus dibayar?</h3><p>Dalam 14 hari setelah berhenti. Kedua pihak dapat sepakat menundanya. Hak menuntut berakhir setelah 3 tahun.</p></div><div><h3>Bagaimana dengan pekerja E-9?</h3><p>Anda lebih dulu menerima asuransi kepulangan (출국만기보험). Jika jumlahnya kurang dari pesangon menurut hukum, perusahaan harus membayar selisihnya. Hubungi 1577-0071 untuk konsultasi dalam banyak bahasa.</p></div></section>
     <details class="card basis" data-basis="severance"><summary data-t="basisH">Dasar perhitungan dan sumber</summary><div class="basis-b"><dl><dt>Aturan yang dipakai</dt><dd>UU Jaminan Tunjangan Pensiun Pekerja Pasal 8 (minimal 30 hari upah rata-rata per tahun kerja) dan UU Standar Ketenagakerjaan Pasal 2 (upah rata-rata = total upah 3 bulan sebelum berhenti ÷ jumlah hari periode itu).</dd><dt>Tidak termasuk</dt><dd>Tidak termasuk kasus yang harus memakai upah biasa karena lebih tinggi dari upah rata-rata, periode yang dikeluarkan dari perhitungan (cuti mengasuh anak, cuti kecelakaan kerja, dll.), pensiun tipe DC, dan pajak penghasilan pensiun. Hasilnya sebelum pajak.</dd></dl></div></details>
-    <section class="relg"><h2 class="sec-h">Panduan terkait (bahasa Inggris)</h2><div class="glist"><a href="/en/guide/severance-and-leave/"><b>Severance Pay and Annual Leave in Korea: What Foreign Workers Should Know</b><span>How severance pay (퇴직금) and paid annual leave (연차) work under Korean law, who qualifies, how they are calculated, and worked examples.</span></a></div></section>
+    <section class="relg"><h2 class="sec-h">Panduan terkait</h2><div class="glist"><a href="/id/guide/severance-and-leave/"><b>Pesangon (퇴직금) dan Cuti Tahunan (연차) di Korea untuk Pekerja Asing</b><span>Siapa yang berhak atas pesangon dan cuti tahunan di Korea, cara menghitungnya, dan hubungannya dengan asuransi kepulangan E-9.</span></a></div></section>
   </section>
 
   <!-- ===== 연차 / Annual leave ===== -->
