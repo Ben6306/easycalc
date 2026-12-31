@@ -1080,6 +1080,8 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://easycalc.co.kr/th/dutch/"/>
     <xhtml:link rel="alternate" hreflang="my" href="https://easycalc.co.kr/my/dutch/"/>
   </url>
+  <url><loc>https://easycalc.co.kr/yearend/</loc><lastmod>2026-12-31</lastmod>
+  </url>
   <url><loc>https://easycalc.co.kr/</loc><lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easycalc.co.kr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easycalc.co.kr/en/"/>

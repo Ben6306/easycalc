@@ -340,7 +340,8 @@ def site_header(l, targets, current=None):
         <button type="button" class="ndrop-b" aria-controls="finlist" aria-haspopup="true">{esc(I18N[l]["navFin"])} <span class="car" aria-hidden="true">▾</span></button>
         <div class="ndrop-list" id="finlist">{fin}</div>
       </div>
-      <a href="{base(l)}guide/"{cur if current == "guide" else ""}>{esc(ch(l, GUIDES))}</a>
+      {f'''<a href="/yearend/"{cur if current == "yearend" else ""}>연말정산</a>
+      ''' if l == "ko" else ""}<a href="{base(l)}guide/"{cur if current == "guide" else ""}>{esc(ch(l, GUIDES))}</a>
     </nav>
     {lang_select(l, targets)}
   </div>
@@ -435,6 +436,11 @@ def write(path, content):
 
 SITEMAP = []  # (path, alts)
 
+# ---------- 연말정산 계산기 원본 (한국어 전용, _src/yearend.html) ----------
+_ye = open(os.path.join(SRC, 'yearend.html'), encoding='utf-8').read()
+YE_META = json.loads(re.match(r'<!--(\{.*?\})-->', _ye).group(1))
+YE_BODY = re.sub(r'^(<!--.*?-->\s*){2}', '', _ye, count=1, flags=re.S)
+
 
 # ---------- 콘텐츠 읽기 / load guides & pages ----------
 def load_dir(kind, l):
@@ -460,6 +466,9 @@ PAGES = {l: {p['slug']: p for p in load_dir('pages', l)} for l in LANGS}
 
 def cta(l, tool, frag=''):
     t = I18N[l]
+    if tool == 'yearend':
+        return (f'<div class="cta"><div><b>{esc(YE_META["h1"])}</b><span>예상 환급액을 바로 확인하세요</span></div>'
+                f'<a class="btn" href="/yearend/">{esc(ch(l, OPEN))}</a></div>')
     return (f'<div class="cta"><div><b>{esc(t[TOOL_H[tool]])}</b><span>{esc(t["tag"])}</span></div>'
             f'<a class="btn" href="{base(l)}{tool}/{esc(frag)}">{esc(ch(l, OPEN))}</a></div>')
 
@@ -728,6 +737,53 @@ for l in LANGS:
         write(path, page)
         SITEMAP.append((path, alts))
 
+# ---------- 1-1. 연말정산 계산기 / year-end tax (한국어 전용) ----------
+def ye_body():
+    def won(m):
+        k, lab, hint, *v = m.group(1).split('|')
+        return (f'<div class="field"><label for="y-{k}">{esc(lab)}</label><div class="inbox"><input id="y-{k}" inputmode="numeric" value="{v[0] if v else ""}" placeholder="0"><span>원</span></div>'
+                f'<div class="hint"><span class="kr{" sep" if hint else ""}" id="y-{k}-k"></span>{esc(hint)}</div></div>')
+
+    def cnt(m):
+        k, lab, v, unit, hint = m.group(1).split('|')
+        return (f'<div class="field"><label for="y-{k}">{esc(lab)}</label><div class="inbox"><input id="y-{k}" inputmode="numeric" value="{v}"><span>{esc(unit)}</span></div>'
+                f'<div class="hint">{esc(hint)}</div></div>')
+    wh = re.search(r'^window\.WH_TABLE=.*$', calc, re.M).group(0)
+    fl = re.search(r'^const fl10=.*$', calc, re.M).group(0)
+    b = re.sub(r'\{\{won:([^}]*)\}\}', won, YE_BODY)
+    b = re.sub(r'\{\{cnt:([^}]*)\}\}', cnt, b).replace('{{checked}}', YE_META['checked'])
+    b = b.replace('/*{{ENGINE}}*/', '\n'.join([wh, fl, js_fn('whBase'), js_fn('withholding')]))
+    assert '{{' not in b
+    return b
+
+
+YE_CSS = """<style>
+.ye{display:flex;flex-direction:column;gap:16px;word-break:keep-all}
+.ye .card h1{font:400 26px/1.3 var(--f-display);letter-spacing:0}
+.ye summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none}
+.ye summary::-webkit-details-marker{display:none}
+.ye .ot>summary::after{content:'+';font:400 20px/1 var(--f-body);color:var(--muted)}.ye .ot[open]>summary::after{content:'−'}
+.ye .ot .sum{margin-left:auto;font:500 13px var(--f-body);color:var(--accent);text-align:right}
+.ye summary:focus-visible,.ye-bar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ye .card>.ot+.ot{margin-top:-8px}
+.ye .kr.sep:not(:empty)::after{content:' · '}
+.ye .ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}.ye .ck input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+.ye .inbox select{padding:14px 0;width:100%;text-overflow:ellipsis}
+.ye .row{align-items:start}
+.ye #y-ratio{grid-template-columns:repeat(3,1fr)}
+.ye input::placeholder{font:400 14px var(--f-body);color:var(--muted);opacity:.75}
+.ye .neg .big,.ye .neg b{color:var(--interest)}
+.ye #y-result{scroll-margin-top:12px}
+.ye-bar{position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:0 6px 20px rgba(15,32,27,.16);font-size:14px;z-index:20}
+.ye-bar b{font-size:20px;font-weight:600;color:var(--accent)}.ye-bar.neg{border-color:var(--interest)}.ye-bar.neg b{color:var(--interest)}
+.ye-bar.off{visibility:hidden}
+</style>
+"""
+YE_CARD = f'<a class="tool" href="/yearend/"><h3>{esc(YE_META["h1"])}</h3><p>2026년 귀속 예상 환급액이나 더 낼 세금을 미리 확인합니다.</p></a>'
+write('/yearend/', page_shell('ko', YE_META['title'], YE_META['desc'], '/yearend/', {'ko': '/yearend/'}, {x: '/yearend/' if x == 'ko' else base(x) for x in LANGS},
+                              ye_body(), 'yearend').replace('</head>', YE_CSS + '</head>', 1))
+SITEMAP.append(('/yearend/', {'ko': '/yearend/'}))
+
 # ---------- 2. 언어별 홈 / hub per language ----------
 def money(l, n):
     """calc.html의 M()과 같은 표기: ko는 3,571,587원, 그 외는 ₩3,571,587"""
@@ -805,9 +861,9 @@ for l in LANGS:
     a = home_sample(l)['args']
     amt = 'pay=' + str(a[0]) if l == 'ko' else 'pm=h&hr=10700&wk=40'
     try_url = f'{base(l)}salary/#{amt}&free={a[1]}&fam={a[2]}&kid={a[3]}&sev={a[4]}&wh={a[5]}'
-    def cards(xs):
-        return '<div class="tools">' + ''.join(f'<a class="tool" href="{base(l)}{x}/"><h3>{esc(t[TOOL_H[x]])}</h3><p>{esc(t[TOOL_LEDE[x]])}</p></a>' for x in xs) + '</div>'
-    tools = (f'<section class="hsec"><h2 class="sec-h">{esc(t["homeWork"])}</h2>{cards(WORK_TOOLS)}</section>\n'
+    def cards(xs, extra=''):
+        return '<div class="tools">' + extra + ''.join(f'<a class="tool" href="{base(l)}{x}/"><h3>{esc(t[TOOL_H[x]])}</h3><p>{esc(t[TOOL_LEDE[x]])}</p></a>' for x in xs) + '</div>'
+    tools = (f'<section class="hsec"><h2 class="sec-h">{esc(t["homeWork"])}</h2>{cards(WORK_TOOLS, YE_CARD if l == 'ko' else '')}</section>\n'
              f'<section class="hsec"><h2 class="sec-h">{esc(t["homeMoney"])}</h2>{cards([x for x in TOOLS if x not in WORK_TOOLS])}</section>')
     gs = GUIDE[l]
     gsec = f'<section class="hsec"><h2 class="sec-h">{esc(ch(l, GUIDES))}</h2>{glist(l, gs)}</section>' if gs else ''
@@ -888,6 +944,8 @@ NF = {
 
 def nf_section(l):
     links = ''.join(f'<a href="{base(l)}{x}/"><b>{esc(I18N[l][TOOL_H[x]])}</b></a>' for x in TOOLS)
+    if l == 'ko':
+        links += f'<a href="/yearend/"><b>{esc(YE_META["h1"])}</b></a>'
     return (f'<section class="page" data-nf="{l}" lang="{HREFLANG.get(l, l)}"{"" if l == "ko" else " hidden"}><h1>{esc(NF[l][0])}</h1><p>{esc(NF[l][1])}</p>'
             f'<div><a class="btn" href="{base(l)}">{esc(ch(l, HOME))}</a></div><nav class="glist" aria-label="EasyCalc">{links}</nav></section>')
 
