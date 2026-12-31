@@ -481,6 +481,23 @@ def glist(l, guides):
 REL_ALIAS = {'raise': 'salary'}  # 전용 가이드가 없는 계산기는 가까운 주제 가이드로 연결
 
 
+# 계산 결과 바로 밑에 넣는 운영자 블로그 글 (한국어 페이지만). 주제가 맞는 글이 있는 계산기에만 넣기: (글 번호, 제목, 설명)
+BLOG = {
+    'salary': [(43, '2027 최저임금 10,700원, 실수령액은 198만 원', '잔업 40시간이면 252만 원, 2026년과 비교'),
+               (27, '월급 400만 원이면 매달 1만 1천 원 더 빠져요', '2027년 국민연금·장기요양 인상으로 달라지는 1월 월급')],
+    'invest': [(2, '최근에 가입한 연금저축펀드에 대해서', '소득공제와 세액공제의 차이, 직접 가입한 이야기')],
+    'saving': [(33, '2027년 신설 생산적금융 ISA, 기존 ISA 깨야 할까', '이자·배당 비과세 조건과 세금 차이 비교')],
+    'yearend': [(4, '연말정산 체크리스트 (2026년 귀속)', '빠뜨리기 쉬운 공제 항목 정리'),
+                (5, '연금저축·IRP 세액공제, 최대 148만 5천 원', '납입 한도와 돌려받는 금액'),
+                (6, '고향사랑기부제: 20만 원 기부하면 14.4만 원 돌려받는 이유', '세액공제 계산과 답례품')],
+}
+
+
+def blog_links(tool):
+    return ('<section class="relg" style="word-break:keep-all"><h2 class="sec-h">운영자 블로그에서 더 보기</h2><div class="glist">' + ''.join(
+        f'<a href="https://freeben6306.tistory.com/{n}?utm_source=easycalc&amp;utm_medium={tool}"><b>{esc(a)}</b><span>{esc(b)}</span></a>' for n, a, b in BLOG[tool]) + '</div></section>')
+
+
 def relguides(l, tool):
     """계산기 결과 아래 관련 가이드 (최대 3편)"""
     tool = REL_ALIAS.get(tool, tool)
@@ -706,6 +723,9 @@ def prerender(l, tool, body):
             faq = faq_html(l, tool)
             at = sec.index('<details class="card basis"') if '<details class="card basis"' in sec else sec.index(f'<!--RELGUIDES:{tool}-->')
             sec = sec[:at] + faq + sec[at:]
+            if l == 'ko' and tool in BLOG:  # 결과 영수증(공유 버튼 상자) 바로 다음
+                end = sec.index('\n    </div>', sec.index(f'data-share="{tool}"')) + len('\n    </div>')
+                sec = sec[:end] + '\n    ' + blog_links(tool) + sec[end:]
             assert '<h1 data-t=' in sec
         out += [sec, fill(rest)]
     assert seen == set(TOOLS)
@@ -751,7 +771,7 @@ def ye_body():
     wh = re.search(r'^window\.WH_TABLE=.*$', calc, re.M).group(0)
     fl = re.search(r'^const fl10=.*$', calc, re.M).group(0)
     b = re.sub(r'\{\{won:([^}]*)\}\}', won, YE_BODY)
-    b = re.sub(r'\{\{cnt:([^}]*)\}\}', cnt, b).replace('{{checked}}', YE_META['checked'])
+    b = re.sub(r'\{\{cnt:([^}]*)\}\}', cnt, b).replace('{{checked}}', YE_META['checked']).replace('{{BLOG}}', blog_links('yearend'))
     b = b.replace('/*{{ENGINE}}*/', '\n'.join([wh, fl, js_fn('whBase'), js_fn('withholding')]))
     assert '{{' not in b
     return b
@@ -772,7 +792,7 @@ YE_CSS = """<style>
 .ye .row{align-items:start}
 .ye #y-ratio{grid-template-columns:repeat(3,1fr)}
 .ye input::placeholder{font:400 14px var(--f-body);color:var(--muted);opacity:.75}
-.ye .neg .big,.ye .neg b{color:var(--interest)}
+.ye .neg .big{color:var(--interest)}
 .ye #y-result{scroll-margin-top:12px}
 .ye-bar{position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:0 6px 20px rgba(15,32,27,.16);font-size:14px;z-index:20}
 .ye-bar b{font-size:20px;font-weight:600;color:var(--accent)}.ye-bar.neg{border-color:var(--interest)}.ye-bar.neg b{color:var(--interest)}
